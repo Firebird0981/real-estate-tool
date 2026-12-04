@@ -849,14 +849,14 @@ function enhance(){
   var m=[null,String(ok),String(st),String(tot)];
   var typ=Number(D.typ).toLocaleString('en-US');
   var p=[null,typ];
-  var head=p?('Within the 28% guide up to about $'+p[1]):(ok+' ZIP '+(ok===1?'code is':'codes are')+' within the 28% guide');
-  var sub=p?(ok===0?'No ZIP code has a typical home within the 28% guide at this income. A home priced up to this amount would be, in a town with the middle NJ tax rate.':'That is the price in a town with the middle NJ tax rate. Towns with higher taxes push it lower.'):'Based on the typical home price and tax rate in each ZIP code.';
+  var head=p?('Homes up to about $'+p[1]+' keep housing under 28% of your income'):(ok+' ZIP '+(ok===1?'code is':'codes are')+' under 28% of your income');
+  var sub=p?(ok===0?'No ZIP code has a typical home under 28% of this income. A home priced up to this amount would be, in a town with the middle NJ tax rate.':'That is the price in a town with the middle NJ tax rate. Towns with higher taxes push it lower.'):'Based on the typical home price and tax rate in each ZIP code.';
   var extra='';
   var h='<p class="v51-eyebrow">YOUR RESULT</p>'
    +'<h3 class="v51-head">'+head+'</h3>'
    +'<p class="v51-sub">'+sub+'</p>'+extra
-   +'<div class="v51-bar" role="img" aria-label="'+ok+' within the 28% guide, '+st+' above it, '+out+' above the usual limits">'+seg(ok,'var(--accent)')+seg(st,'var(--bar2)')+seg(out,'var(--slate)')+'</div>'
-   +'<div class="v51-legend">'+item(ok,'Within 28% guide','Housing up to 28% of income','var(--accent)')+item(st,'Above 28% guide','Up to 36% of income, within many lenders\' limits','var(--ink)')+item(out,'Above usual limits','Over 36% of income','var(--muted)')+'</div>'
+   +'<div class="v51-bar" role="img" aria-label="'+ok+' under 28% of income, '+st+' at 28 to 36%, '+out+' over 36%">'+seg(ok,'var(--accent)')+seg(st,'var(--bar2)')+seg(out,'var(--slate)')+'</div>'
+   +'<div class="v51-legend">'+item(ok,'Under 28% of income','The common guide for housing costs','var(--accent)')+item(st,'28–36% of income','Above the guide, within many lenders\' limits','var(--ink)')+item(out,'Over 36% of income','Above what most lenders allow','var(--muted)')+'</div>'
    +'<p class="v51-out">Out of '+m[3]+' ZIP codes that pass your safety and flood filters.</p>'
    +'<p class="v51-note">Estimates from public data, not listings or advice. A lender decides what you actually qualify for.</p>';
   var w=document.createElement('div');
@@ -2181,7 +2181,7 @@ const GEO = (()=>{ const A="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz
       bb:[Math.min(...all.map(q=>q[0])),Math.min(...all.map(q=>q[1])),Math.max(...all.map(q=>q[0])),Math.max(...all.map(q=>q[1]))]};
   });
   return G; })();
-const FITCATS = [{v:2,l:"Within 28% guide",c:"#3f9a77",dk:"#4f9a77"},{v:1,l:"Above 28% guide",c:"#e2b24a",dk:"#b98a2c"},{v:0,l:"Above usual limits",c:"#d7a79d",dk:"#8a4f48"}];
+const FITCATS = [{v:2,l:"Under 28% of income",c:"#3f9a77",dk:"#4f9a77"},{v:1,l:"28–36% of income",c:"#e2b24a",dk:"#b98a2c"},{v:0,l:"Over 36% of income",c:"#d7a79d",dk:"#8a4f48"}];
 const RCCATS = [{v:1,l:"Rent control town",c:"#d9822b",dk:"#d9822b"},{v:0,l:"No rent control",c:"#e9ece6",dk:"#33403a"}];
 let MAPB = null, FITZ = {};
 // does a typical home in this place fit the buyer's income? 2 = within the 28% guide (28% / 36%), 1 = above it (36% / 43%), 0 = above the usual limits, null = no income or no price
@@ -2200,7 +2200,7 @@ const MAPM = [
   {k:"sch",  l:"Schools", dir:1, z:z=>z.sch, fmt:v=>(+v).toFixed(1)+" of 10", why:"Where the town's school district ranks among NJ districts: state test results, absence and graduation (NJ Dept. of Education, 2023–25). Public schools only."},
   {k:"liv",  l:"Livability", dir:1, z:z=>livability(z), fmt:v=>Math.round(v)+" of 100", why:"A mix of safety, schools, jobs, amenities and affordability. You can change the weights on the Compare tab."},
   {k:"fit",  l:"Does a typical home fit my income?", cat:true, cats:FITCATS, catv:z=>FITZ[z.zip]==null ? null : FITZ[z.zip], catc:c=>fitFor(c, MAPB),
-    why:"Green: the ZIP's typical home is within the 28% guide (housing up to 28% of income, all debts up to 36%). Amber: above the guide (up to 36% and 43%). Rose: above what most lenders allow. A rule of thumb, not a lending decision. Uses your down payment, loan and rate from the Where to buy tab."},
+    why:"Green: the ZIP's typical home keeps housing under 28% of income (all debts under 36%). Amber: 28 to 36% (all debts up to 43%). Rose: above what most lenders allow. A rule of thumb, not a lending decision. Uses your down payment, loan and rate from the Where to buy tab."},
   {k:"pay",  l:"Monthly cost of a typical home", dir:0, z:z=>payOf(z), fmt:v=>fmt$(v)+"/mo", why:"Mortgage, property tax and insurance on the ZIP's typical home, using the down payment, loan and rate from the Where to buy tab."},
   {k:"sold", l:"Recent sale price (town median)", dir:0, zonly:true, z:z=>{ const sd = soldFor(z.zip); return sd ? sd.p[2] : null; }, fmt:fmtK, why:"The middle sale price in the town over the last 12 months (NJ Division of Taxation records). It covers the whole town, so ZIPs in the same town show the same number. Towns with fewer than 10 sales are blank."},
   {k:"rc",   l:"Towns with rent control", cat:true, cats:RCCATS, catv:z=>(z.rcInfo && !z.rcInfo.legacy ? 1 : 0), catc:c=>(c.rc>=2 ? 1 : 0), why:"Orange ZIPs are in towns with a rent control ordinance."}
@@ -2223,7 +2223,7 @@ function buildMetricChips(){
 let mapLastAud = null;
 function mapAudSync(){ if (mapLastAud!==mapAud()){ mapLastAud = mapAud(); mapMetric = MAP_GROUPS[mapLastAud][0][1][0]; } buildMetricChips(); renderMap(); }
 function buyerZipStats(p, S2){
-  const b = MAPB || readBuyer(), o = computeOwn(buyerD(p,b)), sd = soldFor(p.zip), f = fitFor(p,b), FL = {2:"Within 28% guide",1:"Above 28% guide",0:"Above usual limits"};
+  const b = MAPB || readBuyer(), o = computeOwn(buyerD(p,b)), sd = soldFor(p.zip), f = fitFor(p,b), FL = {2:"Under 28% of income",1:"28–36% of income",0:"Over 36% of income"};
   return `<div class="out" style="margin-top:8px">
       ${S2("Typical home price", fmtK(p.price))}${S2("Monthly cost to own", fmt$(o.total))}
       ${f!=null ? S2("For your income", FL[f], f===2?"good":f===1?"":"bad") : ""}${sd ? S2(`Recent sales (${sd.n}, whole town)`, soldRange(sd)) : ""}
@@ -2388,7 +2388,7 @@ function renderMap(){
   // legend
   if (m.cat){
     const cats = m.cats.map(ct=>`<span><i style="background:${dk?ct.dk:ct.c}"></i>${ct.l}</span>`).join(""); let extra = "";
-    if (m.k==="fit"){ const vs = Object.values(MAPVAL), n2 = vs.filter(v=>v===2).length, n1 = vs.filter(v=>v===1).length, n = vs.filter(v=>v!=null).length; extra = ` <b>${n2} of ${n} ZIPs</b> have ${MAPB.price>0 ? "homes around "+fmtK(MAPB.price)+" within the 28% guide for your income" : "a typical home within the 28% guide for your income"}, and ${n1} more are above it but within many lenders' limits.${MAPB.price>0 ? " Grey ZIPs are those where few homes sell near your price." : ""}`; }
+    if (m.k==="fit"){ const vs = Object.values(MAPVAL), n2 = vs.filter(v=>v===2).length, n1 = vs.filter(v=>v===1).length, n = vs.filter(v=>v!=null).length; extra = ` <b>${n2} of ${n} ZIPs</b> have ${MAPB.price>0 ? "homes around "+fmtK(MAPB.price)+" under 28% of your income" : "a typical home under 28% of your income"}, and ${n1} more are above it but within many lenders' limits.${MAPB.price>0 ? " Grey ZIPs are those where few homes sell near your price." : ""}`; }
     $("mapLegend").innerHTML = `<div class="lg-t">${m.l}</div><div class="lg-cat">${cats}</div><p class="note">${m.why}${extra}</p>`;
   }
   else {
@@ -2961,9 +2961,9 @@ function ownAfford(d, o){
   let cls="v-ok", tag="", msg=`Add your household income under <b>Your loan and budget</b> to see whether this price fits.`;
   if (hasInc){
     const hp = pct(h,0), bp = pct(b,0);
-    if (h<=0.28 && b<=0.36){ cls="v-good"; tag="Within 28% guide"; msg=`<b>Within the 28% guide.</b> Housing would take about ${hp} of your income, within the usual 28% guide. A rule of thumb, not a lending decision or advice.`; }
-    else if (h<=0.36 && b<=0.43){ cls="v-ok"; tag="Above 28% guide"; msg=`<b>Above the 28% guide.</b> Housing would take about ${hp} of your income, above the usual 28% guide but within what many lenders accept. A price near ${fmt$(maxP)} would fit the 28% guide. A rule of thumb, not a lending decision or advice.`; }
-    else { cls="v-bad"; tag="Above usual limits"; msg=`<b>Above the usual limits.</b> Housing would take about ${hp} of your income and all debts ${bp}. Many lenders look for 43% or less. A price near ${fmt$(maxP)} would fit the 28% guide. A rule of thumb, not a lending decision or advice.`; }
+    if (h<=0.28 && b<=0.36){ cls="v-good"; tag="Under 28% of income"; msg=`<b>Under 28% of your income.</b> Housing would take about ${hp} of your income, inside the common 28% guide. A rule of thumb, not a lending decision or advice.`; }
+    else if (h<=0.36 && b<=0.43){ cls="v-ok"; tag=(h>0.28?"28–36% of income":"Debts over 36% of income"); msg=`<b>Over 28% of your income.</b> Housing would take about ${hp} of your income, above the usual 28% guide but within what many lenders accept. A price near ${fmt$(maxP)} would keep housing under 28% of your income. A rule of thumb, not a lending decision or advice.`; }
+    else { cls="v-bad"; tag=(h>0.36?"Over 36% of income":"Debts over 43% of income"); msg=`<b>Over what most lenders allow.</b> Housing would take about ${hp} of your income and all debts ${bp}. Many lenders look for 43% or less. A price near ${fmt$(maxP)} would keep housing under 28% of your income. A rule of thumb, not a lending decision or advice.`; }
   }
   return {gross, hasInc, h, b, maxP, cls, tag, msg};
 }
@@ -2976,7 +2976,7 @@ function renderOwnVerdict(d, o, a){
   let gauge="";
   if (a.hasInc){
     const sh=a.h, pos=Math.max(0,Math.min(100,sh/0.6*100)), lab=Math.max(8,Math.min(92,pos));
-    gauge=`<div><div class="ov-gauge" role="img" aria-label="Housing would take ${Math.round(sh*100)}% of your income. Within the guide up to 28%, above it up to 36%."><div class="ov-gl" style="left:${lab.toFixed(1)}%">You: ${Math.round(sh*100)}%</div><div class="ov-gm" style="left:${pos.toFixed(1)}%"></div><div class="ov-gb"><i style="width:46.67%;background:var(--bar)"></i><i style="width:13.33%;background:var(--bar2)"></i><i style="flex:1;background:var(--slate,#9aabb6)"></i></div></div>
+    gauge=`<div><div class="ov-gauge" role="img" aria-label="Housing would take ${Math.round(sh*100)}% of your income. The common guide is up to 28%; many lenders allow up to 36%."><div class="ov-gl" style="left:${lab.toFixed(1)}%">You: ${Math.round(sh*100)}%</div><div class="ov-gm" style="left:${pos.toFixed(1)}%"></div><div class="ov-gb"><i style="width:46.67%;background:var(--bar)"></i><i style="width:13.33%;background:var(--bar2)"></i><i style="flex:1;background:var(--slate,#9aabb6)"></i></div></div>
       <div class="ov-gz"><span style="width:46.67%">Up to 28%</span><span style="width:13.33%;white-space:nowrap">28–36%</span><span style="flex:1;text-align:right">Over 36%</span></div>
       <div class="ov-gn">Share of your monthly income that goes to housing. The usual guide is up to 28%.</div></div>`;
   }
@@ -4271,7 +4271,7 @@ const DPA_N = ["Bergen","Essex","Hudson","Hunterdon","Mercer","Middlesex","Monmo
 function dpaTxt(county){ const a = DPA_N.includes(county) ? 15000 : 10000; return "up to "+fmt$(a)+", or "+fmt$(a+7000)+" if you are also a first-generation buyer; forgiven after 5 years in the home; income and price limits apply"; }
 function buyerRowHTML(r, i, b){
   const {c,d,o} = r, gross = b.inc/12, tags = [];
-  tags.push(r.st==="ok" ? `<span class="pill">Within 28% guide</span>` : `<span class="pill w" title="Housing would be over the usual 28% guide but within what many lenders accept.">Above 28% guide</span>`);
+  tags.push(r.st==="ok" ? `<span class="pill">Under 28% of income</span>` : `<span class="pill w" title="Housing would be over the usual 28% guide but within what many lenders accept.">28–36% of income</span>`);
   if (r.safe>=75) tags.push(`<span class="pill">Very safe</span>`); else if (r.safe<35) tags.push(`<span class="pill w">Higher crime</span>`);
   if (c.flood>=2) tags.push(`<span class="pill w">Flood risk</span>`);
   if (c.taxChg!=null && c.taxChg>5) tags.push(`<span class="pill w" title="Its tax rate rose ${c.taxChg}% from 2024 to 2025 (typical NJ town +2.8%).">Tax rate rising</span>`);
@@ -4341,8 +4341,8 @@ function renderBuyer(){
   }
   if (shown.length){ sum.dataset.ok = nOk; sum.dataset.st = nSt; sum.dataset.pool = pool; sum.dataset.typ = Math.round(typical); sum.dataset.px = b.price>0 ? "1" : ""; } else { ["ok","st","pool","typ","px"].forEach(k=>delete sum.dataset[k]); }
   sum.innerHTML = `<div class="verdict ${nOk?"v-good":nSt?"v-ok":"v-bad"}">${
-    shown.length ? `<b>${nOk}</b> ZIP code${nOk===1?"":"s"} ${b.price>0 ? "where homes around "+fmtK(b.price)+" are selling within the 28% guide" : "have a typical home within the 28% guide"}${nSt?`, and <b>${nSt}</b> more are above it`:""} (of ${pool} that pass your safety and flood filters). In a town with the middle NJ tax rate, a price near <b>${fmt$(typical)}</b> would fit the 28% guide; higher-tax towns push that down.`
-    : `<b>No ZIP code fits</b> with these numbers${noCash?`, ${noCash} would fit your income but need more cash than you entered`:""}. A price near ${fmt$(typical)} would fit the 28% guide in a town with the middle NJ tax rate. Try a bigger down payment, FHA or VA financing, a lower minimum safety score, or check homes priced below the typical value.`}</div>${cashLine}`;
+    shown.length ? `<b>${nOk}</b> ZIP code${nOk===1?"":"s"} ${b.price>0 ? "where homes around "+fmtK(b.price)+" keep housing under 28% of your income" : "have a typical home under 28% of your income"}${nSt?`, and <b>${nSt}</b> more are above it`:""} (of ${pool} that pass your safety and flood filters). In a town with the middle NJ tax rate, a price near <b>${fmt$(typical)}</b> would keep housing under 28% of your income; higher-tax towns push that down.`
+    : `<b>No ZIP code fits</b> with these numbers${noCash?`, ${noCash} would fit your income but need more cash than you entered`:""}. A price near ${fmt$(typical)} would keep housing under 28% of your income in a town with the middle NJ tax rate. Try a bigger down payment, FHA or VA financing, a lower minimum safety score, or check homes priced below the typical value.`}</div>${cashLine}`;
   const n = Math.min(buyN, shown.length);
   list.innerHTML = shown.slice(0,n).map((r,i)=>buyerRowHTML(r,i,b)).join("");
   more.style.display = shown.length>n ? "" : "none"; more.textContent = `Show more (${shown.length-n} left)`;
@@ -4389,8 +4389,8 @@ function renderCmp(){
     ["1-year price change", r=>r.c.yoy, v=>(v>0?"+":"")+v+"%", 0],
     ["Monthly payment", r=>r.o.total, fmt$, -1],
     ...(hasInc ? [["Share of income", r=>r.h, v=>pct(v,0), -1],
-                  ["Fit for your income", r=>r.st, v=>({ok:"Within 28% guide",stretch:"Above 28% guide",over:"Above usual limits"})[v], 0],
-                  ["28%-guide price here", r=>r.maxP, fmt$, 1],
+                  ["Fit for your income", r=>r.st, v=>({ok:"Under 28% of income",stretch:"28–36% of income",over:"Over 36% of income"})[v], 0],
+                  ["Price for 28% of income", r=>r.maxP, fmt$, 1],
                   ["Most a lender may allow", r=>r.maxS, fmt$, 1]] : []),
     ["Cash to close", r=>r.o.cash0, fmt$, -1],
     ["Taxes", ],
@@ -4461,7 +4461,7 @@ function renderHeroBuyer(el){
   el.innerHTML = `<h2>Where a $120k income fits today</h2>
     <p class="hc-sub">Typical home, 10% down, ${b.rate}% rate, areas with lower reported crime. Highest livability scores first.</p>
     ${top.map(r=>`<div class="hc-row"><div><b>${r.c.area} ${r.c.zip}</b><br><small>${r.c.county} Co. · ${fmtK(r.c.price)} typical</small></div><div class="cf">${fmt$(r.o.total)}/mo<small>${pct(r.h,0)} of income</small></div></div>`).join("")}
-    <div class="hc-foot"><b>${rows.length}</b> of ${ZIPP.length} ZIP codes are within the 28% guide at this income. <a role="button" tabindex="0" id="hcBuyGo">Use your own numbers →</a></div>`;
+    <div class="hc-foot"><b>${rows.length}</b> of ${ZIPP.length} ZIP codes have a typical home under 28% of this income. <a role="button" tabindex="0" id="hcBuyGo">Use your own numbers →</a></div>`;
   const go = $("hcBuyGo"); if (go) go.onclick = ()=>{ const e=$("buyerCard"); if (e) e.scrollIntoView({behavior:"smooth",block:"start"}); const i=$("b-inc"); if (i) setTimeout(()=>i.focus({preventScroll:true}),400); };
 }
 function renderHero(){
