@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Garden State Yield — Free NJ Tools for Home Buyers and Investors</title>
-<meta name="description" content="Free New Jersey home buying and investing tools: see which towns fit your income, check the real monthly cost of a home, and analyze rental properties. Every NJ ZIP code, with real tax rates, rents and crime data.">
+<title>Garden State Yield — Free NJ Tools for Home Buyers, Renters and Investors</title>
+<meta name="description" content="Free New Jersey tools: see which towns fit your income to buy or rent, check if a rent is fair, compare renting and buying, and analyze rental properties. Every NJ ZIP code, with real tax rates, rents and crime data.">
 <link rel="canonical" href="https://firebird0981.github.io/real-estate-tool/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231f4a37'/%3E%3Cpath d='M9 21 20 11l11 10' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='13' y='24' width='3.6' height='7' rx='1' fill='white'/%3E%3Crect x='18.2' y='21' width='3.6' height='10' rx='1' fill='white'/%3E%3Crect x='23.4' y='17.5' width='3.6' height='13.5' rx='1' fill='white'/%3E%3C/svg%3E">
 
 <meta property="og:type" content="website"><meta property="og:site_name" content="Garden State Yield">
-<meta property="og:title" content="Garden State Yield — Check the numbers before you buy in New Jersey"><meta property="og:url" content="https://firebird0981.github.io/real-estate-tool/">
-<meta property="og:description" content="Free tools for NJ home buyers and investors: every ZIP code ranked on what fits your income, with real tax rates, rents, crime data and today's mortgage rates.">
+<meta property="og:title" content="Garden State Yield — Check the numbers before you rent or buy in New Jersey"><meta property="og:url" content="https://firebird0981.github.io/real-estate-tool/">
+<meta property="og:description" content="Free NJ tools for home buyers, renters and investors: every ZIP code ranked on what fits your income, with real tax rates, rents, crime data and today's mortgage rates.">
 <meta property="og:image" content="https://firebird0981.github.io/real-estate-tool/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Garden State Yield: check the numbers before you buy in New Jersey"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://firebird0981.github.io/real-estate-tool/og-image.png"><meta name="theme-color" content="#1f4a37"><link rel="apple-touch-icon" href="https://firebird0981.github.io/real-estate-tool/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Garden State Yield","url":"https://firebird0981.github.io/real-estate-tool/","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"Free New Jersey home buying and real estate investing tools built on public data.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"areaServed":{"@type":"State","name":"New Jersey"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -831,6 +831,46 @@ body{font-variant-numeric:lining-nums}
 @media (prefers-color-scheme: dark){.pill.w{background:#3a2a1c;color:#e9a06b}.pill.b{background:#3b1f20;color:#ef8a8d}}
 @media (max-width:520px){.row{grid-template-columns:16px minmax(0,1fr) auto;gap:8px;padding:12px}}
 
+
+/* ---- renters (v61) ---- */
+.rent-only{display:none!important}
+body[data-aud="renter"] .rent-only{display:revert!important}
+body[data-aud="renter"] .card.rent-only{display:block!important}
+body[data-aud="renter"] .not-rent,body[data-aud="renter"] :is(.buy-only,.inv-only){display:none!important}
+body[data-aud="renter"] #tabs button:is([data-v=map],[data-v=zips],[data-v=compare],[data-v=deal],[data-v=saved]){display:none!important}
+body[data-aud="renter"] :is(header.top .eyebrow,header.top .sub,header.top .entries,header.top #updatedLine,#heroCard,.sources-strip){display:none!important}
+body[data-aud="renter"] header.top{padding-bottom:16px}
+body[data-aud="renter"] header.top .hero-copy{padding-top:4px}
+body[data-aud="renter"] header.top .lede{font-size:clamp(22px,3.4vw,30px);margin:6px 0 0;max-width:none}
+body[data-aud="renter"] :is(#hdrSubscribe,#leadInline,#ftSubscribe){display:none!important}
+body[data-aud="renter"] .entry.e-rent{border-color:var(--accent);box-shadow:var(--ring)}
+.entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.entry.e-inv{grid-column:1/-1;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px 18px;background:transparent;box-shadow:none}
+.entry.e-inv .et{font-size:16px;margin-right:auto}
+.entry.e-inv .ed{display:none}
+.entry.e-inv .btn.cta{background:var(--card);color:var(--accent);border:1px solid var(--line);padding:8px 16px;font-size:14px}
+.entry.e-inv .btn.cta:hover{border-color:var(--accent);background:var(--card)}
+@media (max-width:700px){.entries{grid-template-columns:1fr}.entry.e-inv .et{margin-right:0;width:100%}}
+#renterSummary,#rentCheckOut,#rbOut{margin-top:14px}
+#renterList{margin-top:12px}
+.rbstay{display:block;margin-top:16px}
+.rbstay input{width:100%;accent-color:var(--accent);margin-top:6px;padding:0;border:0;box-shadow:none;background:transparent}
+.rbassume{margin-top:12px}
+.rbv{border-radius:20px;padding:20px 22px;background:var(--accent);color:var(--onacc)}
+.rbv.rent{background:var(--clay);color:#fffaf5}
+.rbv small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.85}
+.rbv b{display:block;font:600 clamp(24px,3vw,32px)/1.15 var(--display);letter-spacing:-.015em;margin:4px 0}
+.rbv span{font-size:15px;line-height:1.5;opacity:.93}
+.rbchart{border:1px solid var(--line);border-radius:18px;padding:14px 16px 8px;margin-top:14px;background:var(--card)}
+.rbchart .lg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;justify-content:space-between}
+.rbchart .lg i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.rbsides{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.rbside{border:1px solid var(--line);border-radius:18px;padding:14px 16px;background:var(--card)}
+.rbside.win{border:2px solid var(--accent)}
+.rbside h3{margin:0 0 4px;font:600 19px var(--display);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.rbside h3 small{font:500 13px var(--ui,inherit);color:var(--muted)}
+.rbside .tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;font-weight:700}
+.rbside .tot b{font:600 26px var(--display)}
 /* REFRESH-END */
 </style>
 <script>
@@ -889,7 +929,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </div>
   <div class="hero-copy">
     <span class="eyebrow">New Jersey real estate · free</span>
-    <p class="lede">Check the numbers <em>before</em> you buy a New Jersey home.</p>
+    <p class="lede">Check the numbers <em>before</em> you rent or buy in New Jersey.</p>
     <p class="sub">Free tools built on real NJ tax rates, rents, crime and today's mortgage rates. Pick the one that fits what you're doing.</p>
     <div class="entries" role="group" aria-label="What are you doing?">
       <div class="entry e-buy">
@@ -898,7 +938,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <button class="btn cta" type="button" id="enBuy">Where can I afford to buy?</button>
         <button class="lnk" type="button" id="enBuyCheck">Check a home I found</button>
       </div>
-      <div class="entry e-inv">
+      <div class="entry e-rent">
+          <div class="et">I'm renting</div>
+          <p class="ed">See where rent fits your income, check if a rent is fair, and find out when buying would beat renting.</p>
+          <button class="btn cta" type="button" id="enRent">Where can I afford to rent?</button>
+          <button class="lnk" type="button" id="enRentBuy">Should I rent or buy?</button>
+        </div>
+        <div class="entry e-inv">
         <div class="et">I'm buying a rental</div>
         <p class="ed">Find where rentals pay, or grade one you already found.</p>
         <button class="btn cta" type="button" id="enFind">Find a good place to buy</button>
@@ -910,7 +956,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <aside class="hero-card" id="heroCard" aria-label="Top picks today"></aside>
 </header>
 <nav><div class="tabs" id="tabs">
-  <button data-v="find" class="on">Where to buy</button>
+  <button data-v="find" class="on"><span class="not-rent">Where to buy</span><span class="rent-only">Where to rent</span></button>
+      <button data-v="rentbuy" class="rent-only">Rent or buy</button>
   <button data-v="map">Map</button>
   <button data-v="zips">Look up a town</button>
   <button data-v="compare" class="adv">Compare</button>
@@ -931,7 +978,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <button type="button" data-pick="investor"><b>A rental to invest in</b>Find where rentals pay, with a bad-year case built in.</button>
     </div>
   </div>
-  <div class="audbar"><b>I'm looking for:</b><div class="seg" id="audSeg" role="group" aria-label="What are you buying?"><button type="button" data-a="buyer">A home to live in</button><button type="button" data-a="investor">A rental</button></div></div>
+  <div class="audbar"><b>I'm looking for:</b><div class="seg" id="audSeg" role="group" aria-label="What are you buying?"><button type="button" data-a="buyer">A home to live in</button><button type="button" data-a="renter">A place to rent</button><button type="button" data-a="investor">An investment property</button></div></div>
   <div class="card buy-only" id="buyerCard">
     <h2>Where can you afford to buy?</h2>
     <p class="hint">Enter your income and we rank every NJ ZIP code where the monthly payment fits. Add your debts and savings for a closer answer. Under More options you can set a home price, down payment, rate or commute.</p>
@@ -958,6 +1005,31 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="rank" id="buyerList" style="margin-top:10px"></div>
     <div class="btns" style="margin-top:10px"><button class="btn sm ghost" id="buyerMore" style="display:none">Show more</button></div>
     <p class="note" id="buyerNote" style="margin-top:10px"></p>
+  </div>
+  <div class="card rent-only" id="renterCard">
+    <h2>Where can you afford to rent?</h2>
+    <p class="hint">Enter your household income and we rank every NJ ZIP code by how much of it the rent would take. A common guide is to keep rent under 30% of income.</p>
+    <div class="grid">
+      <label>Household income ($/yr)<input id="r-inc" inputmode="numeric" placeholder="e.g. 70,000" autocomplete="off"></label>
+      <label>Home size<select id="r-br"><option value="typ">Typical rental (any size)</option><option value="2">2 bedrooms</option><option value="3">3 bedrooms</option></select></label>
+      <label>County<select id="r-county"><option value="">All counties</option></select></label>
+      <label>Sort by<select id="r-sort"><option value="share">Lowest share of income</option><option value="safe">Lower reported crime</option><option value="liv">Best livability score</option></select></label>
+    </div>
+    <div id="renterSummary"></div>
+    <div id="renterList"></div>
+    <button class="btn ghost sm" type="button" id="renterMore" style="display:none">Show more</button>
+    <p class="note" id="renterNote"></p>
+  </div>
+  <div class="card rent-only" id="rentCheckCard">
+    <h2>Is this rent fair?</h2>
+    <p class="hint">Enter the town or ZIP code and the rent you were quoted. We compare it with what rentals there typically cost.</p>
+    <div class="grid">
+      <label>Town or ZIP code<input id="rc-place" list="rcPlaces" placeholder="e.g. Montclair or 07042" autocomplete="off"></label>
+      <label>Bedrooms<select id="rc-br"><option value="2">2 bedrooms</option><option value="3">3 bedrooms</option><option value="typ">Not sure</option></select></label>
+      <label>Rent you were quoted ($/mo)<input id="rc-rent" inputmode="numeric" placeholder="e.g. 2,400" autocomplete="off"></label>
+    </div>
+    <datalist id="rcPlaces"></datalist>
+    <div id="rentCheckOut"></div>
   </div>
   <div class="card welcome" id="welcome" style="display:none" hidden>
     <div class="flexbar" style="margin:0"><h2 style="margin:0">New here? Start with these steps</h2><button class="btn sm ghost" id="welcomeX">Got it</button></div>
@@ -1378,6 +1450,30 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p class="note" id="g-count"></p>
     <div id="g-list" class="glist"></div>
     <p class="note" style="margin-top:14px">Definitions are educational, not legal or tax advice. NJ rules change — follow the official links and check with a NJ attorney or CPA before acting.</p>
+  </div>
+</section>
+
+<!-- RENT OR BUY -->
+<section class="view" id="v-rentbuy">
+  <div class="card">
+    <h2>Should you keep renting, or buy?</h2>
+    <p class="hint">Compare what you'd have after renting and investing the difference, versus buying a similar home in the same town. Pick a town, then change any number.</p>
+    <div class="grid">
+      <label>Town or ZIP code<input id="rb-place" list="rcPlaces" placeholder="e.g. Vernon or 07462" autocomplete="off"></label>
+      <label>Your rent ($/mo)<input id="rb-rent" inputmode="numeric" autocomplete="off"></label>
+      <label>Price of a similar home ($)<input id="rb-price" inputmode="numeric" autocomplete="off"></label>
+      <label>Down payment<select id="rb-down"><option value="5">5%</option><option value="10">10%</option><option value="20" selected>20%</option></select></label>
+    </div>
+    <label class="rbstay">How long you'd stay: <b id="rb-stay-v">7 years</b><input type="range" id="rb-stay" min="1" max="30" step="1" value="7"></label>
+    <details class="rbassume"><summary>Assumptions you can change</summary>
+      <div class="grid">
+        <label>Home value growth per year<select id="rb-g"><option value="2">2%</option><option value="3" selected>3%</option><option value="4">4%</option></select></label>
+        <label>Rent increase per year<select id="rb-gr"><option value="2">2%</option><option value="3" selected>3%</option><option value="4">4%</option></select></label>
+        <label>Investment return per year<select id="rb-inv"><option value="4">4%</option><option value="5" selected>5%</option><option value="6">6%</option></select></label>
+      </div>
+      <p class="note">Also built in, the same as the rest of this site: your mortgage rate under Where to buy (today's 30-year average by default), closing costs worked out line by line, insurance and mortgage insurance, upkeep of 1% of the home's value a year, property tax and insurance rising 3% a year, and 6% to sell.</p>
+    </details>
+    <div id="rbOut"></div>
   </div>
 </section>
 
@@ -3670,6 +3766,7 @@ function syncZipBuyer(){
 function showView(v){
   try{ if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path:"view-"+v, title:"Tab: "+v, event:true}); }catch(e){}
   if (v==="zips"){ try{ syncZipBuyer(); renderZips(); }catch(e){ console.warn(e); } }
+  if (v==="rentbuy"){ try{ if (AUD!=="renter") setAud("renter"); rbEnsurePlace(); renderRentBuy(); }catch(e){ console.warn(e); } }
   if (v==="deal" && AUD==="buyer"){ try{ if (dealMode!=="own"){ const ob=document.querySelector('#dealMode button[data-m="own"]'); if (ob) ob.click(); } carryBuyerInputs(); renderDeal(); }catch(e){ console.warn(e); } }
   const navV = (v==="resources"||v==="data") ? "learn" : v;
   document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.v===navV));
@@ -3966,24 +4063,25 @@ const AUD_OFFER = {
     types:["First-time buyer","Moving up or relocating to NJ","Real estate agent / lender","Investor"], cl:"Towns or counties I'm looking in (optional)", ph:"e.g. Montclair, Bergen County",
     ok:"Email me the monthly home buyer update and occasional NJ home-buying news."}
 };
-let AUD = store.get("aud", null); if (AUD!=="buyer" && AUD!=="investor") AUD = null;
+let AUD = store.get("aud", null); if (AUD!=="buyer" && AUD!=="investor" && AUD!=="renter") AUD = null;
 function setAud(a, save=true){
   const prev = AUD;
   AUD = a; if (save) store.set("aud", a);
   document.body.dataset.aud = a || "";
   document.querySelectorAll("#audSeg button").forEach(b=>b.classList.toggle("on", !!a && b.dataset.a===a));
-  try{ if (!zSortTouched) $("z-sort").value = a==="buyer" ? "v2" : "cf"; }catch(e){}
+  try{ if (!zSortTouched && a!=="renter") $("z-sort").value = a==="buyer" ? "v2" : "cf"; }catch(e){}
   try{ placeQuick(a==="buyer"); }catch(e){ console.warn(e); }
   try{
     const mr = $("d-myrent");
     if (a==="buyer" && mr.value==="2200" && !mr.dataset.t) mr.value = "0";
     else if (a!=="buyer" && mr.value==="0" && !mr.dataset.t) mr.value = "2200";
     // investors should not land on the "buy to live here" plan a buyer left behind
-    if (a!=="buyer" && prev==="buyer" && dealMode==="own"){ const rb = document.querySelector('#dealMode button[data-m="rental"]'); if (rb) rb.click(); }
+    if (a==="investor" && prev==="buyer" && dealMode==="own"){ const rb = document.querySelector('#dealMode button[data-m="rental"]'); if (rb) rb.click(); }
     if (save && prev!==a && typeof renderDeal==="function") renderDeal();
   }catch(e){ console.warn(e); }
   if (save && prev!==a){ try{ renderHero(); renderBuyer(); renderZips(); }catch(e){ console.warn(e); } }
-  const o = AUD_OFFER[a||"investor"], set = (id,v)=>{ const e=$(id); if (e) e.textContent = v; };
+  const o = AUD_OFFER[a] || AUD_OFFER.investor, set = (id,v)=>{ const e=$(id); if (e) e.textContent = v; };
+  if (a==="renter"){ try{ renderRenter(); renderRentCheck(); }catch(e){ console.warn(e); } }
   set("hdrSubscribe", a ? o.btn : "Free monthly report"); set("leadInT", a ? o.inT : "Get the free NJ monthly update"); set("leadInD", a ? o.inD : "Mortgage rates, price and rent moves, and new public data for New Jersey, once a month. No spam; unsubscribe anytime.");
   try{ if (mapBuilt) mapAudSync(); }catch(e){ console.warn(e); }
 }
@@ -4055,6 +4153,8 @@ $("hdrSubscribe").onclick = ()=>openLead("report");
   $("enBuy").onclick = ()=>{ setAud("buyer"); showView("find"); const e=$("buyerCard"); if (e) e.scrollIntoView({behavior:"smooth",block:"start"}); };
   $("enBuyCheck").onclick = ()=>toDeal("buyer","own");
   $("enCheck").onclick = ()=>toDeal("investor","rental");
+  $("enRent").onclick = ()=>{ setAud("renter"); showView("find"); const e=$("renterCard"); if (e) e.scrollIntoView({behavior:"smooth",block:"start"}); const i=$("r-inc"); if (i) setTimeout(()=>i.focus({preventScroll:true}),400); };
+  $("enRentBuy").onclick = ()=>{ setAud("renter"); showView("rentbuy"); };
   $("enFind").onclick = ()=>{ setAud("investor"); showView("find"); const e=$("budgetCard"); if (e) e.scrollIntoView({behavior:"smooth",block:"start"}); };
   document.querySelectorAll("#dealMode button").forEach(b=>b.addEventListener("click",()=>setAud(b.dataset.m==="own"?"buyer":"investor")));
   setAud(AUD, false);
@@ -4875,6 +4975,179 @@ store.set = (k, v) => { localSet(k, v); if (k === "saved") cloudSave(); };
 })();
 renderLW(); fillCountySelects(); setMode("rental"); syncFees(); renderCompTable(); renderAll(); renderDeal();
 renderComps(); cloudInit();
+
+// ================= RENTERS (v61) =================
+// Where can I afford to rent? / Is this rent fair? / Rent or buy. Uses the same ZIP data and ownership math as the buyer tools.
+let rentN = 10;
+const numVal = id => { const e=$(id); return e ? (+String(e.value).replace(/[^0-9.]/g,"")||0) : 0; };
+const rentFor = (c, br) => br==="2" ? (c.fmr2||c.rent) : br==="3" ? (c.fmr3||c.rent) : c.rent;
+const hasRC = c => !!(c && c.rcInfo && !c.rcInfo.legacy);
+function rentPlace(q){
+  q = String(q||"").trim(); if (!q) return null;
+  const z = q.match(/\b\d{5}\b/); if (z){ const c = ZIPP.find(x=>x.zip===z[0]); if (c) return c; }
+  const ql = q.toLowerCase().replace(/\s*\(.*$/,"").replace(/,?\s*(nj|new jersey)$/,"").trim(); if (!ql) return null;
+  const eq = ZIPP.filter(c=>String(c.area).toLowerCase()===ql); if (eq.length) return eq[0];
+  return ZIPP.find(c=>String(c.area).toLowerCase().startsWith(ql)) || null;
+}
+const placeOpt = c => `${c.area} (${c.zip})`;
+function renterRowHTML(r, i, br){
+  const c = r.c, tags = [];
+  tags.push(r.st==="ok" ? `<span class="pill">Under 30% of income</span>` : `<span class="pill w" title="HUD counts households paying more than 30% of income for housing as cost-burdened.">30–50% of income</span>`);
+  if (r.safe>=75) tags.push(`<span class="pill">Lower reported crime</span>`); else if (r.safe<35) tags.push(`<span class="pill w">Higher reported crime</span>`);
+  if (hasRC(c)) tags.push(`<span class="pill" title="${c.rcInfo.town}: ${c.rcInfo.rule}">Town has rent control</span>`);
+  const kv = [
+    ["Typical rent, any size (Zillow"+(c.rentSrc==="zillow"?"":", estimated")+")", fmt$(c.rent)+"/mo"],
+    ...(c.rentYoY!=null ? [["Rent change in the last year", (c.rentYoY>0?"+":"")+c.rentYoY+"%"]] : []),
+    ["HUD fair market rent, 2 bedrooms", c.fmr2 ? fmt$(c.fmr2)+"/mo" : "n/a"], ["HUD fair market rent, 3 bedrooms", c.fmr3 ? fmt$(c.fmr3)+"/mo" : "n/a"],
+    ["Income that keeps this rent under 30%", fmt$(Math.ceil(r.rent*12/0.30/1000)*1000)+" a year"],
+    ...(hasRC(c) ? [["Rent control", c.rcInfo.town+": "+c.rcInfo.rule+". Confirm with the town; many buildings are exempt."]] : []),
+    ...(c.cm ? [["Nearest train", c.cm.st+" ("+(SYSN[c.cm.sys]||"rail")+"), "+c.cm.stMi+" mi"]] : []),
+    ["Safety score", Math.round(r.safe)+" of 100"], [c.schD ? "Schools ("+c.schD.name+" district)" : "Schools (county estimate)", (+c.sch).toFixed(1)+" of 10"]
+  ].map(([k,v])=>`<span>${k}</span><span>${v}</span>`).join("");
+  return `<div class="row">
+    <div class="n">${i+1}</div>
+    <div><div class="t">${placeLabel(c)}</div>
+      <div class="m">${fmt$(r.rent)}/mo ${br==="typ" ? "typical rent" : br+"-bedroom fair market rent"} · ${c.county} County</div>
+      <div style="margin-top:4px">${tags.join("")}</div></div>
+    <div class="s">${pct(r.s,0)}<small>of income</small></div>
+    <div class="detail"><div class="kv">${kv}</div>
+      <div class="btns" style="margin-top:10px"><button class="btn sm" type="button" data-rbgo="${c.zip}">Rent or buy here →</button></div></div>
+  </div>`;
+}
+function renderRenter(){
+  const sum=$("renterSummary"), list=$("renterList"), more=$("renterMore"), note=$("renterNote"); if (!sum) return;
+  const inc=numVal("r-inc"), br=$("r-br").value, cty=$("r-county").value, sort=$("r-sort").value;
+  store.set("renter", {inc, br, cty, sort});
+  note.innerHTML = `Typical rent is Zillow's observed rent where available; elsewhere it is estimated from county rents and HUD's fair market rents, so treat it as a rough guide. HUD sets fair market rents near the 40th percentile of local rents (including utilities) for a standard unit, so many listings run higher. Rent control: towns with a local rent control or rent leveling ordinance (NJ DCA survey); many buildings are exempt, so confirm with the town. Two ZIP codes made up mostly of 55+ communities are left out.`;
+  if (!(inc>0)){ sum.innerHTML = `<div class="verdict v-ok">Enter your household income to see where the rent fits.</div>`; list.innerHTML = ""; more.style.display = "none"; return; }
+  const gross = inc/12;
+  let rows = ZIPP.filter(c=>rentFor(c,br)>0 && !AGE55[c.zip] && (!cty || c.county===cty)).map(c=>{ const rent=rentFor(c,br), sh=rent/gross; return {c, rent, s:sh, st: sh<=0.30 ? "ok" : sh<=0.50 ? "st" : "over", safe:safety(c), liv:livability(c)}; });
+  const pool = rows.length, nOk = rows.filter(r=>r.st==="ok").length, nSt = rows.filter(r=>r.st==="st").length;
+  rows = rows.filter(r=>r.st!=="over");
+  const SORT = {share:(x,y)=>x.s-y.s, safe:(x,y)=>y.safe-x.safe, liv:(x,y)=>y.liv-x.liv};
+  rows.sort((x,y)=>(x.st===y.st ? 0 : x.st==="ok" ? -1 : 1) || (SORT[sort]||SORT.share)(x,y));
+  const seen = {}, shown = [];
+  rows.forEach(r=>{ const k=r.c.area+"|"+r.c.county; seen[k]=(seen[k]||0)+1; if (seen[k]<=2) shown.push(r); });
+  const target = Math.floor(gross*0.30/10)*10, what = br==="typ" ? "a typical rent" : "a "+br+"-bedroom fair market rent";
+  sum.innerHTML = `<div class="verdict ${nOk?"v-good":nSt?"v-ok":"v-bad"}"><b>${nOk}</b> of ${pool} ZIP codes${cty?" in "+cty+" County":""} have ${what} under 30% of your income${nSt?`, and <b>${nSt}</b> more are at 30–50%`:""}. Rent of about <b>${fmt$(target)}</b> a month or less keeps it under 30%.</div>`;
+  const n = Math.min(rentN, shown.length);
+  list.innerHTML = shown.slice(0,n).map((r,i)=>renterRowHTML(r,i,br)).join("");
+  more.style.display = shown.length>n ? "" : "none"; more.textContent = `Show more (${shown.length-n} left)`;
+  list.querySelectorAll(".row").forEach(r=>r.onclick=e=>{ if (!e.target.closest(".detail")) r.classList.toggle("open"); });
+  list.querySelectorAll("[data-rbgo]").forEach(x=>x.onclick=e=>{ e.stopPropagation(); openRentBuy(x.dataset.rbgo); });
+}
+function renderRentCheck(){
+  const out=$("rentCheckOut"); if (!out) return;
+  const q=$("rc-place").value, c=rentPlace(q), rent=numVal("rc-rent"), br=$("rc-br").value;
+  if (!c){ out.innerHTML = q.trim().length>=3 ? `<div class="verdict v-ok">We couldn't find that town or ZIP code in New Jersey. Try a 5-digit ZIP code.</div>` : ""; return; }
+  const hud = br==="2" ? c.fmr2 : br==="3" ? c.fmr3 : null, ref = hud || c.rent;
+  const refLbl = hud ? `HUD's ${br}-bedroom fair market rent` : "the typical rent (any size)";
+  let html = "";
+  if (rent>0 && ref>0){
+    const d = rent/ref - 1, cls = d<=0.10 ? "v-good" : d<=0.25 ? "v-ok" : "v-bad";
+    html += `<div class="verdict ${cls}">${
+      d < -0.10 ? `<b>Below typical.</b> ${fmt$(rent)} is about ${Math.round(-d*100)}% under ${refLbl} in ${c.area} (${fmt$(ref)}).`
+      : d <= 0.10 ? `<b>About typical.</b> ${fmt$(rent)} is within 10% of ${refLbl} in ${c.area} (${fmt$(ref)}).`
+      : d <= 0.25 ? `<b>Somewhat above typical.</b> ${fmt$(rent)} is about ${Math.round(d*100)}% over ${refLbl} in ${c.area} (${fmt$(ref)}). A newer building, more space or included utilities can explain it.`
+      : `<b>Well above typical.</b> ${fmt$(rent)} is about ${Math.round(d*100)}% over ${refLbl} in ${c.area} (${fmt$(ref)}). Ask what's included, or compare a few other listings.`}</div>`;
+  }
+  html += `<div class="kv" style="margin-top:12px"><span><b>${placeLabel(c)}</b></span><span>${c.county} County</span>
+    <span>Typical rent, any size (Zillow${c.rentSrc==="zillow"?"":", estimated"})</span><span>${fmt$(c.rent)}/mo</span>
+    <span>HUD fair market rent, 2 bedrooms</span><span>${c.fmr2?fmt$(c.fmr2)+"/mo":"n/a"}</span>
+    <span>HUD fair market rent, 3 bedrooms</span><span>${c.fmr3?fmt$(c.fmr3)+"/mo":"n/a"}</span>
+    ${c.rentYoY!=null?`<span>Rent change in the last year</span><span>${c.rentYoY>0?"+":""}${c.rentYoY}%</span>`:""}
+    ${hasRC(c)?`<span>Rent control</span><span>${c.rcInfo.town}: ${c.rcInfo.rule}</span>`:""}</div>
+    <p class="note" style="margin-top:8px">HUD fair market rents are set near the 40th percentile of local rents, so many listings run higher. A guide, not an appraisal.${hasRC(c)?" If the building is covered by the town's rent control, yearly increases may be capped; ask the town's rent board.":""}</p>`;
+  out.innerHTML = html;
+}
+// ---- rent or buy ----
+let rbPlace = null;
+function rbSetPlace(c){
+  if (!c) return; rbPlace = c;
+  $("rb-place").value = placeOpt(c);
+  $("rb-rent").value = Math.round((c.fmr3||c.rent)/50)*50;
+  $("rb-price").value = (Math.round(c.price/1000)*1000).toLocaleString();
+  $("rb-rent").value = (+$("rb-rent").value).toLocaleString();
+}
+function rbEnsurePlace(){
+  if (rbPlace) return;
+  const last = store.get("rbzip", null);
+  rbSetPlace(ZIPP.find(c=>c.zip===last) || ZIPP.find(c=>c.zip==="07462") || ZIPP[0]);
+}
+function openRentBuy(zip){ const c = ZIPP.find(x=>x.zip===zip); if (c) rbSetPlace(c); showView("rentbuy"); }
+function rbSim(c, rent, price, down, g, gr, inv){
+  const b = {...readBuyer(), loan:"conv", down, price, inc:0, debt:0};
+  const d = buyerD(c, b), o = computeOwn(d), mr = o.rate/1200, mInv = Math.pow(1+inv,1/12)-1, up = o.cash0;
+  let bal = o.loan, rentP = up, ownP = 0;
+  const out = [{y:0, rentNW:rentP, ownNW:price*0.94-bal, bal, ownP:0, val:price}];
+  for (let m=1; m<=360; m++){
+    const yr = Math.floor((m-1)/12), val = price*Math.pow(1+g,yr), grow = Math.pow(1.03,yr);
+    bal = Math.max(0, bal-(o.pi-bal*mr));
+    const mi = o.miOn && bal>0.78*o.price ? o.mi : 0;
+    const own = o.pi + mi + (o.tax+o.ins)*grow + val*0.01/12, r = rent*Math.pow(1+gr,yr);
+    rentP *= 1+mInv; ownP *= 1+mInv; if (own>r) rentP += own-r; else ownP += r-own;
+    if (m%12===0){ const Y=m/12, v=price*Math.pow(1+g,Y); out.push({y:Y, rentNW:rentP, ownNW:v*0.94-bal+ownP, bal, ownP, val:v}); }
+  }
+  const be = out.find(p=>p.y>0 && p.ownNW>=p.rentNW);
+  return {o, up, out, be: be ? be.y : null};
+}
+function renderRentBuy(){
+  const box=$("rbOut"); if (!box) return;
+  const c = rentPlace($("rb-place").value) || rbPlace;
+  if (!c){ box.innerHTML = `<div class="verdict v-ok">Pick a New Jersey town or ZIP code to start.</div>`; return; }
+  if (c!==rbPlace){ rbSetPlace(c); }
+  store.set("rbzip", c.zip);
+  const rent = numVal("rb-rent"), price = numVal("rb-price"), down = +$("rb-down").value, stay = +$("rb-stay").value;
+  const g = +$("rb-g").value/100, gr = +$("rb-gr").value/100, inv = +$("rb-inv").value/100;
+  $("rb-stay-v").textContent = stay+(stay===1?" year":" years");
+  if (!(rent>0) || !(price>0)){ box.innerHTML = `<div class="verdict v-ok">Enter your rent and the price of a similar home.</div>`; return; }
+  const R = rbSim(c, rent, price, down, g, gr, inv), at = R.out[stay], diff = at.ownNW - at.rentNW, buy = diff >= 0;
+  const yrs = n => n+(n===1?" year":" years");
+  const top = Math.ceil(Math.max(...R.out.map(p=>Math.max(p.ownNW,p.rentNW)))/250000)*250000 || 250000;
+  const X = y => 60+y*19, Y = v => 250-Math.max(0,v)/top*230;
+  const pts = k => R.out.map(p=>X(p.y).toFixed(1)+","+Y(p[k]).toFixed(1)).join(" ");
+  const rentLines = [["Down payment and closing costs kept", fmt$(R.up)], ["Growth on that cash", fmt$(R.up*(Math.pow(1+inv,stay)-1))], ["Monthly savings invested, with growth", fmt$(Math.max(0, at.rentNW - R.up*Math.pow(1+inv,stay)))]];
+  const ownLines = [["Home value", fmt$(at.val)], ["Minus loan left", "−"+fmt$(at.bal)], ["Minus 6% to sell", "−"+fmt$(at.val*0.06)], ...(at.ownP>1 ? [["Plus savings invested", fmt$(at.ownP)]] : [])];
+  const kv = L => `<div class="kv">${L.map(([k,v])=>`<span>${k}</span><span>${v}</span>`).join("")}</div>`;
+  box.innerHTML = `
+    <div class="rbv ${buy?"":"rent"}"><small>IF YOU STAY ${yrs(stay).toUpperCase()} IN ${String(c.area).toUpperCase()}</small>
+      <b>${buy ? "Buying comes out about "+fmtK(diff)+" ahead." : "Renting comes out about "+fmtK(-diff)+" ahead."}</b>
+      <span>${R.be ? "Buying pulls ahead after about "+yrs(R.be)+". "+(stay<R.be ? "If you move sooner, closing costs, selling costs and interest outweigh what you build." : "The longer you stay, the more the home's value and the paid-down loan add up.") : "With these numbers, renting and investing the difference stays ahead for all 30 years."}</span></div>
+    <div class="rbchart"><div class="lg"><b>What you'd have, year by year</b><span><span><i style="background:var(--accent)"></i>Buying</span> &nbsp; <span><i style="background:var(--clay)"></i>Renting and investing</span></span></div>
+      <svg viewBox="0 0 640 290" width="100%" role="img" aria-label="Buying versus renting over 30 years. ${R.be ? "Buying pulls ahead after "+yrs(R.be)+"." : "Renting stays ahead."}" style="display:block;margin-top:6px">
+        <g stroke="var(--line)"><line x1="60" y1="20" x2="630" y2="20"/><line x1="60" y1="135" x2="630" y2="135"/><line x1="60" y1="250" x2="630" y2="250"/></g>
+        <g font-size="11" fill="var(--muted)"><text x="52" y="24" text-anchor="end">${fmtK(top)}</text><text x="52" y="139" text-anchor="end">${fmtK(top/2)}</text><text x="52" y="254" text-anchor="end">$0</text>
+          ${[0,5,10,15,20,25,30].map(y=>`<text x="${X(y)}" y="270" text-anchor="${y===30?"end":"middle"}">${y===30?"30 yrs":y}</text>`).join("")}</g>
+        <line x1="${X(stay)}" y1="14" x2="${X(stay)}" y2="250" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <polyline points="${pts("rentNW")}" fill="none" stroke="var(--clay)" stroke-width="3" stroke-linejoin="round"/>
+        <polyline points="${pts("ownNW")}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>
+        ${R.be ? `<circle cx="${X(R.be)}" cy="${Y(R.out[R.be].ownNW)}" r="7" fill="var(--card)" stroke="var(--accent)" stroke-width="3"/>` : ""}
+      </svg>
+      <p class="note">${R.be ? "The circle marks the year buying pulls ahead. " : ""}The dashed line is how long you said you'd stay.</p></div>
+    <div class="rbsides">
+      <div class="rbside ${buy?"win":""}"><h3>If you buy <small>${fmt$(R.o.total+price*0.01/12)}/mo at first</small></h3>${kv(ownLines)}<div class="tot"><span>You'd have</span><b>${fmt$(at.ownNW)}</b></div></div>
+      <div class="rbside ${buy?"":"win"}"><h3>If you rent <small>${fmt$(rent)}/mo at first</small></h3>${kv(rentLines)}<div class="tot"><span>You'd have</span><b>${fmt$(at.rentNW)}</b></div></div>
+    </div>
+    <p class="note" style="margin-top:10px">Buying's monthly cost includes the mortgage (${(+R.o.rate).toFixed(2)}%, ${down}% down), property tax at ${c.tax}%, insurance${R.o.miOn?", mortgage insurance":""} and 1% a year for upkeep. Rent starts at HUD's 3-bedroom fair market rent for the area; change it to the rent you actually pay for a similar home. Estimates, not financial advice: returns, rents and home prices can all differ.</p>`;
+}
+(function initRenter(){
+  try{
+    const counties = [...new Set(ZIPP.map(c=>c.county))].sort();
+    $("r-county").insertAdjacentHTML("beforeend", counties.map(c=>`<option value="${c}">${c}</option>`).join(""));
+    $("rcPlaces").innerHTML = ZIPP.slice().sort((a,b)=>String(a.area).localeCompare(String(b.area))).map(c=>`<option value="${placeOpt(c)}"></option>`).join("");
+    const st = store.get("renter", null);
+    if (st){ if (st.inc) $("r-inc").value = (+st.inc).toLocaleString(); if (st.br) $("r-br").value = st.br; if (st.cty) $("r-county").value = st.cty; if (st.sort) $("r-sort").value = st.sort; }
+    const fmtIn = id => { const e=$(id); e.addEventListener("blur", ()=>{ const v=numVal(id); if (v>0) e.value = v.toLocaleString(); }); };
+    ["r-inc","rc-rent","rb-rent","rb-price"].forEach(fmtIn);
+    ["r-inc","r-br","r-county","r-sort"].forEach(id=>$(id).addEventListener(id==="r-inc"?"input":"change", ()=>{ rentN = 10; renderRenter(); }));
+    $("renterMore").onclick = ()=>{ rentN += 10; renderRenter(); };
+    ["rc-place","rc-rent"].forEach(id=>$(id).addEventListener("input", renderRentCheck)); $("rc-br").addEventListener("change", renderRentCheck);
+    $("rb-place").addEventListener("change", ()=>{ const c=rentPlace($("rb-place").value); if (c){ rbSetPlace(c); renderRentBuy(); } });
+    ["rb-rent","rb-price","rb-stay"].forEach(id=>$(id).addEventListener("input", renderRentBuy));
+    ["rb-down","rb-g","rb-gr","rb-inv"].forEach(id=>$(id).addEventListener("change", renderRentBuy));
+    if (AUD==="renter"){ renderRenter(); renderRentCheck(); }
+  }catch(e){ console.warn("renter init", e); }
+})();
 (()=>{ const h=location.hash.slice(1); if (h && $("v-"+h)) showView(h); })();
 var appStarted = true;
 try{ $("ftYear").textContent = new Date().getFullYear(); document.querySelectorAll(".ft-brand,.ft-brand2").forEach(e=>e.textContent = CONFIG.brand || e.textContent);
