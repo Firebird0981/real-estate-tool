@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found | Garden State Yield</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231f4a37'/%3E%3Cpath d='M9 21 20 11l11 10' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f3ecdf;color:#1c2420;font-family:'Public Sans',system-ui,sans-serif;padding:24px;box-sizing:border-box}
+main{max-width:560px}
+.brand{font:600 22px 'Fraunces',Georgia,serif;color:#1f4a37;text-decoration:none}
+h1{font:600 clamp(36px,7vw,56px)/1.05 'Fraunces',Georgia,serif;color:#1f4a37;letter-spacing:-.02em;margin:28px 0 12px}
+h1 em{color:#a8482a}
+p{font-size:18px;line-height:1.55;color:#4a5550;margin:0 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btns a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none}
+.pri{background:#1f4a37;color:#fbf8f1}.sec{border:1px solid #d9d1c1;color:#1f4a37;background:#fffdf8}
+</style>
+</head>
+<body>
+<main>
+  <a class="brand js-home" href="https://firebird0981.github.io/real-estate-tool/">Garden State Yield</a>
+  <h1>This page <em>moved</em> or never existed.</h1>
+  <p>The link may be old or mistyped. The tools and all 438 town pages are still here.</p>
+  <div class="btns">
+    <a class="pri js-home" href="https://firebird0981.github.io/real-estate-tool/">Open the tools</a>
+    <a class="sec js-towns" href="https://firebird0981.github.io/real-estate-tool/towns/">Browse all towns</a>
+  </div>
+</main>
+<script>
+// works on github.io/real-estate-tool/ today and on a custom domain later
+(function(){ var b = location.pathname.indexOf('/real-estate-tool/') === 0 ? '/real-estate-tool/' : '/';
+  document.querySelectorAll('.js-home').forEach(function(a){ a.href = b; });
+  document.querySelectorAll('.js-towns').forEach(function(a){ a.href = b + 'towns/'; }); })();
+</script>
+</body>
+</html>
