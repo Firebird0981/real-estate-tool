@@ -1,0 +1,42 @@
+# tools/
+
+Helper scripts for the site. They're not part of the website itself (nothing links to them). Run every command from the repo root.
+
+**The habit:** any script used to build, fix, check or refresh the site gets saved here and committed with the change it made. No more scripts in temporary folders.
+
+## Setup (once)
+
+```
+pip install playwright
+python -m playwright install chromium
+```
+
+`check_site.py` and `seo_titles.py` need only Python 3. The browser tools need Playwright. To use your installed Chrome instead of Playwright's, set `CHROME_PATH` to its location.
+
+## Before every push
+
+```
+python3 tools/check_site.py
+python3 tools/browser_check.py
+```
+
+Both must say they passed.
+
+| Script | What it does |
+| --- | --- |
+| `check_site.py` | Static checks, no browser needed. Every internal link and sitemap URL exists, every real town page is in the sitemap, JSON-LD parses, titles are 61 characters or fewer and descriptions 160 or fewer, no ZIP's county disagrees with its municipality, and town intro prices are rounded. |
+| `browser_check.py` | Headless Chrome at desktop and phone width. No JavaScript errors on any tab for buyers or investors, the homepage $120k card matches Where to buy, and a town page and an old forwarding address work. It blocks GoatCounter so tests don't count as visits. Add `--shots out/` to save screenshots of every tab. |
+| `seo_titles.py` | Rebuilds titles, meta descriptions, breadcrumb JSON-LD and rounded intro prices from each page's own content. Dry run by default; add `--apply` to write. Run it after any data refresh that changes town pages. |
+| `og/og.html` and `og/render_og.py` | The share image shown when the link is posted. Update the three monthly costs in `og.html` to match the homepage card, then run `python3 tools/og/render_og.py` to rewrite `og-image.png`. |
+
+## oneoff/
+
+Changes already applied, kept as a record and as worked examples of changing the data and patching every town page the same way. Don't run them again; they check that the old text is present and stop if it isn't.
+
+- `2026-12-07-fix-counties.py`: ZIP 08887 moved to Readington and 07865 to Warren County, with forwarding pages, the towns index, `towns.json`, the sitemap and the "similar towns" lists.
+- `2026-12-07-hero-card-fix.py`: the homepage card uses Where to buy's defaults.
+
+## Still missing
+
+- A town page generator, built from `towns/*/index.html` and `index.html`'s data, so a data refresh can rebuild all town pages at once. The original was lost.
+- A data refresh script (Zillow, Freddie Mac, NJ tax rates).

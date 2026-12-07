@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Browser smoke test: opens the site in headless Chrome at desktop and phone width.
+
+    pip install playwright
+    python -m playwright install chromium      # once
+    python3 tools/browser_check.py              # add --shots out/ to save screenshots
+
+Uses its own local web server (the site is served at /real-estate-tool/ like GitHub Pages),
+and blocks every outside request (fonts, GoatCounter), so test runs never count as visits.
+Set CHROME_PATH to use an installed Chrome instead of Playwright's.
+
+Checks: no JavaScript errors on any tab for buyers and investors; the homepage $120k card
+shows the same count as Where to buy at $120,000; a town page loads; an old town address
+forwards to its new page. Exits with status 1 if anything fails.
+"""
+import functools, http.server, os, re, sys, threading
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PREFIX = "/real-estate-tool"
+
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def translate_path(self, path):
+        path = path.split("?", 1)[0].split("#", 1)[0]
+        if path.startswith(PREFIX):
+            path = path[len(PREFIX):] or "/"
+        return super().translate_path(path)
+
+    def log_message(self, *a):
+        pass
+
+
+def serve():
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Handler, directory=ROOT))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, f"http://127.0.0.1:{srv.server_address[1]}{PREFIX}/"
+
+
+def main():
+    from playwright.sync_api import sync_playwright
+    shots = sys.argv[sys.argv.index("--shots") + 1] if "--shots" in sys.argv else None
+    if shots:
+        os.makedirs(shots, exist_ok=True)
+    srv, base = serve()
+    problems = []
+    with sync_playwright() as p:
+        kw = {"executable_path": os.environ["CHROME_PATH"]} if os.environ.get("CHROME_PATH") else {}
+        browser = p.chromium.launch(**kw)
+        for name, vp, phone in (("desktop", {"width": 1280, "height": 900}, False), ("phone", {"width": 390, "height": 844}, True)):
+            ctx = browser.new_context(viewport=vp, is_mobile=phone, has_touch=phone)
+            page = ctx.new_page()
+            errors = []
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            page.route("**/*", lambda r: r.continue_() if r.request.url.startswith("http://127.0.0.1") else r.abort())
+
+            page.goto(base)
+            page.wait_for_timeout(1500)
+            hero = page.inner_text("#heroCard")
+            m = re.search(r"(\d+)\s+of\s+(\d+)\s+ZIP codes", hero)
+            if shots:
+                page.screenshot(path=os.path.join(shots, f"home-{name}.png"))
+
+            for aud in ("buyer", "investor"):
+                for view in ("find", "map", "zips", "deal", "learn"):
+                    page.evaluate(f"() => {{ setAud('{aud}'); showView('{view}'); }}")
+                    page.wait_for_timeout(250)
+                    if shots:
+                        page.screenshot(path=os.path.join(shots, f"{aud}-{view}-{name}.png"), full_page=True)
+
+            page.evaluate("() => { setAud('buyer'); showView('find'); $('b-inc').value = 120000; renderBuyer(); }")
+            page.wait_for_timeout(500)
+            summary = page.inner_text("#buyerSummary")
+            w = re.search(r"(\d+)\s*\n\s*Under 28% of income", summary) or re.search(r"(\d+) ZIP codes have a typical home", summary)
+            if not m or not w:
+                problems.append(f"{name}: couldn't read the counts (card: {hero[:80]!r}, Where to buy: {summary[:80]!r})")
+            elif m.group(1) != w.group(1):
+                problems.append(f"{name}: homepage card says {m.group(1)} but Where to buy says {w.group(1)} at $120,000")
+
+            page.goto(base + "towns/readington-nj/")
+            page.wait_for_timeout(400)
+            if "Readington" not in page.inner_text("h1"):
+                problems.append(f"{name}: Readington town page didn't load")
+            page.goto(base + "towns/branchburg-township-hunterdon-county-nj/")
+            page.wait_for_timeout(1200)
+            if not page.url.rstrip("/").endswith("towns/readington-nj"):
+                problems.append(f"{name}: old Branchburg (Hunterdon) address didn't forward (ended at {page.url})")
+
+            problems += [f"{name}: JavaScript error: {e}" for e in errors]
+            ctx.close()
+        browser.close()
+    srv.shutdown()
+
+    if problems:
+        print(f"{len(problems)} problem(s):")
+        for x in problems:
+            print("  - " + x)
+        sys.exit(1)
+    print("Browser checks passed (desktop and phone).")
+
+
+if __name__ == "__main__":
+    main()

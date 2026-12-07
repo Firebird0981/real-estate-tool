@@ -15,7 +15,8 @@ A static site with no build step and no server.
   - `CONFIG` near the top of the main script holds the owner name, contact email, site URL and dates.
 - `towns/<slug>/index.html`: 437 static town pages, plus `towns/index.html` (directory), `towns/towns.json`, `towns/assets/town.css` and `town.js`. Each page has a `<script id="town-data">` JSON block. The generator that built these pages was lost; edit the pages with scripts that patch every file the same way, or rebuild a generator into `tools/` first.
 - Two town addresses are forwarding pages (noindex + canonical): `branchburg-township-hunterdon-county-nj` → `readington-nj`, `mansfield-township-hunterdon-county-nj` → `mansfield-township-warren-county-nj`.
-- `sitemap.xml`, `robots.txt`, `404.html`, `og-image.png` (share image, 1200x630), `apple-touch-icon.png`.
+- `sitemap.xml`, `robots.txt`, `404.html`, `og-image.png` (share image, 1200x630, made from `tools/og/og.html`), `apple-touch-icon.png`.
+- `tools/`: helper scripts (checks, SEO titles, share image). Not part of the website.
 - Analytics: GoatCounter (`larosec.goatcounter.com`). `showView()` sends one event per tab.
 
 ## Rules
@@ -33,11 +34,11 @@ A static site with no build step and no server.
 - `launch-ready`: ready to merge into `main`. Contains the launch fixes (share tags, canonical, 404, icon, data-problem links), the two wrong-county ZIP fixes (08887 Three Bridges is Readington; 07865 Port Murray is Mansfield, Warren County), the homepage card matching Where to buy, titles of 60 characters or fewer and descriptions of 160 or fewer, and BreadcrumbList/WebSite JSON-LD.
 - `renter-mode`: renter audience ("Where can I afford to rent", "Is this rent fair", rent vs buy). On hold. It was branched before `launch-ready`, so rebase it onto `launch-ready` and fix the town pages before using it.
 
-## Testing
+## Tools and testing
 
-- Serve the repo under the same path as GitHub Pages so relative links match: put the repo folder inside another folder as `real-estate-tool`, run `python3 -m http.server 8099` in that outer folder, and open http://localhost:8099/real-estate-tool/
-- Check: no console errors in each tab (buyer and investor), Where to buy at $120,000 shows the same count as the homepage card, all internal links resolve, every `sitemap.xml` URL exists, and all JSON-LD parses.
-- Check phone width (390 px) as well as desktop.
+- **Keep every helper script in `tools/` and commit it with the change it made**: generators, patch scripts, data refresh steps, checks. Never leave a script only in a temporary folder. One-time fixes go in `tools/oneoff/` with the date. See `tools/README.md`.
+- Before every push, run `python3 tools/check_site.py` (links, sitemap, JSON-LD, title lengths, county check) and `python3 tools/browser_check.py` (desktop and phone, every tab, homepage card vs Where to buy). Both must pass.
+- To click around by hand, serve the repo under the same path as GitHub Pages so relative links match: put the repo folder inside another folder as `real-estate-tool`, run `python3 -m http.server 8099` in that outer folder, and open http://localhost:8099/real-estate-tool/. Check phone width (390 px) as well as desktop.
 
 ## Data refresh notes
 
@@ -51,4 +52,4 @@ A static site with no build step and no server.
 3. Calmer Check a home: address and income first, result right away, details behind "Adjust the details". Also fix the loan type ("Conventional: 5% down") disagreeing with the 10% down payment field.
 4. Home value estimate in Check a home: assessed value ÷ town assessment ratio, plus last sale × ZIP home-value growth since the sale date, shown as a range.
 5. Map fixes: open already colored, phone label overlap, legend wording, hide the empty card, tap through to town pages, commute filter.
-6. Rebuild the town page generator into `tools/` so data updates don't mean hand-patching hundreds of files.
+6. Rebuild the town page generator into `tools/` so data updates don't mean hand-patching hundreds of files. Then a data refresh script in `tools/`.
