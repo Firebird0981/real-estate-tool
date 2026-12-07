@@ -1,0 +1,36 @@
+# New homepage: design spec (approved direction, Dec 7, 2026)
+
+The owner picked "Calmer homepage A + interactive map". The mockups were made on a Claude design canvas (private to the owner): https://claude.ai/artifact/3jZQx9oqUPWmdqjqpyPenH, page "Calmer homepage". Copies of their source are in this folder for reference:
+
+- `homepage-map-mockup.dc.html`: desktop version with the map (the approved design).
+- `homepage-phone-mockup.dc.html`: phone version without the map. Its town numbers still use the default safety filter (12 places at $120k); the real build should use all ZIPs like the map (44).
+
+These files use the canvas's component format (`<x-dc>`, `{{ holes }}`, a `Component` class), so they won't run on their own. Read them for layout, wording, colors and logic, then rebuild the page in the site's own HTML, CSS and JS.
+
+## Layout
+
+1. **Header:** logo ("Garden State Yield" with the small house mark) on the left; three plain text links on the right: Where to buy, Towns, Check a home. No audience cards, no "Explain as I go" toggle, no badges.
+2. **Hero:** headline "Can you afford to buy in New Jersey?", one line under it: "Type your income. The map shows where a typical home fits, using each town's real property tax." Then one input: "Your household income per year", with a $ prefix, prefilled with 120,000. The result updates as the user types; there is no submit button.
+3. **Two columns** (stacking on narrow screens):
+   - **Left:** the NJ ZIP map in a white card, with the legend above it and "Tap any area to see its numbers." below.
+   - **Right, nothing selected:** "Homes up to about $310,000 fit your budget." Then "44 New Jersey ZIP codes have a typical home under 28% of your income. Green on the map. The most livable:" Then three places (dot, name, county · ZIP, $/mo, % of income), each a button that selects it on the map. Then the "See all 44 places" button (goes to Where to buy).
+   - **Right, an area selected:** place name, "County · ZIP · tax rate", a badge ("Fits your budget · 26% of income" / "A stretch" / "Out of reach for now"), typical home and per-month tiles, one sentence on how far under or over the budget it is, a "See [town]'s town page" button, and a × to go back.
+4. Below: "Found a home already? Check its monthly cost" and "Buying a rental? Investor tools".
+5. **Footer, one line:** "Every NJ ZIP code · real town tax rates · free, no account. Estimates, not financial advice." with Sources, Privacy and Terms links. The long fine print moves to a Sources page.
+
+**Phone:** no map at first. Show the headline, the income box, the answer card with three places, then a "See it on the map" button. On phones, tapping small ZIP areas is hard, so test it before showing the map there.
+
+## Numbers
+
+- Use the same math as Where to buy: `buyerRows()` with 10% down and the default rate, **with no safety filter** (`safe = 0`), excluding 55+ ZIPs (`AGE55`). At $120,000: 44 fit, 70 are a stretch, $310,000 maximum price.
+- "Fits" = housing under 28% of gross income; "stretch" = 28-36%; "out of reach" = over 36%.
+- The three suggestions are the fitting ZIPs with the highest `livability()`; if fewer than three fit, fill with the closest stretch ones (amber dots).
+- Decide how Where to buy matches: it still applies its default safety filter (12 at $120k). Options: make the filter opt-in there, or say "44 places fit · 12 with lower reported crime" on the homepage.
+
+## Look
+
+- **Colors:** background #f6f2ea, cards #fffdf8, borders #e4ddd0, text #1c2420, secondary text #4f5a54 / #5b6660, accent (headline, buttons) #1f4a37.
+- **Map:** fits #3f8a5c; stretch #ecc46a; out of reach #9fb1bf (slate, chosen over clay); no data = diagonal stripes (#cfc6b6 lines on #f6f2ea, an SVG pattern), white #fffdf8 borders between ZIPs; the selected ZIP gets a 3px #1c2420 outline.
+- **Badges:** fits #3f8a5c with white text; stretch #ecc46a with #2a1d00; out of reach #9fb1bf with #14232e.
+- **Fonts:** Newsreader (weights 500 and 600) for the logo, headline, answer sentence and place name, **replacing Fraunces** (the owner chose it); Public Sans for everything else.
+- **Sizes:** headline 52px at weight 500, line-height 1.05 (34px on phones); answer sentence 28px; generous spacing; pill-shaped buttons.

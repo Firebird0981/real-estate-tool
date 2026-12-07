@@ -17,6 +17,7 @@ A static site with no build step and no server.
 - Two town addresses are forwarding pages (noindex + canonical): `branchburg-township-hunterdon-county-nj` → `readington-nj`, `mansfield-township-hunterdon-county-nj` → `mansfield-township-warren-county-nj`.
 - `sitemap.xml`, `robots.txt`, `404.html`, `og-image.png` (share image, 1200x630, made from `tools/og/og.html`), `apple-touch-icon.png`.
 - `tools/`: helper scripts (checks, SEO titles, share image). Not part of the website.
+- `docs/design/`: design specs and mockup source copies for planned changes. Not part of the website.
 - Analytics: GoatCounter (`larosec.goatcounter.com`). `showView()` sends one event per tab.
 
 ## Rules
@@ -48,7 +49,7 @@ A static site with no build step and no server.
 ## Next up (owner's priorities)
 
 1. Merge `launch-ready` into `main` after the owner's go and a phone test. Then a custom domain, Google Search Console and Bing Webmaster Tools, submitting `sitemap.xml`. With a custom domain, update the canonical, og:url, sitemap and JSON-LD URLs.
-2. New calmer homepage: one income box, a state map colored by fit (green under 28% of income, amber 28-36%, pale over), tap an area for its numbers, and three suggested places. Desktop shows the map; phone shows the box and list with a "See it on the map" button. The homepage shows all ZIPs (no safety filter); decide how Where to buy's default safety filter matches.
+2. New calmer homepage: **full spec in `docs/design/homepage.md`** (with copies of the mockup source). One income box, a state map colored by fit (green under 28% of income, amber 28-36%, slate over, striped for no data), tap an area for its numbers, and three suggested places. Newsreader replaces Fraunces. Desktop shows the map; phone shows the box and list with a "See it on the map" button. The homepage shows all ZIPs (no safety filter); decide how Where to buy's default safety filter matches.
 3. Calmer Check a home: address and income first, result right away, details behind "Adjust the details". Also fix the loan type ("Conventional: 5% down") disagreeing with the 10% down payment field.
 4. Home value estimate in Check a home: assessed value ÷ town assessment ratio, plus last sale × ZIP home-value growth since the sale date, shown as a range.
 5. Map fixes: open already colored, phone label overlap, legend wording, hide the empty card, tap through to town pages, commute filter.
