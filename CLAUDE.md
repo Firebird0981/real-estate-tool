@@ -1,0 +1,54 @@
+# Garden State Yield (GSY)
+
+Free New Jersey home-buying and rental-investing tools. Owner: Christian LaRose (not a licensed NJ agent, broker or lender). Live site: https://firebird0981.github.io/real-estate-tool/ (GitHub Pages, served from `main`).
+
+## How the site is built
+
+A static site with no build step and no server.
+
+- `index.html` (~770 KB): the whole app (HTML, CSS, JS and data in one file).
+  - Data lives in JSON `<script>` blocks: `nj-data` (ZIP rows: zip, area name, county, typical value, YoY, HUD rents, effective tax rate, ..., municipality, general tax rate), `nj-geo` (ZIP map shapes), `nj-sold` (NJ SR-1A sales by tax district), `nj-crime`, `nj-crimex`, `nj-schools`, `nj-schhs`, `nj-flood`, `nj-commute`, `nj-hud4`, `acs-data`.
+  - `ZIPP` is the processed ZIP list. Effective tax ÷ general tax rate = the town's assessment ratio.
+  - Audience: `body[data-aud]` = buyer | investor. Views: `setAud()`, `showView()`; tabs are Where to buy (`find`), Map (`map`), Look up a town (`zips`), Check a home (`deal`), Help & data (`learn`).
+  - Key functions: `readBuyer()`, `buyerRows()`, `renderBuyer()`, `computeOwn()`, `computeDeal()`, `renderMap()`, `livability()`, `safety()`, `njRecord()` (live NJ tax-record lookup from the browser, NJ Office of GIS parcels + MOD-IV ArcGIS service).
+  - The design refresh is an override layer between `/* REFRESH-START */` and `/* REFRESH-END */` at the end of the main `<style>`.
+  - `CONFIG` near the top of the main script holds the owner name, contact email, site URL and dates.
+- `towns/<slug>/index.html`: 437 static town pages, plus `towns/index.html` (directory), `towns/towns.json`, `towns/assets/town.css` and `town.js`. Each page has a `<script id="town-data">` JSON block. The generator that built these pages was lost; edit the pages with scripts that patch every file the same way, or rebuild a generator into `tools/` first.
+- Two town addresses are forwarding pages (noindex + canonical): `branchburg-township-hunterdon-county-nj` → `readington-nj`, `mansfield-township-hunterdon-county-nj` → `mansfield-township-warren-county-nj`.
+- `sitemap.xml`, `robots.txt`, `404.html`, `og-image.png` (share image, 1200x630), `apple-touch-icon.png`.
+- Analytics: GoatCounter (`larosec.goatcounter.com`). `showView()` sends one event per tab.
+
+## Rules
+
+- **Never put secrets (API keys, tokens, passwords) in any file.** The repo is public.
+- **Push to `main` only when the owner says so.** `main` is the live site. Work on a branch.
+- Every number is an estimate from public data, not financial, legal or real estate advice. Keep the disclaimers.
+- Describe places and prices, never the people who live there (fair housing). Use "Lowest reported crime", not "Safest".
+- No visitor personal data. Inputs stay in the browser (`localStorage`, prefix `njinv_`). Update the privacy page before collecting anything new.
+- No fees from agents, lenders or referrals, and no listing displays, until a NJ attorney has reviewed them.
+
+## Branches
+
+- `main`: the live site.
+- `launch-ready`: ready to merge into `main`. Contains the launch fixes (share tags, canonical, 404, icon, data-problem links), the two wrong-county ZIP fixes (08887 Three Bridges is Readington; 07865 Port Murray is Mansfield, Warren County), the homepage card matching Where to buy, titles of 60 characters or fewer and descriptions of 160 or fewer, and BreadcrumbList/WebSite JSON-LD.
+- `renter-mode`: renter audience ("Where can I afford to rent", "Is this rent fair", rent vs buy). On hold. It was branched before `launch-ready`, so rebase it onto `launch-ready` and fix the town pages before using it.
+
+## Testing
+
+- Serve the repo under the same path as GitHub Pages so relative links match: put the repo folder inside another folder as `real-estate-tool`, run `python3 -m http.server 8099` in that outer folder, and open http://localhost:8099/real-estate-tool/
+- Check: no console errors in each tab (buyer and investor), Where to buy at $120,000 shows the same count as the homepage card, all internal links resolve, every `sitemap.xml` URL exists, and all JSON-LD parses.
+- Check phone width (390 px) as well as desktop.
+
+## Data refresh notes
+
+- Zillow ZHVI/ZORI by ZIP and county (Zillow Research data downloads), Freddie Mac weekly 30-year rate, NJ Division of Taxation general and effective tax rates (2025 now; county 2026 tables are coming out, statewide 2026 table not yet posted), HUD Fair Market Rents, NJ State Police crime data, NJ School Performance Reports, NJ Transit commute, FEMA flood data.
+- After a refresh, update the "Data as of" dates, the town pages and the sitemap dates.
+
+## Next up (owner's priorities)
+
+1. Merge `launch-ready` into `main` after the owner's go and a phone test. Then a custom domain, Google Search Console and Bing Webmaster Tools, submitting `sitemap.xml`. With a custom domain, update the canonical, og:url, sitemap and JSON-LD URLs.
+2. New calmer homepage: one income box, a state map colored by fit (green under 28% of income, amber 28-36%, pale over), tap an area for its numbers, and three suggested places. Desktop shows the map; phone shows the box and list with a "See it on the map" button. The homepage shows all ZIPs (no safety filter); decide how Where to buy's default safety filter matches.
+3. Calmer Check a home: address and income first, result right away, details behind "Adjust the details". Also fix the loan type ("Conventional: 5% down") disagreeing with the 10% down payment field.
+4. Home value estimate in Check a home: assessed value ÷ town assessment ratio, plus last sale × ZIP home-value growth since the sale date, shown as a range.
+5. Map fixes: open already colored, phone label overlap, legend wording, hide the empty card, tap through to town pages, commute filter.
+6. Rebuild the town page generator into `tools/` so data updates don't mean hand-patching hundreds of files.
