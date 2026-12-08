@@ -55,3 +55,11 @@ Single-ZIP towns keep today's ZIP block (or none), with no cards.
 - Use the town page generator in `tools/` so all 437 pages change the same way. Before applying the design, confirm it reproduces today's pages with no differences.
 - Run `tools/check_site.py` and `tools/browser_check.py` before any push. Work on a branch; `main` only with the owner's go.
 - Keep the disclaimers and the fair housing wording.
+
+## Built (2026-12-08, branch `town-pages-merge`)
+
+- The Towns page is `towns/index.html` (static, so search engines see every town). The app's Towns tab sends buyers, and anyone who hasn't picked buyer or investor, there. Investors still get the ZIP code explorer in the app; each area name links to its town page with `?zip=`. A buyer who lands on `#zips` sees a short card pointing to the Towns page, with a button to switch to investing.
+- "See every town in X County" and the breadcrumb county link open the Towns page with that county filtered (`towns/#county-x`). "Compare with another town" now opens the Towns page.
+- The ZIP section stays where it was. At 390 px it starts about 2,045 px down on Woodbridge (page about 3,400 px); the banner link jumps there. Move it up if that proves too far.
+- Fonts are unchanged (Fraunces, as on today's pages). The mockups use Newsreader; switch both together when the homepage redesign lands.
+- The ZIP card comparison uses the For you card's settings (saved down payment, loan and rate) and the income typed or saved.

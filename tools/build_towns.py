@@ -12,8 +12,8 @@ the app: prices, sales medians, rents, tax rates and changes, crime, schools, co
 control. Change the data in index.html first, then run this.
 
 Which towns exist and which ZIPs belong to each comes from towns/towns.json (one entry per town:
-n = name, c = county, s = page address, z = ZIPs with the main one first; a = the ZIPs' mailing
-names, used by the search box and refilled from the data). To add, remove or regroup a town, edit
+n = name, c = county, s = page address, z = ZIPs with the main one first; m = each ZIP's mailing
+name and p = the town's typical price, both refilled from the data for the search boxes). To add, remove or regroup a town, edit
 n, c, s and z in that file and run this; it rewrites towns.json in the same order. The forwarding pages (old town addresses) aren't in towns.json and are left alone.
 
 How a town with several ZIPs is summarized:
@@ -39,6 +39,7 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOWNS = os.path.join(ROOT, "towns")
 SOLD_MIN = 30          # sales needed to show a sales median and price range
+ASSET_V = "20261208"   # change when town.css or town.js changes, so browsers fetch the new files
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 KIND = [("Twnshp", "township"), ("Township", "township"), ("Twp", "township"), ("Borough", "borough"), ("Boro", "borough"),
         ("City", "city"), ("Town", "town"), ("Village", "village")]
@@ -86,6 +87,11 @@ def trend(x):
 def short(name):
     """Franklin Township (Gloucester County) -> Franklin; Jersey City stays Jersey City."""
     return re.sub(r" (Township|Borough|Town|City|Village)$", "", name.split(" (")[0]) if " (" in name else name
+
+
+def mail_name(area):
+    """A ZIP's mailing name without the town in brackets: 'Avenel (Woodbridge)' -> 'Avenel'."""
+    return re.sub(r" \(.*\)$", "", area)
 
 
 def month(ym):
@@ -181,16 +187,18 @@ def head(title, desc, url, prefix, css, extra=""):
             f'<meta property="og:url" content="{url}"><meta property="og:site_name" content="{prefix["brand"]}"><meta property="og:image" content="{prefix["site"]}og-image.png">'
             f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{prefix["brand"]}: check the numbers before you buy in New Jersey">'
             f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{prefix["site"]}og-image.png"><meta name="theme-color" content="#1f4a37">'
-            f'<link rel="apple-touch-icon" href="{prefix["site"]}apple-touch-icon.png">\n{ICON}\n{FONTS}\n<link rel="stylesheet" href="{css}">\n{extra}</head><body>\n'
+            f'<link rel="apple-touch-icon" href="{prefix["site"]}apple-touch-icon.png">\n{ICON}\n{FONTS}\n<link rel="stylesheet" href="{css}?v={ASSET_V}">\n{extra}</head><body>\n'
             f'<a class="skip" href="#main">Skip to content</a>\n')
 
 
-def header(up, here):
+def header(up, here, search=True):
+    """The site header. On a phone: the logo and a menu button, with the search box full width below."""
+    srch = ('<label class="srch"><span class="vh">Town, neighborhood or ZIP</span><input id="tsearch" type="search" autocomplete="off" '
+            'placeholder="Town, neighborhood or ZIP" aria-controls="tresults"><ul id="tresults" hidden></ul></label>') if search else ""
     return (f'<header class="hd"><a class="brand" href="{up}">Garden State Yield</a>\n'
-            f'<nav aria-label="Main"><a href="{up}#find">Where to buy</a><a href="{up}#map">Map</a><a href="{here}" aria-current="page">Look up a town</a>'
-            f'<a href="{up}#deal">Check a home</a><a href="{up}#learn">Help &amp; data</a></nav>\n'
-            '<label class="srch"><span>Town or ZIP</span><input id="tsearch" type="search" autocomplete="off" placeholder="Maplewood or 07040" aria-controls="tresults">'
-            '<ul id="tresults" hidden></ul></label></header>\n')
+            '<button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="hdnav"><i></i><i></i><i></i></button>\n'
+            f'<nav id="hdnav" aria-label="Main"><a href="{up}#find">Where to buy</a><a href="{up}#map">Map</a><a href="{here}" aria-current="page">Towns</a>'
+            f'<a href="{up}#deal">Check a home</a><a href="{up}#learn">Help &amp; data</a></nav>\n{srch}</header>\n')
 
 
 def footer(up, towns, subject, email, js):
@@ -198,7 +206,7 @@ def footer(up, towns, subject, email, js):
     return (f'<footer class="ft"><p>Garden State Yield is a free tool for education. Figures are estimates from public data and are not appraisals, financial advice '
             f'or an offer of any kind. Garden State Yield is not a real estate brokerage.</p><p><a href="{up}">Open the full tool</a> · <a href="{up}#privacy">Privacy policy</a> · '
             f'<a href="{up}#terms">Terms of Use</a> · <a href="{towns}">All towns</a> · <a href="{mail}">Report a data problem</a></p></footer>\n'
-            f'<script src="{js}"></script><script data-goatcounter="https://larosec.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n</body></html>')
+            f'<script src="{js}?v={ASSET_V}"></script><script data-goatcounter="https://larosec.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n</body></html>')
 
 
 def title_desc(name, county, s):
@@ -236,10 +244,12 @@ def town_page(s, by_county, app):
     out = [head(title, desc, url, {"brand": cfg["brand"], "site": site}, "../assets/town.css", ld), header("../../", "../"), '<main id="main">\n']
 
     zl = t["z"]
-    ztxt = f"ZIP {zl[0]}" if len(zl) == 1 else "ZIPs " + (", ".join(zl) if len(zl) <= 3 else ", ".join(zl[:3]) + f" and {len(zl) - 3} more")
-    out.append(f'<div class="crumb"><a href="../">New Jersey towns</a> › <a href="../#county-{cslug(county)}">{esc(t["c"])}</a></div>\n')
+    ztxt = f"ZIP {zl[0]}" if len(zl) == 1 else f"{len(zl)} ZIP codes"
+    out.append(f'<nav class="crumb" aria-label="Breadcrumb"><a href="../">Towns</a> › <a href="../#county-{cslug(county)}">{esc(t["c"])}</a></nav>\n')
+    out.append('<div class="zipnote" id="zipnote" role="status" hidden></div>\n')
     out.append(f'<div class="top"><div><div class="crumb" style="margin:0">{s["kind"].capitalize()} · {esc(t["c"])} · {ztxt}</div><h1>{esc(name)}, NJ</h1></div>\n')
-    out.append(f'<div class="acts"><a class="btn pri" href="../../?zip={zl[0]}&amp;type=sfh">Check a home here</a><a class="btn" href="../../#zips">Compare with another town</a>'
+    out.append(f'<div class="acts"><a class="btn pri" href="../../?zip={zl[0]}&amp;type=sfh">Check a home here</a>'
+               '<a class="btn" href="../"><span class="wide">Compare with another town</span><span class="narrow">Compare towns</span></a>'
                f'<a class="btn" href="https://www.zillow.com/homes/{zl[0]}_rb/" rel="noopener noreferrer nofollow">Homes for sale ↗</a></div></div>\n')
     yoy = s["yoy"]
     lead = (f"{short(name)} is a {s['kind']} in {t['c']}, New Jersey. A typical home here is about {rounded(price)}, {'up' if yoy >= 0 else 'down'} {abs(yoy):.1f}% over the past year. "
@@ -292,7 +302,7 @@ def town_page(s, by_county, app):
         facts.append(("Schools", "No matching district in the state reports", SPR))
     note = {2: " Small town: a few incidents move the rate a lot.",
             1: " Property crime is probably inflated by shoppers and visitors, since the rate divides by residents only."}.get(main.get("crimeFlag"), "")
-    facts.append(("Safety", f"{num(main['vio'])} violent crimes per 1,000 people",
+    facts.append(("Reported crime", f"{num(main['vio'])} violent crimes per 1,000 people",
                   f"{num(main['prop'])} property crimes per 1,000 · NJ State Police ({CRIME_SRC[main['crimeKind']]}, {app['crimeYrs']}).{note}"))
     fl = s["flood"]
     pct = "under 1" if fl["share"] < 0.01 else f"about {round(fl['share'] * 100)}"
@@ -304,14 +314,22 @@ def town_page(s, by_county, app):
     out.append('<section class="card living"><h2>Living here</h2>' + "".join(
         f'<div class="fact"><div class="l">{l}</div><b>{b}</b><div class="s">{x}</div></div>' for l, b, x in facts) + '</section>\n</div>\n')
 
-    # ZIP table for towns with several ZIPs
+    # ZIP cards for towns with several ZIPs: tap one to compare it with the town (town.js)
+    zcards = []
     if len(zl) > 1:
-        rows = "".join(f'<tr><td>{z["zip"]}</td><td>{esc(z["area"])}</td><td class="n">{money(z["priceZ"])}</td><td class="n">{signed(z["yoy"])}%</td>'
-                       f'<td class="n">{money(z["rent"])}</td></tr>' for z in sorted(s["zs"], key=lambda z: z["zip"]))
-        out.append(f'<section class="card"><h2>ZIP codes in {esc(short(name))}</h2><div class="wrap"><table><thead><tr><th scope="col">ZIP</th><th scope="col">Mailing name</th>'
-                   '<th scope="col" class="n">Typical value (Zillow)</th><th scope="col" class="n">1-year change</th><th scope="col" class="n">Typical rent</th></tr></thead>'
-                   f'<tbody>{rows}</tbody></table></div><p class="muted" style="margin:0">Values are Zillow\'s ZIP-level home value index ({month(meta["valueMonth"])}). '
-                   'A ZIP can cover more than one town, so these differ from the town figures above.</p></section>\n')
+        sn = short(name)
+        for z in sorted(s["zs"], key=lambda z: z["zip"]):
+            zn = mail_name(z["area"])
+            zcards.append([z["zip"], zn, round(z["priceZ"] / 1000) * 1000, z["yoy"], z["rent"], 1 if sn.startswith(zn) else 0])
+        cards = "".join(f'<button class="zc" type="button" data-z="{zp}" aria-pressed="false"><span class="zz">{zp}</span><b>{esc(zn)}</b><span class="zv">{money(zv)}</span>'
+                        f'<span class="zs">{signed(zy)}% in a year<span class="zr"> · rent {money(zr)}</span></span></button>' for zp, zn, zv, zy, zr, _ in zcards)
+        how = ("The town figures above use recent sales, so the two can differ." if s["p"] else
+               "The town's typical home above is the middle of these values.")
+        out.append(f'<section class="card zips" id="zips" aria-labelledby="zh"><h2 id="zh">ZIP codes in {esc(sn)}</h2>'
+                   f'<p class="txt">{esc(sn)}\'s neighborhoods have their own ZIP codes and mailing names. Tap one to compare it with the town.</p>'
+                   f'<div class="zcs">{cards}</div><p class="zpick" id="zpick" aria-live="polite" hidden></p>'
+                   f'<p class="muted" style="margin:0">ZIP values are Zillow\'s home value index ({month(meta["valueMonth"])}). {how} '
+                   'A ZIP can also reach into a neighboring town.</p></section>\n')
     else:
         out.append("\n")
     sims = similar(s, by_county)
@@ -326,6 +344,8 @@ def town_page(s, by_county, app):
                f'Monthly cost assumes a 30-year loan at {mort}% plus a credit-score spread, with estimated insurance. Estimates for education, not financial advice. '
                'Crime and school data are imperfect, describe places and not the people who live there, and should not be the only basis for where you choose to live.</p>\n')
     td = {"price": price, "county": county, "tax": tax, "floodAdd": s["floodAdd"], "mort": meta["mort"]}
+    if zcards:
+        td.update(name=short(name), zips=zcards)   # [zip, mailing name, value, 1-year %, rent, 1 if the name is the town's own]
     out.append('<script type="application/json" id="town-data">' + json.dumps(td, separators=(",", ":")) + "</script>\n</main>\n")
     out.append(footer("../../", "../", f"Garden State Yield: data problem on {name}, NJ", cfg["CONTACT_EMAIL"], "../assets/town.js"))
     return "".join(out)
@@ -335,20 +355,34 @@ def directory(summ, app):
     cfg = app["CONFIG"]
     site, n = cfg["SITE_URL"], len(summ)
     title = f"New Jersey Towns: Home Prices & Property Taxes ({n})"
-    desc = f"Look up {n} New Jersey towns: typical home price, property tax rate, commute, schools, safety and rent. Free, from public data."
-    out = [head(title, desc, site + "towns/", {"brand": cfg["brand"], "site": site}, "assets/town.css"), header("../", "./")]
-    out.append('<main id="main" class="dir"><div><div class="crumb">New Jersey</div><h1>Look up a New Jersey town</h1></div>\n')
-    out.append(f'<p class="lead">Typical home price, property taxes, commute, schools, safety and rent for {n} towns, built from public data. '
-               'Pick a town to see what a typical home would cost you each month.</p>\n')
-    out.append('<label>Filter by town, ZIP or county<br><input id="tfilter" class="flt" type="search" autocomplete="off" placeholder="Try 07040 or Maplewood"></label>\n')
-    by = {}
-    for s in summ:
-        by.setdefault(s["t"]["c"], []).append(s)
-    for c in sorted(by):
-        items = sorted(by[c], key=lambda s: s["t"]["n"] + ", NJ")
-        lis = "".join(f'<li data-s="{esc((s["t"]["n"] + ", nj " + " ".join(z["zip"] + " " + z["area"] for z in s["zs"])).lower())}">'
-                      f'<a href="{s["t"]["s"]}/">{esc(s["t"]["n"])}<span>{money_k(s["price"])}</span></a></li>' for s in items)
-        out.append(f'<section id="county-{cslug(c.replace(" County", ""))}"><h2>{esc(c)} <span class="muted">({len(items)} towns)</span></h2><ul>{lis}</ul></section>')
+    desc = f"Look up {n} New Jersey towns by name, neighborhood or ZIP: typical home price, property tax rate, commute, schools and rent. Free, from public data."
+    out = [head(title, desc, site + "towns/", {"brand": cfg["brand"], "site": site}, "assets/town.css"), header("../", "./", search=False)]
+    out.append('<main id="main" class="dir">\n<div class="look"><h1>Look up a town</h1>\n'
+               '<p class="lead">Type a town, a neighborhood or a ZIP code. Every ZIP code belongs to one town page, with prices, taxes, commute and schools.</p>\n'
+               '<div class="lq"><label class="vh" for="lq">Town, neighborhood or ZIP code</label>'
+               '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+               '<input id="lq" type="search" autocomplete="off" placeholder="Try Woodbridge, Iselin or 08830" aria-controls="lresults"></div>\n'
+               '<ul class="hits" id="lresults" hidden></ul><p class="nohit" id="lnone" hidden>No New Jersey town or ZIP matches that. Check the spelling, or browse the list below.</p></div>\n')
+    counties = sorted({s["t"]["c"] for s in summ})
+    opts = "".join(f'<option value="{cslug(c.replace(" County", ""))}">{esc(c.replace(" County", ""))}</option>' for c in counties)
+    prices = "".join(f'<option value="{p}">${p:,}</option>' for p in (300000, 400000, 500000, 650000, 800000))
+    out.append(f'<section class="card browse" aria-labelledby="bh"><div class="row"><h2 id="bh">Browse all {n} towns</h2><span class="muted" id="bcount">Showing all {n}</span></div>\n'
+               f'<div class="flts"><label>County<select id="fc"><option value="">All counties</option>{opts}</select></label>'
+               f'<label>Max typical price<select id="fp"><option value="0">Any price</option>{prices}</select></label>'
+               '<label>Sort by<select id="fs"><option value="name">Name (A to Z)</option><option value="plo">Price (lowest first)</option>'
+               '<option value="phi">Price (highest first)</option><option value="tax">Tax rate (lowest first)</option></select></label></div>\n')
+    rows = []
+    for s in sorted(summ, key=lambda s: s["t"]["n"].lower()):
+        t, cn = s["t"], s["t"]["c"].replace(" County", "")
+        zt = t["z"][0] if len(t["z"]) == 1 else f'{len(t["z"])} ZIP codes'
+        rows.append(f'<tr data-c="{cslug(cn)}" data-p="{s["price"]}" data-x="{s["tax"]}"><td><a href="{t["s"]}/">{esc(t["n"])}</a><small>{esc(cn)} · {zt}</small></td>'
+                    f'<td>{esc(cn)}</td><td>{zt}</td><td class="n"><b>{money(s["price"])}</b></td><td class="n">{s["tax"]:.2f}%</td></tr>')
+    out.append('<div class="wrap"><table id="ttable"><thead><tr><th scope="col">Town</th><th scope="col">County</th><th scope="col">ZIP codes</th>'
+               f'<th scope="col" class="n">Typical home</th><th scope="col" class="n">Tax rate</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>\n'
+               '<button class="btn" type="button" id="bmore" hidden>Show 24 more</button></section>\n')
+    tax_year = re.search(r"(\d{4})", app["meta"]["taxSource"]).group(1)
+    out.append(f'<p class="src">Typical home is the median of recent sales where there are enough, otherwise Zillow\'s home value. Tax rate is the town\'s {tax_year} effective rate. '
+               'Estimates from public data, not advice. Investing? Rents, Section 8 and cash flow by ZIP code are in <a href="../#zips">investor mode</a>.</p>\n')
     out.append("</main>")
     out.append(footer("../", "./", "Garden State Yield: data problem on New Jersey towns", cfg["CONTACT_EMAIL"], "assets/town.js"))
     return "".join(out)
@@ -367,7 +401,7 @@ def build():
         by_county.setdefault(s["t"]["c"], []).append(s)
     files = {f"towns/{s['t']['s']}/index.html": town_page(s, by_county, app) for s in summ}
     files["towns/index.html"] = directory(summ, app)
-    idx = [{"n": t["n"], "c": t["c"], "s": t["s"], "z": t["z"], "a": " ".join(Z[z]["area"] for z in t["z"])} for t in towns]
+    idx = [{"n": s["t"]["n"], "c": s["t"]["c"], "s": s["t"]["s"], "z": s["t"]["z"], "m": [mail_name(Z[z]["area"]) for z in s["t"]["z"]], "p": s["price"]} for s in summ]
     files["towns/towns.json"] = json.dumps(idx, ensure_ascii=False, separators=(",", ":"))
     return files
 

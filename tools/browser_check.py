@@ -11,7 +11,9 @@ Set CHROME_PATH to use an installed Chrome instead of Playwright's.
 
 Checks: no JavaScript errors on any tab for buyers and investors; the homepage $120k card
 shows the same count as Where to buy at $120,000; a town page loads; an old town address
-forwards to its new page. Exits with status 1 if anything fails.
+forwards to its new page; the Towns page finds a neighborhood and lists 12 towns; a town page
+opened from a ZIP shows the "You searched" banner and that ZIP's card; investors' ZIP table links
+to town pages; the Towns tab takes buyers to the Towns page. Exits with status 1 if anything fails.
 """
 import functools, http.server, os, re, sys, threading
 
@@ -75,6 +77,42 @@ def main():
                 problems.append(f"{name}: couldn't read the counts (card: {hero[:80]!r}, Where to buy: {summary[:80]!r})")
             elif m.group(1) != w.group(1):
                 problems.append(f"{name}: homepage card says {m.group(1)} but Where to buy says {w.group(1)} at $120,000")
+
+            page.evaluate("() => { setAud('investor'); showView('zips'); }")
+            page.wait_for_timeout(800)
+            if not page.query_selector('#zTable a.zt[href^="towns/"]'):
+                problems.append(f"{name}: investor ZIP table has no links to town pages")
+            page.evaluate("() => setAud('buyer')")
+            page.click('#tabs button[data-v="zips"]')
+            page.wait_for_timeout(800)
+            if not page.url.rstrip("/").endswith("/towns"):
+                problems.append(f"{name}: Towns tab didn't open the Towns page for a buyer (ended at {page.url})")
+
+            page.goto(base + "towns/?q=iselin")
+            page.wait_for_timeout(800)
+            hit = page.query_selector("#lresults a")
+            if not hit or "woodbridge-nj/?zip=08830" not in (hit.get_attribute("href") or ""):
+                problems.append(f"{name}: Towns page search for Iselin didn't offer Woodbridge with ZIP 08830")
+            if "Showing 12 of 437" not in page.inner_text("#bcount"):
+                problems.append(f"{name}: Towns page list didn't say 'Showing 12 of 437' ({page.inner_text('#bcount')!r})")
+            if len(page.query_selector_all("#ttable tbody tr:not([hidden])")) != 12:
+                problems.append(f"{name}: Towns page list doesn't show 12 rows")
+            if shots:
+                page.screenshot(path=os.path.join(shots, f"towns-{name}.png"), full_page=True)
+
+            page.goto(base + "towns/woodbridge-nj/?zip=08830")
+            page.wait_for_timeout(600)
+            note = page.inner_text("#zipnote") if page.is_visible("#zipnote") else ""
+            if "Iselin is one of Woodbridge's 7 ZIP codes" not in note:
+                problems.append(f"{name}: Woodbridge from 08830 didn't show the 'You searched' banner ({note[:80]!r})")
+            else:
+                page.click("#zipnote a")
+                page.wait_for_timeout(600)
+                pick = page.inner_text("#zpick") if page.is_visible("#zpick") else ""
+                if not pick.startswith("Iselin (08830): a typical home is about") or page.get_attribute('.zc[data-z="08830"]', "aria-pressed") != "true":
+                    problems.append(f"{name}: 'See Iselin's numbers' didn't pick the Iselin card ({pick[:80]!r})")
+            if shots:
+                page.screenshot(path=os.path.join(shots, f"woodbridge-{name}.png"), full_page=True)
 
             page.goto(base + "towns/readington-nj/")
             page.wait_for_timeout(400)

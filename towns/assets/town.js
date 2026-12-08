@@ -3,29 +3,75 @@
 var $=function(id){return document.getElementById(id)};
 var SRC=(document.currentScript&&document.currentScript.src)||"";
 var BASE=new URL("../",SRC).href;
-/* ---------- search box (all pages) ---------- */
-var inp=$("tsearch"),list=$("tresults"),IDX=null;
+var fmt$=function(v){return "$"+Math.round(v).toLocaleString("en-US")};
+var el=function(tag,cls,text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; };
+/* ---------- phone menu ---------- */
+var menu=document.querySelector(".hd .menu");
+if(menu) menu.addEventListener("click",function(){ var hd=menu.closest(".hd"), open=!hd.classList.contains("open"); hd.classList.toggle("open",open); menu.setAttribute("aria-expanded",open?"true":"false"); });
+/* ---------- search: towns, neighborhoods (ZIP mailing names) and ZIP codes ---------- */
+var IDX=null;
 function loadIdx(cb){ if(IDX) return cb(); fetch(BASE+"towns.json").then(function(r){return r.json()}).then(function(j){IDX=j;cb()}).catch(function(){}); }
-function find(q){ q=q.trim().toLowerCase(); if(!q) return []; var out=[];
-  if(/^\d{3,5}$/.test(q)){ IDX.forEach(function(t){ if(t.z.some(function(z){return z.indexOf(q)===0})) out.push(t); }); return out.slice(0,8); }
-  IDX.forEach(function(t){ var n=t.n.toLowerCase(); if(n.indexOf(q)===0) out.push([0,t]); else if(n.indexOf(q)>0||t.a.toLowerCase().indexOf(q)>=0) out.push([1,t]); });
-  out.sort(function(a,b){return a[0]-b[0]||a[1].n.localeCompare(b[1].n)}); return out.slice(0,8).map(function(x){return x[1]}); }
-function show(){ var r=find(inp.value); list.innerHTML="";
-  if(!r.length){ list.hidden=true; return; }
-  r.forEach(function(t){ var li=document.createElement("li"),a=document.createElement("a"); a.href=BASE+t.s+"/";
-    var s1=document.createElement("span"); s1.textContent=t.n; var s2=document.createElement("small"); s2.textContent=t.c; a.appendChild(s1); a.appendChild(s2); li.appendChild(a); list.appendChild(li); });
-  list.hidden=false; }
-if(inp&&list){
+/* "Franklin Township (Gloucester County)" -> "Franklin", as on the town pages */
+function short(n){ return n.indexOf(" (")<0?n:n.split(" (")[0].replace(/ (Township|Borough|Town|City|Village)$/,""); }
+function find(q,max){ q=q.trim().toLowerCase(); if(!q) return []; var out=[];
+  if(/^\d{3,5}$/.test(q)){ IDX.forEach(function(t){ t.z.forEach(function(z,i){ if(z.indexOf(q)===0) out.push({t:t,i:i}); }); });
+    out.sort(function(a,b){return a.t.z[a.i]<b.t.z[b.i]?-1:1}); return out.slice(0,max); }
+  IDX.forEach(function(t){ var n=t.n.toLowerCase(), i;
+    if(n.indexOf(q)===0) out.push({r:0,t:t}); else if(n.indexOf(q)>0) out.push({r:1,t:t});
+    else { for(i=0;i<t.m.length;i++) if(t.m[i].toLowerCase().indexOf(q)>=0){ out.push({r:2,t:t,i:i}); break; } } });
+  out.sort(function(a,b){return a.r-b.r||a.t.n.localeCompare(b.t.n)}); return out.slice(0,max); }
+function hitLink(h,price){ var t=h.t, a=el("a"), z=h.i==null?null:t.z[h.i];
+  a.href=BASE+t.s+"/"+(z&&t.z.length>1?"?zip="+z:"");
+  var txt=el("span","ht"); txt.appendChild(el("b",null,t.n));
+  var sub;
+  if(z==null) sub=t.c+" · "+(t.z.length===1?"ZIP "+t.z[0]:t.z.length+" ZIP codes");
+  else { var m=t.m[h.i], own=short(t.n).indexOf(m)===0; sub="ZIP "+z+(own?"":" · "+m+" is part of "+short(t.n))+" · "+t.c; }
+  txt.appendChild(el("small",null,sub)); a.appendChild(txt);
+  if(price) a.appendChild(el("span","hp",fmt$(t.p)));
+  return a; }
+function arrows(list,inp){ list.addEventListener("keydown",function(e){ var as=[].slice.call(list.querySelectorAll("a")), i=as.indexOf(document.activeElement);
+  if(e.key==="ArrowDown"&&i<as.length-1){ e.preventDefault(); as[i+1].focus(); }
+  else if(e.key==="ArrowUp"){ e.preventDefault(); if(i>0) as[i-1].focus(); else inp.focus(); }
+  else if(e.key==="Escape"){ list.hidden=true; inp.focus(); } }); }
+function wire(inp,list,opt){
+  function show(){ var r=find(inp.value,opt.max); list.innerHTML="";
+    if(opt.none) opt.none.hidden=!(inp.value.trim().length>1&&!r.length);
+    if(!r.length){ list.hidden=true; return; }
+    r.forEach(function(h){ var li=el("li"); li.appendChild(hitLink(h,opt.price)); list.appendChild(li); });
+    if(opt.browse){ var li=el("li","all"), a=el("a",null,"Browse all "+IDX.length+" towns →"); a.href=BASE; li.appendChild(a); list.appendChild(li); }
+    list.hidden=false; }
   inp.addEventListener("input",function(){ loadIdx(show) });
-  inp.addEventListener("focus",function(){ loadIdx(function(){}) });
-  inp.addEventListener("keydown",function(e){ if(e.key==="Enter"){ var a=list.querySelector("a"); if(a){ e.preventDefault(); location.href=a.href; } } else if(e.key==="Escape"){ list.hidden=true; } else if(e.key==="ArrowDown"){ var f=list.querySelector("a"); if(f){ e.preventDefault(); f.focus(); } } });
-  document.addEventListener("click",function(e){ if(!e.target.closest(".srch")) list.hidden=true; });
+  inp.addEventListener("focus",function(){ loadIdx(function(){ if(inp.value.trim()) show(); }) });
+  inp.addEventListener("keydown",function(e){ if(e.key==="Enter"){ var a=list.querySelector("a"); if(a&&!list.hidden){ e.preventDefault(); location.href=a.href; } } else if(e.key==="Escape"){ list.hidden=true; } else if(e.key==="ArrowDown"){ var f=list.querySelector("a"); if(f&&!list.hidden){ e.preventDefault(); f.focus(); } } });
+  arrows(list,inp);
+  if(opt.closeOn) document.addEventListener("click",function(e){ if(!e.target.closest(opt.closeOn)) list.hidden=true; });
+  return show; }
+var hin=$("tsearch"), hlist=$("tresults");
+if(hin&&hlist) wire(hin,hlist,{max:5,browse:true,closeOn:".srch"});
+/* ---------- Towns page: search and the browse list ---------- */
+var lq=$("lq");
+if(lq){
+  var lshow=wire(lq,$("lresults"),{max:6,price:true,none:$("lnone"),closeOn:".look"});
+  var q0=new URLSearchParams(location.search).get("q"); if(q0){ lq.value=q0; loadIdx(lshow); }
 }
-/* ---------- directory filter ---------- */
-var flt=$("tfilter");
-if(flt){ flt.addEventListener("input",function(){ var q=flt.value.trim().toLowerCase();
-  document.querySelectorAll(".dir li").forEach(function(li){ li.hidden=!!q&&li.getAttribute("data-s").indexOf(q)<0; });
-  document.querySelectorAll(".dir section").forEach(function(s){ s.hidden=!!q&&!s.querySelector("li:not([hidden])"); }); }); }
+var tb=document.querySelector("#ttable tbody");
+if(tb){
+  var ROWS=[].slice.call(tb.rows), fc=$("fc"), fp=$("fp"), fs=$("fs"), more=$("bmore"), N=12;
+  var key={name:function(a,b){return a.cells[0].textContent.localeCompare(b.cells[0].textContent)},
+    plo:function(a,b){return a.dataset.p-b.dataset.p}, phi:function(a,b){return b.dataset.p-a.dataset.p}, tax:function(a,b){return a.dataset.x-b.dataset.x}};
+  var draw=function(){ var c=fc.value, mx=+fp.value||Infinity;
+    var hit=ROWS.filter(function(r){return (!c||r.dataset.c===c)&&+r.dataset.p<=mx}).sort(key[fs.value]||key.name);
+    ROWS.forEach(function(r){ r.hidden=true; });
+    hit.forEach(function(r,i){ tb.appendChild(r); r.hidden=i>=N; });
+    var shown=Math.min(N,hit.length);
+    $("bcount").textContent=hit.length===ROWS.length?"Showing "+shown+" of "+hit.length:hit.length+" town"+(hit.length===1?"":"s")+" match · showing "+shown;
+    more.hidden=hit.length<=N; more.textContent="Show "+Math.min(24,hit.length-N)+" more"; };
+  [fc,fp].forEach(function(s){ s.addEventListener("change",function(){ N=12; draw(); }); });
+  fs.addEventListener("change",draw);
+  more.addEventListener("click",function(){ N+=24; draw(); });
+  var fromHash=function(){ var m=/^#county-(.+)$/.exec(location.hash); if(m&&fc.querySelector('option[value="'+m[1]+'"]')){ fc.value=m[1]; N=12; draw(); var b=document.querySelector(".browse"); if(b) b.scrollIntoView(); } };
+  draw(); fromHash(); window.addEventListener("hashchange",fromHash);
+}
 /* ---------- "for you" card: same payment math as the main app ---------- */
 var dEl=$("town-data"); if(!dEl) return;
 var T=JSON.parse(dEl.textContent);
@@ -45,18 +91,18 @@ function computeOwn(d,price){ price=price==null?d.price:price;
   return {pi:pi,mi:mi,tax:tax,ins:ins,total:pi+mi+tax+ins,cash:downAmt+close,down:downAmt,close:close}; }
 function maxPrice(d,gross,hs,as){ function ok(p){var c=computeOwn(d,p);return c.total<=hs*gross&&c.total+d.debt<=as*gross}
   var lo=0,hi=Math.max(d.price*4,2e6); for(var i=0;i<50;i++){var mid=(lo+hi)/2; if(ok(mid))lo=mid; else hi=mid;} return Math.floor(lo/5000)*5000; }
-var fmt$=function(v){return "$"+Math.round(v).toLocaleString("en-US")};
 function stored(){ try{ var s=JSON.parse(localStorage.getItem("njinv_binp")||"null"); return s&&typeof s==="object"?s:null; }catch(e){ return null; } }
-var S=stored(), mine=!!(S&&S.inc>0);
+var S=stored();
 var loan=S&&LOANS[S.loan]?S.loan:"conv", credit=S&&S.credit?String(S.credit):"720";
 var down=S&&S.down!=null&&isFinite(S.down)&&(S.down>0||loan==="va")?+S.down:20;
 var rate=(S&&S.rateManual&&S.rate>0)?+S.rate:rateFor(loan,credit);
 var debt=S&&S.debt>0?+S.debt:0, income=S&&S.inc>0?+S.inc:0;
 var box=$("foryou-body"), inc=$("inc-in");
 if(inc&&income) inc.value=income.toLocaleString("en-US");
+function dFor(price){ return {price:price,down:down,rate:rate,loan:loan,mi:miFor(loan,down,credit),uf:LOANS[loan].uf,tax:T.tax,
+    ins:Math.round(insFor(price,T.county,credit)/50)*50+(T.floodAdd||0),debt:debt}; }
 function render(){
-  var d={price:T.price,down:down,rate:rate,loan:loan,mi:miFor(loan,down,credit),uf:LOANS[loan].uf,tax:T.tax,
-    ins:Math.round(insFor(T.price,T.county,credit)/50)*50+(T.floodAdd||0),debt:debt};
+  var d=dFor(T.price);
   var o=computeOwn(d), gross=income/12, h=income>0?o.total/gross:null, b=income>0?(o.total+debt)/gross:null;
   var tag="",cls="",msg;
   var pi=Math.round(o.pi+o.mi),tx=Math.round(o.tax),ins=Math.round(o.ins),tot=pi+tx+ins;
@@ -72,6 +118,31 @@ function render(){
   bar.innerHTML='<i style="width:'+(pi/tot*100).toFixed(1)+'%;background:#0f5c4d"></i><i style="width:'+(tx/tot*100).toFixed(1)+'%;background:#c98a1e"></i><i style="width:'+(ins/tot*100).toFixed(1)+'%;background:#4a6fa5"></i>';
   $("fy-pi").textContent=fmt$(pi); $("fy-tax").textContent=fmt$(tx); $("fy-ins").textContent=fmt$(ins); $("fy-cash").textContent=fmt$(o.cash);
   $("fy-assume").textContent=(income>0?fmt$(income)+" income · ":"")+down+"% down · "+rate.toFixed(2)+"% rate";
+  renderPick();
+}
+/* ---------- ZIP cards: tap one to compare it with the town ---------- */
+var ZS=T.zips||[], pick=null, k$=function(v){return fmt$(Math.round(v/1000)*1000)};
+function setPick(z){ pick=z; document.querySelectorAll(".zc").forEach(function(b){ b.setAttribute("aria-pressed",b.dataset.z===z?"true":"false"); }); renderPick(); }
+function renderPick(){ var out=$("zpick"); if(!out) return;
+  var z=ZS.filter(function(x){return x[0]===pick})[0]; if(!z){ out.hidden=true; out.textContent=""; return; }
+  var v=z[2], dlt=v-T.price, m=computeOwn(dFor(v)).total, sh=income>0?m*12/income:null;
+  out.textContent=z[1]+" ("+z[0]+"): a typical home is about "+k$(v)+", "+(Math.abs(dlt)<10000?"close to the town's typical home":"about "+k$(Math.abs(dlt))+(dlt>0?" more":" less")+" than the town's typical home")+
+    ". With "+down+"% down that's about "+fmt$(m)+" a month"+(sh!=null?", "+Math.round(sh*100)+"% of your income, so it "+(sh<=.28?"fits":sh<=.36?"is a stretch":"is out of reach"):"")+
+    ". Typical rent "+fmt$(z[4])+" a month.";
+  out.hidden=false; }
+document.querySelectorAll(".zc").forEach(function(b){ b.addEventListener("click",function(){ setPick(pick===b.dataset.z?null:b.dataset.z); }); });
+/* "You searched 08830" banner when the page opens from a ZIP that isn't the town's own name */
+var qz=new URLSearchParams(location.search).get("zip"), note=$("zipnote");
+var hitZ=ZS.filter(function(x){return x[0]===qz})[0];
+if(note&&hitZ&&!hitZ[5]){
+  var sp=el("span");
+  sp.appendChild(document.createTextNode("You searched ")); sp.appendChild(el("b",null,hitZ[0]));
+  sp.appendChild(document.createTextNode(". "+hitZ[1]+" is one of "+T.name+"'s "+ZS.length+" ZIP codes, so it's on this page. "));
+  var go=el("a",null,"See "+hitZ[1]+"'s numbers"); go.href="#zips";
+  go.addEventListener("click",function(e){ e.preventDefault(); setPick(hitZ[0]); var s=$("zips"); if(s) s.scrollIntoView({behavior:"smooth",block:"start"}); var c=document.querySelector('.zc[data-z="'+hitZ[0]+'"]'); if(c) c.focus({preventScroll:true}); });
+  sp.appendChild(go);
+  var x=el("button","x","×"); x.type="button"; x.setAttribute("aria-label","Dismiss"); x.addEventListener("click",function(){ note.hidden=true; });
+  note.appendChild(sp); note.appendChild(x); note.hidden=false;
 }
 if(box){ render(); if(inc) inc.addEventListener("input",function(){ var v=inc.value.replace(/[^0-9]/g,""); income=+v||0; inc.value=income?income.toLocaleString("en-US"):""; render(); }); }
 })();

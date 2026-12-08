@@ -913,7 +913,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <nav><div class="tabs" id="tabs">
   <button data-v="find" class="on">Where to buy</button>
   <button data-v="map">Map</button>
-  <button data-v="zips">Look up a town</button>
+  <button data-v="zips">Towns</button>
   <button data-v="compare" class="adv">Compare</button>
   <button data-v="deal">Check a home</button>
   <button data-v="saved">Saved homes <span id="savedCount"></span></button>
@@ -1064,8 +1064,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <!-- ZIP EXPLORER -->
 <section class="view" id="v-zips">
-  <div class="card">
+  <div class="card buy-only">
+    <h2>Look up a town</h2>
+    <p class="hint">Every New Jersey ZIP code belongs to one town page, with prices, property taxes, commute, schools and what a typical home would cost you each month. Type a town, a neighborhood or a ZIP code on the Towns page.</p>
+    <div class="btns"><a class="btn" href="towns/">Open the Towns page</a><button class="btn ghost" type="button" id="zToInv">Investing? See rents and cash flow by ZIP code</button></div>
+  </div>
+  <div class="card inv-only">
     <h2>ZIP code explorer</h2>
+    <p class="hint">Looking for one town? Each area name opens its town page, or <a href="towns/">browse all towns</a>.</p>
     <p class="hint inv-only">All 547 NJ ZIP codes with a Zillow home value: town-level 2025 tax rate, HUD FY2027 ZIP-level Section 8 rents, 1-year price change, and town-level crime from the NJ State Police. Estimated cash flow uses your financing settings from the Best investment tab.</p>
     <p class="hint buy-only">Look up any of the 547 NJ ZIP codes. Each row shows the typical price (the median of recent sales where there are enough, otherwise Zillow's home value) with the range most homes sell in, last year's price change, the town's 2025 property-tax rate and town-level crime from the NJ State Police. Sort by price, tax rate or safety, or set a maximum price.</p>
     <div class="grid">
@@ -1534,7 +1540,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div class="cols">
         <div><div class="brandrow"><svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#5cc2a6"/><path d="M9 21 20 11l11 10" fill="none" stroke="#0d2b25" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="24" width="3.6" height="7" rx="1" fill="#0d2b25"/><rect x="18.2" y="21" width="3.6" height="10" rx="1" fill="#0d2b25"/><rect x="23.4" y="17.5" width="3.6" height="13.5" rx="1" fill="#0d2b25"/></svg><span class="ft-brand">Garden State Yield</span></div>
           <p class="blurb">Free tools for New Jersey home buyers and rental investors. Built on public data.</p></div>
-        <div><h4>Explore</h4><a href="#find" data-go="find">Where to buy</a><a href="#map" data-go="map">Map</a><a href="#zips" data-go="zips">Look up a town</a><a href="#deal" data-go="deal">Check a home</a></div>
+        <div><h4>Explore</h4><a href="#find" data-go="find">Where to buy</a><a href="#map" data-go="map">Map</a><a href="towns/">Towns</a><a href="#deal" data-go="deal">Check a home</a></div>
         <div><h4>Learn</h4><a href="#resources" data-go="resources">Free resources</a><a href="#learn" data-go="learn">Word help</a><a href="#data" data-go="data">Data sources</a></div>
         <div><h4>Company</h4><a href="towns/">Browse all NJ towns</a><a href="#privacy" data-go="privacy">Privacy policy</a><a href="#terms" data-go="terms">Terms of Use</a><a href="mailto:larose.christian1@gmail.com?subject=Garden%20State%20Yield%20feedback">Send feedback</a> <a href="mailto:larose.christian1@gmail.com?subject=Garden%20State%20Yield%3A%20data%20problem&amp;body=Page%20or%20town%3A%0AWhat%20looks%20wrong%3A%0AWhere%20the%20right%20number%20comes%20from%20(if%20you%20know)%3A%0A">Report a data problem</a><a href="#" id="ftSubscribe">Monthly report</a></div>
       </div>
@@ -2598,7 +2604,12 @@ function syncDealEmpty(){
   const empty = AUD==="buyer" && dealMode==="own" && !dealTyped && $("d-price").value==="550000" && !$("d-zip").value.trim() && !($("addrIn")&&$("addrIn").value.trim());
   document.body.classList.toggle("deal-empty", !!empty);
 }
+// ZIP -> town page address, from towns/towns.json (loaded the first time the ZIP table is drawn)
+var TOWN_OF, townOfAsked;
+function loadTownOf(){ if (!TOWN_OF) TOWN_OF = {}; if (townOfAsked) return; townOfAsked = true;
+  fetch("towns/towns.json").then(r=>r.json()).then(j=>{ j.forEach(t=>t.z.forEach(z=>{ TOWN_OF[z]=t.s; })); if ($("v-zips").classList.contains("on")) renderZips(); }).catch(()=>{}); }
 function renderZips(){
+  loadTownOf();
   try{ if (AUD==="buyer" && !zMaxTouched && document.activeElement!==$("z-max")) syncZipBuyer(); }catch(e){}
   const q = $("z-q").value.trim().toLowerCase(), cty = $("z-county").value, tk = $("z-type").value, srt = $("z-sort").value, mx = +$("z-max").value || Infinity;
   const bd = +$("z-beds").value || 3; $("z-beds-l").style.display = tk==="sfh" ? "" : "none";
@@ -2610,7 +2621,7 @@ function renderZips(){
   $("z-count").textContent = `${rows.length} ZIP codes match${tk==="sfh"?` · ${bd}-bedroom house`:""}${AUD==="buyer" ? (isFinite(mx) && !zMaxTouched ? ` · typical price up to ${fmt$(mx)}, what fits your income. Clear Max price to see every town.` : "") : ` · cash flow assumes ${f.down}% down at ${f.rate}% and ${f.basis==="s8"?"Section 8 (HUD) rents":"estimated market rents"}`}`;
   $("zTable").innerHTML = `<thead><tr><th>Area · ZIP</th><th>County</th><th>Est. price</th><th title="Change in the ZIP's typical home value over the past 12 months (Zillow)">Price change, 1 yr</th><th>Typical rent</th><th>HUD 2BR · 3BR</th><th>Sec 8 yield${gq("s8yield")}</th><th>Tax${gq("efftax")}</th><th>Violent /1k</th><th>Cash flow /mo</th><th></th></tr></thead>
   <tbody>${rows.slice(0,zShow).map(({z,u,hy})=>`<tr>
-    <td><b>${z.area}</b> <span class="note">${z.zip}</span>${z.rcInfo&&!z.rcInfo.legacy?` <span class="pill w" title="${z.rcInfo.town}: ${z.rcInfo.rule}">Rent ctrl</span>`:""}</td><td>${z.county}</td>
+    <td>${TOWN_OF[z.zip]?`<a class="zt" href="towns/${TOWN_OF[z.zip]}/?zip=${z.zip}"><b>${z.area}</b></a>`:`<b>${z.area}</b>`} <span class="note">${z.zip}</span>${z.rcInfo&&!z.rcInfo.legacy?` <span class="pill w" title="${z.rcInfo.town}: ${z.rcInfo.rule}">Rent ctrl</span>`:""}</td><td>${z.county}</td>
     <td>${fmtK(u.price)}${tk==="sfh" && z.priceSrc==="sold" && z.soldP ? `<div class="note" style="white-space:nowrap" title="Middle half of ${z.soldN} sales in the last 12 months">${fmtK(z.soldP[1])}–${fmtK(z.soldP[3])}</div>` : ""}</td><td class="${z.yoy>=0?'good':'bad'}">${z.yoy>0?"+":""}${z.yoy}%</td>
     <td>${fmt$(z.rent)} <span class="note"${z.rentSrc==="zillow"?"":` title="Modeled, not observed: likely ${fmt$(rentRange(z).lo)} to ${fmt$(rentRange(z).hi)}"`}>${z.rentSrc==="zillow"?"Zillow":"est. ±"+Math.round(rentRange(z).e*100)+"%"}</span></td>
     <td>${fmt$(z.fmr2)} · ${fmt$(z.fmr3)}${z.safmr?"":' <span class="note">(metro)</span>'}</td>
@@ -3685,7 +3696,8 @@ function showView(v){
   else window.scrollTo({top:0});
   if (v==="map" && typeof fitAll==="function" && mapBuilt) requestAnimationFrame(()=>{ if (MAPFIT) fitAll(); else setVB([...mapVB]); });
 }
-document.querySelectorAll("#tabs button, .helpnav button").forEach(b=>b.onclick=()=>showView(b.dataset.v));
+document.querySelectorAll("#tabs button, .helpnav button").forEach(b=>b.onclick=()=>{ if (b.dataset.v==="zips" && AUD!=="investor"){ location.href="towns/"; return; } showView(b.dataset.v); });
+if ($("zToInv")) $("zToInv").onclick=()=>{ setAud("investor"); showView("zips"); };
 window.addEventListener("hashchange", ()=>{ const h=location.hash.slice(1); if ($("v-"+h)) showView(h); });
 document.querySelectorAll("#strategy button").forEach(b=>b.onclick=()=>{
   strategy=b.dataset.s; document.querySelectorAll("#strategy button").forEach(x=>x.classList.toggle("on",x===b)); $("stratHelp").textContent = STRAT_HELP[strategy]; renderFind(); renderMap();
