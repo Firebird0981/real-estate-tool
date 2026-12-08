@@ -9,7 +9,7 @@ A static site with no build step and no server.
 - `index.html` (~770 KB): the whole app (HTML, CSS, JS and data in one file).
   - Data lives in JSON `<script>` blocks: `nj-data` (ZIP rows: zip, area name, county, typical value, YoY, HUD rents, effective tax rate, ..., municipality, general tax rate), `nj-geo` (ZIP map shapes), `nj-sold` (NJ SR-1A sales by tax district), `nj-crime`, `nj-crimex`, `nj-schools`, `nj-schhs`, `nj-flood`, `nj-commute`, `nj-hud4`, `acs-data`.
   - `ZIPP` is the processed ZIP list. Effective tax ÷ general tax rate = the town's assessment ratio.
-  - Audience: `body[data-aud]` = buyer | investor. Views: `setAud()`, `showView()`; tabs are Where to buy (`find`), Map (`map`), Towns (`zips`: buyers and anyone who hasn't picked go to the static Towns page `towns/`; investors get the ZIP code explorer, whose area names link to town pages), Check a home (`deal`), Help & data (`learn`).
+  - Audience: `body[data-aud]` = buyer | investor. Views: `setAud()`, `showView()`; tabs are Where to buy (`find`), Map (`map`), Towns (`zips`: buyers and anyone who hasn't picked go to the static Towns page `towns/`; investors get the ZIP code explorer, whose area names link to town pages), Check a home (`deal`), Help & data (`learn`). The Map tab is being removed with the new homepage (see `docs/design/homepage.md`).
   - Key functions: `readBuyer()`, `buyerRows()`, `renderBuyer()`, `computeOwn()`, `computeDeal()`, `renderMap()`, `livability()`, `safety()`, `njRecord()` (live NJ tax-record lookup from the browser, NJ Office of GIS parcels + MOD-IV ArcGIS service).
   - The design refresh is an override layer between `/* REFRESH-START */` and `/* REFRESH-END */` at the end of the main `<style>`.
   - `CONFIG` near the top of the main script holds the owner name, contact email, site URL and dates.
@@ -32,10 +32,9 @@ A static site with no build step and no server.
 ## Branches
 
 - `main`: the live site.
-- `launch-ready`: ready to merge into `main`. Contains the launch fixes (share tags, canonical, 404, icon, data-problem links), the two wrong-county ZIP fixes (08887 Three Bridges is Readington; 07865 Port Murray is Mansfield, Warren County), the homepage card matching Where to buy, titles of 60 characters or fewer and descriptions of 160 or fewer, and BreadcrumbList/WebSite JSON-LD.
-- `town-generator`: `tools/build_towns.py`, which rebuilds every town page, the directory and `towns.json`, and the 44 pages it corrected. Branched from `main`; waiting for the owner's go.
-- `town-pages-merge`: the merged town pages and the Towns page (spec `docs/design/town-pages.md`), built with the generator from `town-generator` plus the `town-design` spec. Waiting for the owner's review.
-- `renter-mode`: renter audience ("Where can I afford to rent", "Is this rent fair", rent vs buy). On hold. It was branched before `launch-ready`, so rebase it onto `launch-ready` and fix the town pages before using it.
+- `launch-ready`: merged into `main`. It contained the launch fixes (share tags, canonical, 404, icon, data-problem links), the two wrong-county ZIP fixes (08887 Three Bridges is Readington; 07865 Port Murray is Mansfield, Warren County), the homepage card matching Where to buy, titles of 60 characters or fewer and descriptions of 160 or fewer, and BreadcrumbList/WebSite JSON-LD.
+- `town-generator`, `town-pages-merge`, `town-design`: merged into `main` on Dec 8, 2026 (the town page generator `tools/build_towns.py`, the merged town pages and the Towns page, and the design specs).
+- `renter-mode`: renter audience ("Where can I afford to rent", "Is this rent fair", rent vs buy). On hold. It was branched before `launch-ready`, so rebase it onto `main` and fix the town pages before using it.
 
 ## Tools and testing
 
@@ -50,9 +49,10 @@ A static site with no build step and no server.
 
 ## Next up (owner's priorities)
 
-1. Merge `launch-ready` into `main` after the owner's go and a phone test. Then a custom domain, Google Search Console and Bing Webmaster Tools, submitting `sitemap.xml`. With a custom domain, update the canonical, og:url, sitemap and JSON-LD URLs.
+1. `launch-ready` is merged into `main` (live). Next: a custom domain, Google Search Console and Bing Webmaster Tools, submitting `sitemap.xml`. With a custom domain, update the canonical, og:url, sitemap and JSON-LD URLs.
 2. New calmer homepage: **full spec in `docs/design/homepage.md`** (with copies of the mockup source). One income box, a state map colored by fit (green under 28% of income, amber 28-36%, slate over, striped for no data), tap an area for its numbers, and three suggested places. Newsreader replaces Fraunces. Desktop shows the map; phone shows the box and list with a "See it on the map" button. The homepage shows all ZIPs (no safety filter); decide how Where to buy's default safety filter matches.
 3. Calmer Check a home: address and income first, result right away, details behind "Adjust the details". Also fix the loan type ("Conventional: 5% down") disagreeing with the 10% down payment field.
 4. Home value estimate in Check a home: assessed value ÷ town assessment ratio, plus last sale × ZIP home-value growth since the sale date, shown as a range.
-5. Map fixes: open already colored, phone label overlap, legend wording, hide the empty card, tap through to town pages, commute filter.
-6. ~~Rebuild the town page generator~~: done on branch `town-generator` (`tools/build_towns.py`). Next: a data refresh script in `tools/` that updates `index.html`'s data, then runs `build_towns.py --apply`.
+5. Remove the Map tab for everyone when the new homepage ships (decided Dec 8; the homepage map replaces it). See the end of `docs/design/homepage.md`.
+6. ~~Rebuild the town page generator~~: done (`tools/build_towns.py`). Next: a data refresh script in `tools/` that updates `index.html`'s data, then runs `build_towns.py --apply`.
+7. ~~Merge town pages and the Look up a town tab~~: done Dec 8 (spec `docs/design/town-pages.md`).

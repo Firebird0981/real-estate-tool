@@ -12,7 +12,12 @@ These files use the canvas's component format (`<x-dc>`, `{{ holes }}`, a `Compo
 1. **Header:** logo ("Garden State Yield" with the small house mark) on the left; three plain text links on the right: Where to buy, Towns, Check a home. No audience cards, no "Explain as I go" toggle, no badges.
 2. **Hero:** headline "Can you afford to buy in New Jersey?", one line under it: "Type your income. The map shows where a typical home fits, using each town's real property tax." Then one input: "Your household income per year", with a $ prefix, prefilled with 120,000. The result updates as the user types; there is no submit button.
 3. **Two columns** (stacking on narrow screens):
-   - **Left:** the NJ ZIP map in a white card, with the legend above it and "Tap any area to see its numbers." below.
+   - **Left:** the NJ ZIP map in a white card. Above it, in order:
+     - a search box, "Find a town or ZIP" (suggestions as you type). Picking a result selects that area, outlines it and zooms the map to it. A "Show whole state" button zooms back out.
+     - the legend with counts that update with the income: "Fits (44) · A stretch (71) · Out of reach (430) · No data (46)" at $120,000.
+     - a hover line (desktop): pointing at an area outlines it and shows "Vernon · $2,641/mo · fits". With nothing pointed at: "Point at the map to see each area. Click one for its numbers."
+   - The map has + and − zoom buttons in its top-right corner. Once zoomed in, drag to move around; a drag must not count as a click. Clicking an area selects it without changing the zoom. Borders and outlines stay the same width on screen at any zoom.
+   - Tried and dropped (Dec 7): county borders, city labels and NYC/Philadelphia labels on the map.
    - **Right, nothing selected:** "Homes up to about $310,000 fit your budget." Then "44 New Jersey ZIP codes have a typical home under 28% of your income. Green on the map. The most livable:" Then three places (dot, name, county · ZIP, $/mo, % of income), each a button that selects it on the map. Then the "See all 44 places" button (goes to Where to buy).
    - **Right, an area selected:** place name, "County · ZIP · tax rate", a badge ("Fits your budget · 26% of income" / "A stretch" / "Out of reach for now"), typical home and per-month tiles, one sentence on how far under or over the budget it is, a "See [town]'s town page" button, and a × to go back.
 4. Below: "Found a home already? Check its monthly cost" and "Buying a rental? Investor tools".
@@ -34,3 +39,11 @@ These files use the canvas's component format (`<x-dc>`, `{{ holes }}`, a `Compo
 - **Badges:** fits #3f8a5c with white text; stretch #ecc46a with #2a1d00; out of reach #9fb1bf with #14232e.
 - **Fonts:** Newsreader (weights 500 and 600) for the logo, headline, answer sentence and place name, **replacing Fraunces** (the owner chose it); Public Sans for everything else.
 - **Sizes:** headline 52px at weight 500, line-height 1.05 (34px on phones); answer sentence 28px; generous spacing; pill-shaped buttons.
+
+## The Map tab goes away (decided Dec 8, 2026)
+
+The homepage map replaces the Map tab, for buyers and investors alike. Remove it in the same change that ships the new homepage, not before, so the site is never without a map.
+
+- Remove the Map tab and its view (`showView('map')`, `renderMap()`, the metric chips and options), its GoatCounter event, and any links or buttons that open it. Keep `nj-geo`: the homepage map uses it.
+- What goes with it: the 12 map colorings (livability, safety score, best investment score, rent yield, price, tax rate, growth, price-to-rent, rent burden, income, Section 8 edge, schools), the county view and the commute filter idea. Investors keep those numbers in the investor ZIP table.
+- Update `tools/browser_check.py`, which visits every tab, and the Help page or anything else that mentions the map.
