@@ -47,18 +47,32 @@ input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #1f4a
 
     <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
       <div style="flex:1 1 440px;min-width:0;background:#fffdf8;border:1px solid #e4ddd0;border-radius:22px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:10px">
-        <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:13.5px;color:#4f5a54;padding:2px 6px">
-          <span style="display:inline-flex;align-items:center;gap:7px"><span style="width:12px;height:12px;border-radius:3px;background:#3f8a5c"></span>Fits (under 28%)</span>
-          <span style="display:inline-flex;align-items:center;gap:7px"><span style="width:12px;height:12px;border-radius:3px;background:#ecc46a"></span>A stretch</span>
-          <span style="display:inline-flex;align-items:center;gap:7px"><span style="width:12px;height:12px;border-radius:3px;background:#9fb1bf"></span>Out of reach</span>
-          <span style="display:inline-flex;align-items:center;gap:7px"><span style="width:12px;height:12px;border-radius:3px;background:repeating-linear-gradient(45deg,#f6f2ea 0 3px,#cfc6b6 3px 4px);border:1px solid #cfc6b6;box-sizing:border-box"></span>No data</span>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+          <label for="m-find" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Find a town or ZIP</label>
+          <input id="m-find" type="search" list="m-towns" autocomplete="off" value="{{ q }}" onInput="{{ setQ }}" placeholder="Find a town or ZIP" style="flex:1 1 220px;min-width:0;height:44px;box-sizing:border-box;border:1.5px solid #cfc6b6;border-radius:12px;background:#fffdf8;padding:0 14px;font:500 15.5px 'Public Sans',sans-serif;color:#1c2420;outline-color:#1f4a37">
+          <datalist id="m-towns"><sc-for list="{{ opts }}" as="o" hint-placeholder-count="0"><option value="{{ o }}"></option></sc-for></datalist>
+          <sc-if value="{{ zoomed }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ wholeState }}" style="height:44px;padding:0 16px;border-radius:999px;border:1px solid #cfc6b6;background:#f6f2ea;color:#1c2420;font:600 14.5px 'Public Sans',sans-serif;cursor:pointer">Show whole state</button></sc-if>
         </div>
-        <svg viewBox="6 12 601 1135" role="img" aria-label="Map of New Jersey ZIP codes colored by whether a typical home fits your income. The list beside it has the same results." style="width:100%;height:auto;max-height:700px;display:block">
+        <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:13.5px;color:#4f5a54;padding:2px 6px">
+          <span style="display:inline-flex;align-items:center;gap:7px"><span style="width:12px;height:12px;border-radius:3px;background:#3f8a5c"></span>{{ fitLbl }}</span>
+          <span style="display:inline-flex;align-items:center;gap:7px"><span style="width:12px;height:12px;border-radius:3px;background:#ecc46a"></span>{{ strLbl }}</span>
+          <span style="display:inline-flex;align-items:center;gap:7px"><span style="width:12px;height:12px;border-radius:3px;background:#9fb1bf"></span>{{ outLbl }}</span>
+          <span style="display:inline-flex;align-items:center;gap:7px"><span style="width:12px;height:12px;border-radius:3px;background:repeating-linear-gradient(45deg,#f6f2ea 0 3px,#cfc6b6 3px 4px);border:1px solid #cfc6b6;box-sizing:border-box"></span>{{ ndLbl }}</span>
+        </div>
+        <div aria-live="polite" style="min-height:22px;font-size:14.5px;font-weight:600;color:#1c2420;padding:0 6px">{{ hoverLine }}</div>
+        <div style="position:relative">
+        <svg viewBox="{{ vbStr }}" onMouseLeave="{{ leaveMap }}" onPointerDown="{{ downMap }}" onPointerMove="{{ moveMap }}" onPointerUp="{{ upMap }}" onPointerLeave="{{ upMap }}" role="img" aria-label="Map of New Jersey ZIP codes colored by whether a typical home fits your income. The list beside it has the same results." style="{{ svgStyle }}">
           <defs><pattern id="gsy-nodata" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f6f2ea"></rect><rect width="1.4" height="6" fill="#cfc6b6"></rect></pattern></defs>
-          <sc-for list="{{ paths }}" as="p" hint-placeholder-count="0"><path class="zp" d="{{ p.d }}" fill="{{ p.fill }}" stroke="#fffdf8" stroke-width="0.8" stroke-linejoin="round" onClick="{{ p.pick }}"></path></sc-for>
-          <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}"><path d="{{ selD }}" fill="none" stroke="#1c2420" stroke-width="3" stroke-linejoin="round" pointer-events="none"></path></sc-if>
+          <sc-for list="{{ paths }}" as="p" hint-placeholder-count="0"><path class="zp" d="{{ p.d }}" fill="{{ p.fill }}" stroke="#fffdf8" stroke-width="0.75" vector-effect="non-scaling-stroke" stroke-linejoin="round" onClick="{{ p.pick }}" onMouseEnter="{{ p.enter }}" style="cursor:pointer"></path></sc-for>
+          <sc-if value="{{ hasHover }}" hint-placeholder-val="{{ false }}"><path d="{{ hoverD }}" fill="none" stroke="#1c2420" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round" pointer-events="none"></path></sc-if>
+          <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}"><path d="{{ selD }}" fill="none" stroke="#1c2420" stroke-width="2.8" vector-effect="non-scaling-stroke" stroke-linejoin="round" pointer-events="none"></path></sc-if>
         </svg>
-        <span style="font-size:13px;color:#5b6660;padding:0 6px">Tap any area to see its numbers.</span>
+        <div style="position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:6px">
+          <button type="button" onClick="{{ zoomIn }}" aria-label="Zoom in" style="width:40px;height:40px;border-radius:10px;border:1px solid #cfc6b6;background:#fffdf8;color:#1c2420;font:600 20px/1 'Public Sans',sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(28,36,32,.08)">+</button>
+          <button type="button" onClick="{{ zoomOut }}" disabled="{{ noOut }}" aria-label="Zoom out" style="width:40px;height:40px;border-radius:10px;border:1px solid #cfc6b6;background:#fffdf8;color:#1c2420;font:600 20px/1 'Public Sans',sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(28,36,32,.08)">−</button>
+        </div>
+        </div>
+        <span style="font-size:13px;color:#5b6660;padding:0 6px">Use + and − to zoom, drag to move around. Click any area for its numbers.</span>
       </div>
 
       <div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:16px">
@@ -144,15 +158,31 @@ const resultFor = (inc) => {
 };
 
 const BYZIP = {}; ROWS.forEach((r) => { BYZIP[r[1]] = r; });
+const FULLVB=[6,12,601,1135];
+const BB={}; GEO.forEach((g)=>{ const n=g[1].match(/-?\d+(?:\.\d+)?/g).map(Number); const b=BB[g[0]]||[1e9,1e9,-1e9,-1e9]; for(let i=0;i+1<n.length;i+=2){ if(n[i]<b[0])b[0]=n[i]; if(n[i]>b[2])b[2]=n[i]; if(n[i+1]<b[1])b[1]=n[i+1]; if(n[i+1]>b[3])b[3]=n[i+1]; } BB[g[0]]=b; });
+const zoomVB=(z)=>{ const b=BB[z]; if(!b) return FULLVB; const r=FULLVB[3]/FULLVB[2]; let w=Math.max((b[2]-b[0])*3.2,(b[3]-b[1])*3.2/r,170); const h=w*r; return [(b[0]+b[2])/2-w/2,(b[1]+b[3])/2-h/2,w,h]; };
+const OPTS=ROWS.map((r)=>r[0]+', '+r[2]+' County · '+r[1]).sort();
+const findZip=(v)=>{ const t=String(v||'').trim(); const m=t.match(/\b(0[78]\d{3})\b/); if(m&&(BYZIP[m[1]]||BB[m[1]])) return m[1]; const hit=ROWS.filter((r)=>r[0].toLowerCase()===t.toLowerCase()); return hit.length===1?hit[0][1]:null; };
+const clampVB=(v)=>{ const F=FULLVB; if(v[2]>=F[2]*0.98) return null; let [x,y,w,h]=v; const cx=Math.min(Math.max(x+w/2,F[0]),F[0]+F[2]), cy=Math.min(Math.max(y+h/2,F[1]),F[1]+F[3]); return [cx-w/2,cy-h/2,w,h]; };
+const scaleVB=(v,f)=>{ const b=v||FULLVB; const w=Math.max(b[2]*f,50), h=w*FULLVB[3]/FULLVB[2]; return clampVB([b[0]+b[2]/2-w/2,b[1]+b[3]/2-h/2,w,h]); };
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { inc: '120,000', sel: null }; }
+constructor(props) { super(props); this.state = { inc: '120,000', sel: null, hover: null, vb: null, q: '' }; this.drag = null; this.moved = false; }
 renderVals() {
   const s = this.state, n = Number(String(s.inc).replace(/[^0-9]/g, '')) || 0, has = n >= 20000;
   const r = has ? resultFor(n) : { fitCount: 0, maxP: 0, towns: [] };
   const share = (row) => monthly(row) * 12 / n;
   const fillFor = (z) => { const row = BYZIP[z]; if (!row || !has) return 'url(#gsy-nodata)'; const v = share(row); return v <= 0.28 ? '#3f8a5c' : v <= 0.36 ? '#ecc46a' : '#9fb1bf'; };
-  const pick = (z) => () => this.setState({ sel: this.state.sel === z ? null : z });
-  const paths = GEO.map((g) => ({ d: g[1], fill: fillFor(g[0]), pick: pick(g[0]) }));
+  const pick = (z) => () => { if (this.moved) { this.moved = false; return; } this.setState({ sel: this.state.sel === z ? null : z }); };
+  const enter = (z) => () => { if (this.state.hover !== z) this.setState({ hover: z }); };
+  const paths = GEO.map((g) => ({ d: g[1], fill: fillFor(g[0]), pick: pick(g[0]), enter: enter(g[0]) }));
+  const kindOf = (row) => { const v = share(row); return v <= 0.28 ? 0 : v <= 0.36 ? 1 : 2; };
+  const cnt = [0, 0, 0]; if (has) ROWS.forEach((row) => { cnt[kindOf(row)]++; });
+  const noDataN = Object.keys(BB).filter((z) => !BYZIP[z]).length + (has ? 0 : ROWS.length);
+  let hoverLine = 'Point at the map to see each area. Click one for its numbers.', hoverD = '';
+  if (s.hover) { const row = BYZIP[s.hover]; const hg = GEO.find((g) => g[0] === s.hover); hoverD = hg ? hg[1] : '';
+    hoverLine = row && has ? row[0] + ' · ' + money(monthly(row)) + '/mo · ' + ['fits', 'a stretch', 'out of reach'][kindOf(row)] : (row ? row[0] : 'ZIP ' + s.hover) + ' · no estimate'; }
+  const vb = s.vb || FULLVB;
+
   const selG = s.sel ? GEO.find((g) => g[0] === s.sel) : null;
   let sel = { hasData: false, noData: true, name: '', where: '' };
   if (s.sel) {
@@ -170,6 +200,18 @@ renderVals() {
     incStr: s.inc, noInc: !has,
     setInc: (e) => { const d = e.target.value.replace(/[^0-9]/g, '').slice(0, 7); this.setState({ inc: d ? Number(d).toLocaleString('en-US') : '' }); },
     paths, hasSel: !!selG, selD: selG ? selG[1] : '',
+    hoverLine, hasHover: !!hoverD, hoverD, leaveMap: () => { if (this.state.hover) this.setState({ hover: null }); },
+    vbStr: vb.map((x) => x.toFixed(1)).join(' '),
+    fitLbl: has ? 'Fits (' + cnt[0] + ')' : 'Fits', strLbl: has ? 'A stretch (' + cnt[1] + ')' : 'A stretch', outLbl: has ? 'Out of reach (' + cnt[2] + ')' : 'Out of reach', ndLbl: 'No data (' + noDataN + ')',
+    opts: OPTS, q: s.q, zoomed: !!s.vb, wholeState: () => this.setState({ vb: null }),
+    zoomIn: () => this.setState({ vb: scaleVB(this.state.vb, 1 / 1.6) }), zoomOut: () => this.setState({ vb: scaleVB(this.state.vb, 1.6) }),
+    canOut: !!s.vb, noOut: !s.vb, svgStyle: 'width:100%;height:auto;max-height:700px;display:block;touch-action:' + (s.vb ? 'none' : 'auto') + ';cursor:' + (s.vb ? 'grab' : 'default'),
+    downMap: (e) => { if (!this.state.vb) return; const r = e.currentTarget.getBoundingClientRect(); this.drag = { x: e.clientX, y: e.clientY, vb: this.state.vb, w: r.width }; this.moved = false; },
+    moveMap: (e) => { const d = this.drag; if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y; if (!this.moved && Math.hypot(dx, dy) < 5) return; this.moved = true;
+      const u = d.vb[2] / d.w; this.pendingVB = clampVB([d.vb[0] - dx * u, d.vb[1] - dy * u, d.vb[2], d.vb[3]]);
+      if (!this.raf) this.raf = requestAnimationFrame(() => { this.raf = null; if (this.pendingVB) this.setState({ vb: this.pendingVB }); }); },
+    upMap: () => { this.drag = null; },
+    setQ: (e) => { const v = e.target.value, z = findZip(v); this.setState(z ? { q: v, sel: z, vb: clampVB(zoomVB(z)) } : { q: v }); },
     showSel: !!s.sel, showOverall: has && !s.sel, s: sel, clearSel: () => this.setState({ sel: null }),
     maxText: money(r.maxP),
     towns: r.towns.map((t) => Object.assign({}, t, { pick: () => this.setState({ sel: t.zip }) })),
