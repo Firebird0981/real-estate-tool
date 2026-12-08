@@ -15,7 +15,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Garden State Yield","url":"https://firebird0981.github.io/real-estate-tool/","inLanguage":"en-US"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Garden State Yield","url":"https://firebird0981.github.io/real-estate-tool/","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"Free New Jersey home buying and real estate investing tools built on public data.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"areaServed":{"@type":"State","name":"New Jersey"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700;800&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f6f4ef; --card:#ffffff; --ink:#1b1f24; --muted:#5f6670; --line:#e4e0d6;
@@ -714,7 +714,7 @@ input,select,textarea,.btn,.audbar button,.seg button,.v51-bar,.verdict{border-r
   --warn:#9c4a1f; --bad:#a3262a; --good:#2b6b45;
   --bar:#1f4a37; --bar2:#c58a2e; --bar3:#5b7a9a;
   --clay:#a8482a; --cream:#f3ecdf; --sage:#dfe8d2;
-  --display:'Fraunces',Georgia,'Times New Roman',serif;
+  --display:'Newsreader',Georgia,'Times New Roman',serif;
   --ring:0 0 0 3px rgba(31,74,55,.18);
   --shadow:0 1px 2px rgba(28,36,32,.04),0 12px 32px -22px rgba(28,36,32,.28);
 }
@@ -820,7 +820,7 @@ tbody tr:hover{background:#f7f3ea}
 main:has(.sitefoot){padding-bottom:0}
 header.top .lede{max-width:16ch}
 .sitefoot .brandrow svg rect:first-child{fill:#dfe8d2}.sitefoot .brandrow svg path,.sitefoot .brandrow svg rect~rect{stroke:#183a2b}.sitefoot .brandrow svg rect~rect{fill:#183a2b;stroke:none}
-:root{--num:'Fraunces',Georgia,serif;--slate:#cdc3b1}
+:root{--num:'Newsreader',Georgia,serif;--slate:#cdc3b1}
 @media (prefers-color-scheme: dark){:root{--slate:#4a524c}}
 body{font-variant-numeric:lining-nums}
 .v51-legend .n,.row .s,.score,.hc-row .cf{font-variant-numeric:lining-nums tabular-nums;font-weight:600}
@@ -833,6 +833,99 @@ body{font-variant-numeric:lining-nums}
 @media (max-width:520px){.row{grid-template-columns:16px minmax(0,1fr) auto;gap:8px;padding:12px}}
 
 /* REFRESH-END */
+/* HOME-START: the calmer homepage (spec: docs/design/homepage.md). Shown while body has class "home". */
+body:not(.home) #home{display:none}
+body.home > header.top,body.home > nav,body.home > main,body.home #dealPill{display:none!important}
+body.home{background:#f6f2ea}
+#home{--h-bg:#f6f2ea;--h-card:#fffdf8;--h-line:#e4ddd0;--h-ink:#1c2420;--h-ink2:#4f5a54;--h-ink3:#5b6660;--h-acc:#1f4a37;
+  --h-fit:#3f8a5c;--h-str:#ecc46a;--h-out:#9fb1bf;--h-serif:'Newsreader',Georgia,serif;
+  background:var(--h-bg);color:var(--h-ink);font-family:'Public Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums;min-height:100vh;display:flex;flex-direction:column}
+#home a{color:var(--h-acc)}#home a:hover{color:#163627}
+#home :is(input,a,button):focus-visible{outline:3px solid var(--h-acc);outline-offset:2px}
+#home .hm-wrap{max-width:1160px;width:100%;margin:0 auto;box-sizing:border-box;padding-left:40px;padding-right:40px}
+#home .hm-head{padding-top:26px;padding-bottom:26px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+#home .hm-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--h-ink)}
+#home .hm-logo span{font-family:var(--h-serif);font-weight:600;font-size:20px}
+#home .hm-nav{display:flex;flex-wrap:wrap;gap:28px;font-size:15.5px;font-weight:500}
+#home .hm-nav a{text-decoration:none;color:var(--h-ink)}#home .hm-nav a:hover{text-decoration:underline}
+#home .hm-main{flex:1;padding-top:36px;padding-bottom:64px;display:flex;flex-direction:column;gap:30px}
+#home .hm-intro{max-width:720px;display:flex;flex-direction:column;gap:22px}
+#home h1{margin:0;font-family:var(--h-serif);font-weight:500;font-size:52px;line-height:1.05;letter-spacing:-.01em;color:var(--h-acc)}
+#home .hm-lede{margin:12px 0 0;font-size:18.5px;line-height:1.5;color:var(--h-ink2)}
+#home .hm-field{display:flex;flex-direction:column;gap:8px;max-width:440px}
+#home .hm-field label{font-size:15px;font-weight:600}
+#home .hm-box{display:flex;align-items:center;background:var(--h-card);border:1.5px solid #cfc6b6;border-radius:14px;padding:0 18px;height:60px}
+#home .hm-box:focus-within{border-color:var(--h-acc)}
+#home .hm-box span{font-size:23px;color:var(--h-ink3);margin-right:6px}
+#home .hm-box input{flex:1;border:none;background:transparent;font:500 25px 'Public Sans',sans-serif;color:var(--h-ink);outline:none;min-width:0;padding:0;box-shadow:none;height:auto}
+#home .hm-box input:focus-visible{outline:none}
+#home .hm-box input::placeholder{color:#8a948e}
+#home .hm-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"map ov" "map sel" "map more";grid-template-rows:auto auto 1fr;column-gap:28px;align-items:start}
+#home .hm-mapcard{grid-area:map;background:var(--h-card);border:1px solid var(--h-line);border-radius:22px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:10px}
+#home .hm-legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13.5px;color:var(--h-ink2);padding:2px 6px}
+#home .hm-legend span{display:inline-flex;align-items:center;gap:7px}
+#home .hm-legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+#home .hm-legend .nd{background:repeating-linear-gradient(45deg,#f6f2ea 0 3px,#cfc6b6 3px 4px);border:1px solid #cfc6b6;box-sizing:border-box}
+#home .hm-map{width:100%;height:auto;max-height:700px;display:block;touch-action:manipulation}
+#home .hm-map path.z{cursor:pointer;transition:fill .25s;stroke:#fffdf8;stroke-width:.8;stroke-linejoin:round}
+#home .hm-map path.z:hover{filter:brightness(.92)}
+#home .hm-tapnote{font-size:13px;color:var(--h-ink3);padding:0 6px}
+#home .hm-card{background:var(--h-card);border:1px solid var(--h-line);border-radius:20px;padding:24px 26px;display:flex;flex-direction:column;gap:16px}
+#home .hm-ov{grid-area:ov}#home .hm-sel{grid-area:sel;gap:14px}
+#home .hm-more{grid-area:more;margin:16px 0 0;font-size:15px;line-height:1.6;color:var(--h-ink2)}
+#home .hm-more a{font-weight:600}
+#home .hm-ans{margin:0;font-family:var(--h-serif);font-size:28px;line-height:1.22}
+#home .hm-ans b{color:var(--h-acc);font-weight:600}
+#home .hm-p{margin:0;font-size:15.5px;line-height:1.5;color:var(--h-ink2)}
+#home .hm-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+#home .hm-list li{border-top:1px solid #ece6da}
+#home .hm-list button{width:100%;background:transparent;border:none;padding:13px 0;display:flex;align-items:center;gap:13px;text-align:left;cursor:pointer;font-family:inherit;color:var(--h-ink);border-radius:8px}
+#home .hm-list button:hover b{text-decoration:underline}
+#home .hm-dot{width:10px;height:10px;border-radius:50%;flex:none}
+#home .hm-nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#home .hm-nm b,#home .hm-mo b{font-size:16.5px;font-weight:600}
+#home .hm-nm span,#home .hm-mo span{font-size:13.5px;color:var(--h-ink3)}
+#home .hm-mo{display:flex;flex-direction:column;align-items:flex-end;gap:2px;white-space:nowrap}
+#home .hm-btn{display:inline-flex;align-self:flex-start;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--h-acc);color:#fffdf8;text-decoration:none;font-weight:600;font-size:16px;border:none;cursor:pointer;font-family:inherit}
+#home .hm-btn:hover{background:#163627;color:#fffdf8}
+#home .hm-btn.ghost{background:transparent;color:var(--h-acc);border:1.5px solid var(--h-acc)}
+#home .hm-btn.ghost:hover{background:#ece6da;color:var(--h-acc)}
+#home .hm-mapbtn{display:none}
+#home .hm-selhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#home .hm-selhead div{display:flex;flex-direction:column;gap:4px}
+#home .hm-selhead b{font-family:var(--h-serif);font-weight:500;font-size:30px;line-height:1.1}
+#home .hm-selhead span{font-size:14.5px;color:var(--h-ink3)}
+#home .hm-x{width:40px;height:40px;border-radius:50%;border:1px solid var(--h-line);background:var(--h-bg);color:var(--h-ink);font-size:20px;line-height:1;cursor:pointer;flex:none}
+#home .hm-badge{align-self:flex-start;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+#home .hm-badge.fit{background:var(--h-fit);color:#fff}#home .hm-badge.str{background:var(--h-str);color:#2a1d00}#home .hm-badge.out{background:var(--h-out);color:#14232e}
+#home .hm-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#home .hm-tiles div{background:var(--h-bg);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+#home .hm-tiles span{font-size:13px;color:var(--h-ink3)}#home .hm-tiles b{font-size:21px;font-weight:600}
+#home .hm-foot{border-top:1px solid var(--h-line)}
+#home .hm-foot .hm-wrap{padding-top:22px;padding-bottom:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--h-ink3)}
+#home .hm-foot nav{display:flex;flex-wrap:wrap;gap:18px}#home .hm-foot a{color:var(--h-ink3)}
+#home [hidden]{display:none!important}
+@media (max-width:860px){
+  #home .hm-wrap{padding-left:20px;padding-right:20px}
+  #home .hm-head{padding-top:16px;padding-bottom:16px}
+  #home .hm-nav{gap:18px;font-size:15px}
+  #home .hm-main{padding-top:14px;gap:20px}
+  #home h1{font-size:34px;line-height:1.08}
+  #home .hm-lede{font-size:16.5px}
+  #home .hm-box{height:56px;padding:0 16px}#home .hm-box input{font-size:22px}
+  #home .hm-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"ov" "mapbtn" "map" "sel" "more";grid-template-rows:none;row-gap:16px}
+  #home .hm-mapbtn{display:flex;grid-area:mapbtn;align-self:stretch;width:100%}
+  #home .hm-mapcard{display:none;padding:12px 10px 10px}
+  #home.map-on .hm-mapcard{display:flex}#home.map-on .hm-mapbtn{display:none}
+  #home .hm-card{padding:20px;border-radius:18px}
+  #home .hm-ans{font-size:24px;line-height:1.2}
+  #home .hm-ov .hm-btn{align-self:stretch}
+  #home .hm-more{margin:0}
+  #home .hm-selhead b{font-size:26px}
+}
+@media (min-width:861px){#home.sel-on .hm-ov{display:none}}
+@media (max-width:480px){#home .hm-nav{gap:14px;font-size:14.5px}#home .hm-logo span{font-size:18px}}
+/* HOME-END */
 </style>
 <script>
 (function(){
@@ -882,6 +975,59 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </style>
 </head>
 <body>
+<script>/* open on the homepage unless the address asks for a tab (#map) or a home (?zip=) */
+if ((!location.hash || location.hash==="#home") && !/[?&]zip=/.test(location.search)) document.body.classList.add("home");</script>
+<div id="home">
+  <header class="hm-wrap hm-head">
+    <a class="hm-logo" href="./" data-home="1">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#1f4a37"></rect><path d="M7 14.5 14 8.5l7 6V21H7z" fill="none" stroke="#f6f2ea" stroke-width="1.8" stroke-linejoin="round"></path></svg>
+      <span>Garden State Yield</span>
+    </a>
+    <nav class="hm-nav" aria-label="Main">
+      <a href="#find" data-hgo="find">Where to buy</a>
+      <a href="towns/">Towns</a>
+      <a href="#deal" data-hgo="deal">Check a home</a>
+    </nav>
+  </header>
+  <main class="hm-wrap hm-main">
+    <div class="hm-intro">
+      <div>
+        <h1>Can you afford to buy in New Jersey?</h1>
+        <p class="hm-lede">Type your income. The map shows where a typical home fits, using each town's real property tax.</p>
+      </div>
+      <div class="hm-field">
+        <label for="hm-inc">Your household income per year</label>
+        <div class="hm-box"><span aria-hidden="true">$</span><input id="hm-inc" type="text" inputmode="numeric" autocomplete="off" value="120,000" placeholder="120,000" maxlength="9"></div>
+      </div>
+    </div>
+    <div class="hm-grid">
+      <div class="hm-mapcard" id="hmMapCard">
+        <div class="hm-legend" aria-hidden="true">
+          <span><i style="background:#3f8a5c"></i>Fits (under 28%)</span>
+          <span><i style="background:#ecc46a"></i>A stretch</span>
+          <span><i style="background:#9fb1bf"></i>Out of reach</span>
+          <span><i class="nd"></i>No data</span>
+        </div>
+        <svg class="hm-map" id="hmMap" role="img" aria-label="Map of New Jersey ZIP codes colored by whether a typical home fits your income. The list beside it has the same results.">
+          <defs><pattern id="hm-nodata" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f6f2ea"></rect><rect width="1.4" height="6" fill="#cfc6b6"></rect></pattern></defs>
+          <g id="hmZips"></g>
+          <path id="hmSelPath" d="" fill="none" stroke="#1c2420" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke" pointer-events="none"></path>
+        </svg>
+        <span class="hm-tapnote">Tap any area to see its numbers.</span>
+      </div>
+      <section class="hm-card hm-ov" id="hmOv" aria-live="polite"></section>
+      <button type="button" class="hm-btn ghost hm-mapbtn" id="hmMapBtn">See it on the map</button>
+      <section class="hm-card hm-sel" id="hmSel" aria-live="polite" hidden></section>
+      <p class="hm-more">Found a home already? <a href="#deal" data-hgo="deal">Check its monthly cost</a><br>Buying a rental? <a href="#find" data-hgo="investor">Investor tools</a></p>
+    </div>
+  </main>
+  <footer class="hm-foot">
+    <div class="hm-wrap">
+      <span>Every NJ ZIP code · real town tax rates · free, no account. Estimates, not financial advice.</span>
+      <nav aria-label="Site"><a href="#data" data-hgo="data">Sources</a><a href="#privacy" data-hgo="privacy">Privacy</a><a href="#terms" data-hgo="terms">Terms</a></nav>
+    </div>
+  </footer>
+</div>
 <header class="top">
   <div class="brand"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="10" fill="var(--accent)"/><path d="M9 21 20 11l11 10" fill="none" stroke="var(--onacc)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="24" width="3.6" height="7" rx="1" fill="var(--onacc)"/><rect x="18.2" y="21" width="3.6" height="10" rx="1" fill="var(--onacc)"/><rect x="23.4" y="18" width="3.6" height="13" rx="1" fill="var(--onacc)"/></svg><h1>Garden State Yield</h1></div>
   <div class="hdr-actions">
@@ -949,7 +1095,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <label>Credit score<select id="b-credit"><option value="">Not sure</option><option value="760">760 or higher</option><option value="720">720–759</option><option value="680">680–719</option><option value="640">640–679</option><option value="620">620–639</option></select></label>
       <label>Down payment (%)<input id="b-down" type="number" value="10" step="0.5"></label>
       <label>Interest rate (%)<input id="b-rate" type="number" value="7.28" step="0.125"></label>
-      <label>Min. crime-data score: <b id="b-safe-v">25</b><input id="b-safe" type="range" min="0" max="90" value="25"></label>
+      <label>Min. crime-data score: <b id="b-safe-v">0</b><input id="b-safe" type="range" min="0" max="90" value="0"></label>
       <label>Hide areas with many flood-zone homes<select id="b-flood"><option value="no">No</option><option value="yes">Yes</option></select></label>
       <label>What matters most<select id="b-pri"><option value="liv">Best overall</option><option value="room">Lowest share of my income</option><option value="safe">Lowest reported crime</option><option value="growth">Fastest price growth</option><option value="tax">Lowest property-tax rate</option></select></label>
     </div>
@@ -3680,6 +3826,7 @@ function syncZipBuyer(){
   z.value = Math.max(50000, Math.floor(cp/5000)*5000);
 }
 function showView(v){
+  document.body.classList.remove("home");
   try{ if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path:"view-"+v, title:"Tab: "+v, event:true}); }catch(e){}
   if (v==="zips"){ try{ syncZipBuyer(); renderZips(); }catch(e){ console.warn(e); } }
   if (v==="deal" && AUD==="buyer"){ try{ if (dealMode!=="own"){ const ob=document.querySelector('#dealMode button[data-m="own"]'); if (ob) ob.click(); } carryBuyerInputs(); renderDeal(); }catch(e){ console.warn(e); } }
@@ -4515,9 +4662,9 @@ function renderHeroBuyer(el){
   const rows = pool.filter(r=>r.st==="ok");
   const seen = {}, top = rows.sort(BUY_SORT.liv).filter(r=>{ const k=r.c.area+"|"+r.c.county; if (seen[k]) return false; seen[k]=1; return true; }).slice(0,3);
   el.innerHTML = `<h2>Where a $120k income fits today</h2>
-    <p class="hc-sub">Typical home, ${b.down}% down, ${b.rate}% rate, areas with lower reported crime. Highest livability scores first.</p>
+    <p class="hc-sub">Typical home, ${b.down}% down, ${b.rate}% rate${b.safe>0 ? ", areas with lower reported crime" : ""}. Highest livability scores first.</p>
     ${top.map(r=>`<div class="hc-row"><div><b>${r.c.area} ${r.c.zip}</b><br><small>${r.c.county} Co. · ${fmtK(r.c.price)} typical</small></div><div class="cf">${fmt$(r.o.total)}/mo<small>${pct(r.h,0)} of income</small></div></div>`).join("")}
-    <div class="hc-foot"><b>${rows.length}</b> of ${pool.length} ZIP codes that pass the default safety filter have a typical home under 28% of this income. <a role="button" tabindex="0" id="hcBuyGo">Use your own numbers →</a></div>`;
+    <div class="hc-foot"><b>${rows.length}</b> of ${pool.length} ZIP codes${b.safe>0 ? " that pass your safety filter" : ""} have a typical home under 28% of this income. <a role="button" tabindex="0" id="hcBuyGo">Use your own numbers →</a></div>`;
   const go = $("hcBuyGo"); if (go) go.onclick = ()=>{ const e=$("buyerCard"); if (e) e.scrollIntoView({behavior:"smooth",block:"start"}); const i=$("b-inc"); if (i) setTimeout(()=>i.focus({preventScroll:true}),400); };
 }
 function renderHero(){
@@ -4901,6 +5048,139 @@ try{ $("ftYear").textContent = new Date().getFullYear(); document.querySelectorA
 (()=>{ try { const q=new URLSearchParams(location.search), z=q.get("zip"); if (!z) return;
   const c=ZIPP.find(x=>x.zip===z), t=TYPES.find(x=>x.k===(q.get("type")||"sfh")) || TYPES[0];
   if (c) sendToDeal(c, t, getF()); } catch(e){} })();
+</script>
+<script>
+/* HOME: the calmer homepage (spec: docs/design/homepage.md). Same math as Where to buy (buyerRows: 10% down,
+   conventional loan, today's rate), with no safety filter and without the 55+ ZIPs. */
+(function(){
+  const H = $("home"); if (!H) return;
+  const inp = $("hm-inc"), ov = $("hmOv"), sel = $("hmSel"), zg = $("hmZips"), selPath = $("hmSelPath"), svg = $("hmMap");
+  const FILL = {ok:"#3f8a5c", stretch:"#ecc46a", over:"#9fb1bf"}, DOT = {ok:"#2f7a52", stretch:"#b7791f", over:"#6f8697"};
+  const FORWARDS = {"branchburg-township-hunterdon-county-nj":1, "mansfield-township-hunterdon-county-nj":1};
+  const BYZ = {}; ZIPP.forEach(c=>{ BYZ[c.zip] = c; });
+  const taxes = ZIPP.map(z=>z.tax).filter(t=>t>0).sort((x,y)=>x-y), medTax = taxes[Math.floor(taxes.length/2)];
+  const esc = s => String(s).replace(/[&<>"]/g, ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+  const incOf = () => +String(inp.value).replace(/[^0-9]/g,"") || 0;
+  const isPhone = () => window.matchMedia("(max-width:860px)").matches;
+  let R = null, SEL = null, TOWNPG = null, paths = [], queued = false;
+
+  function homeBuyer(inc){ return {inc, price:0, nyc:0, debt:0, cash:0, loan:"conv", down:10, rate:rateFor("conv",""), credit:"", safe:0, flood:"no", pri:"liv"}; }
+  function result(inc){
+    const b = homeBuyer(inc), rows = buyerRows(b).filter(r=>!AGE55[r.c.zip]), by = {};
+    rows.forEach(r=>{ by[r.c.zip] = r; });
+    const fit = rows.filter(r=>r.st==="ok"), seen = {};
+    const uniq = r=>{ const k = r.c.area+"|"+r.c.county; if (seen[k]) return false; seen[k] = 1; return true; };
+    let top = fit.slice().sort(BUY_SORT.liv).filter(uniq).slice(0,3);
+    if (top.length<3) top = top.concat(rows.filter(r=>r.st!=="ok").sort((x,y)=>x.h-y.h).filter(uniq).slice(0,3-top.length));
+    const maxP = Math.round(ownMaxPrice(buyerD({price:500000, tax:medTax, flood:0}, b), inc/12)/5000)*5000;
+    return {inc, by, fit:fit.length, stretch:rows.filter(r=>r.st==="stretch").length, maxP, top};
+  }
+
+  function drawMap(){
+    const ent = Object.entries(GEO); let a=1e9, b=1e9, c=-1e9, d=-1e9;
+    ent.forEach(([,g])=>{ a=Math.min(a,g.bb[0]); b=Math.min(b,g.bb[1]); c=Math.max(c,g.bb[2]); d=Math.max(d,g.bb[3]); });
+    svg.setAttribute("viewBox", `${a-4} ${b-4} ${c-a+8} ${d-b+8}`);
+    zg.innerHTML = ent.map(([z,g])=>{ const p = BYZ[z]; return `<path class="z" d="${g.d}" data-z="${z}"><title>${esc(p ? p.area+" · ZIP "+z : "ZIP "+z)}</title></path>`; }).join("");
+    paths = [...zg.querySelectorAll("path")];
+    zg.addEventListener("click", e=>{ const p = e.target.closest("path[data-z]"); if (p) pick(p.dataset.z===SEL ? null : p.dataset.z, false); });
+  }
+  function paint(){ paths.forEach(p=>{ const r = R && R.by[p.dataset.z]; p.setAttribute("fill", r ? FILL[r.st] : "url(#hm-nodata)"); }); }
+
+  function placeRow(r){
+    return `<li><button type="button" data-pick="${r.c.zip}"><span class="hm-dot" style="background:${DOT[r.st]}" aria-hidden="true"></span>`
+      + `<span class="hm-nm"><b>${esc(r.c.area)}</b><span>${esc(r.c.county)} County · ZIP ${r.c.zip}</span></span>`
+      + `<span class="hm-mo"><b>${fmt$(r.o.total)}/mo</b><span>${Math.round(r.h*100)}% of income</span></span></button></li>`;
+  }
+  function renderOv(){
+    if (!R){ ov.innerHTML = `<p class="hm-p">Type your income to color the map. It never leaves your browser.</p>`; return; }
+    const n = R.fit;
+    const line = n>2 ? `${n} New Jersey ZIP codes have a typical home under 28% of your income. Green on the map. The most livable:`
+      : n ? `Only ${n} NJ ZIP code${n>1 ? "s fit" : " fits"} under 28% of your income. The closest others are in amber:`
+      : `No NJ ZIP code has a typical home under 28% of this income yet. These come closest:`;
+    ov.innerHTML = `<p class="hm-ans">Homes up to about <b>${fmt$(R.maxP)}</b> fit your budget.</p>
+      <p class="hm-p">${line}</p>
+      <ul class="hm-list">${R.top.map(placeRow).join("")}</ul>
+      <a class="hm-btn" href="#find" data-hgo="find">${n>1 ? "See all "+n+" places" : "See where you come closest"}</a>`;
+  }
+  function renderSel(){
+    H.classList.toggle("sel-on", !!SEL); sel.hidden = !SEL;
+    selPath.setAttribute("d", SEL && GEO[SEL] ? GEO[SEL].d : "");
+    if (!SEL){ sel.innerHTML = ""; return; }
+    const c = BYZ[SEL], r = R && R.by[SEL], x = `<button type="button" class="hm-x" data-hclose="1" aria-label="Close and show the overall result">×</button>`;
+    if (!r){
+      const why = c && AGE55[SEL] ? "This ZIP code is mostly a 55-and-over community, so it's left out of the results."
+        : !R ? "Type your income above to see how this area fits." : "We don't have a typical home price for this ZIP code. Try a town nearby.";
+      sel.innerHTML = `<div class="hm-selhead"><div><b>${esc(c ? c.area : "ZIP "+SEL)}</b><span>${c ? esc(c.county)+" County · ZIP "+SEL : "No estimate for this area"}</span></div>${x}</div><p class="hm-p">${why}</p>`;
+      return;
+    }
+    const m = r.o.total, budget = R.inc*0.28/12;
+    const kind = r.st==="ok" ? ["fit","Fits your budget"] : r.st==="stretch" ? ["str","A stretch"] : ["out","Out of reach for now"];
+    const line = r.st==="ok" ? `A typical home here costs about ${fmt$(Math.max(0,budget-m))} a month less than 28% of your income.`
+      : `A typical home here costs about ${fmt$(m-budget)} a month more than 28% of your income. You'd need about ${fmt$(Math.round(m*12/0.28/1000)*1000)} a year for it to fit.`;
+    const t = TOWNPG && TOWNPG[SEL];
+    sel.innerHTML = `<div class="hm-selhead"><div><b>${esc(c.area)}</b><span>${esc(c.county)} County · ZIP ${SEL} · tax rate ${(+c.tax).toFixed(2)}%</span></div>${x}</div>
+      <span class="hm-badge ${kind[0]}">${kind[1]} · ${Math.round(r.h*100)}% of income</span>
+      <div class="hm-tiles"><div><span>Typical home</span><b>${fmt$(c.price)}</b></div><div><span>Per month</span><b>${fmt$(m)}</b></div></div>
+      <p class="hm-p">${line}</p>
+      ${t ? `<a class="hm-btn" href="towns/${t.s}/">See ${esc(t.n)}'s town page</a>` : ""}`;
+  }
+  function render(){
+    queued = false;
+    const inc = incOf();
+    R = inc>=20000 ? result(inc) : null;
+    paint(); renderOv(); renderSel();
+  }
+  function pick(z){
+    SEL = z; renderSel();
+    // phones show the area's card under the map: open the map and bring the card into view
+    if (z && isPhone()){ H.classList.add("map-on"); requestAnimationFrame(()=>sel.scrollIntoView({behavior:"smooth", block:"nearest"})); }
+  }
+
+  // leaving the homepage for a tool: carry the income, keep Back working
+  function leave(go){
+    const inc = incOf();
+    if (go==="find" || go==="deal"){
+      if (inc>=20000){ const b = $("b-inc"); if (+b.value!==inc){ b.value = inc; b.dispatchEvent(new Event("input")); } }
+    }
+    const view = go==="investor" ? "find" : go;
+    try{ history.pushState(null, "", location.pathname+location.search+"#"+view); }catch(e){}
+    document.body.classList.remove("home");
+    if (go==="find"){ setAud("buyer"); showView("find"); }
+    else if (go==="deal") $("enBuyCheck").click();
+    else if (go==="investor") $("enFind").click();
+    else showView(view);
+  }
+  window.showHome = function(){
+    document.body.classList.add("home");
+    try{ if (location.hash) history.replaceState(null, "", location.pathname+location.search); }catch(e){}
+    try{ if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path:"view-home", title:"Homepage", event:true}); }catch(e){}
+    window.scrollTo({top:0});
+  };
+
+  H.addEventListener("click", e=>{
+    const g = e.target.closest("[data-hgo]"); if (g){ e.preventDefault(); leave(g.dataset.hgo); return; }
+    const p = e.target.closest("[data-pick]"); if (p){ pick(p.dataset.pick, true); return; }
+    if (e.target.closest("[data-hclose]")){ const z = SEL; pick(null); if (!isPhone()){ const b = ov.querySelector(`[data-pick="${z}"]`); (b || inp).focus({preventScroll:true}); } return; }
+    if (e.target.closest("[data-home]")){ e.preventDefault(); pick(null); window.scrollTo({top:0, behavior:"smooth"}); }
+  });
+  $("hmMapBtn").onclick = ()=>{ H.classList.add("map-on"); requestAnimationFrame(()=>$("hmMapCard").scrollIntoView({behavior:"smooth", block:"start"})); };
+  inp.addEventListener("input", ()=>{
+    const d = inp.value.replace(/[^0-9]/g,"").slice(0,7);
+    inp.value = d ? Number(d).toLocaleString("en-US") : "";
+    if (!queued){ queued = true; requestAnimationFrame(render); }
+  });
+  // the old app header's logo goes back to the homepage
+  const brand = document.querySelector("header.top .brand");
+  if (brand){ brand.style.cursor = "pointer"; brand.setAttribute("role","link"); brand.setAttribute("tabindex","0"); brand.setAttribute("aria-label","Garden State Yield homepage");
+    brand.onclick = ()=>showHome(); brand.onkeydown = e=>{ if (e.key==="Enter"){ e.preventDefault(); showHome(); } }; }
+  window.addEventListener("hashchange", ()=>{ if (!location.hash || location.hash==="#home") showHome(); });
+
+  fetch("towns/towns.json").then(r=>r.json()).then(list=>{
+    TOWNPG = {}; list.forEach(t=>{ if (FORWARDS[t.s]) return; (t.z||[]).forEach(z=>{ if (!TOWNPG[z]) TOWNPG[z] = t; }); });
+    if (SEL) renderSel();
+  }).catch(()=>{});
+  drawMap(); render();
+})();
 </script>
 <script>
 /* v54 accessibility: tab state for screen readers, focus handling for pop-ups */

@@ -9,11 +9,13 @@ Uses its own local web server (the site is served at /real-estate-tool/ like Git
 and blocks every outside request (fonts, GoatCounter), so test runs never count as visits.
 Set CHROME_PATH to use an installed Chrome instead of Playwright's.
 
-Checks: no JavaScript errors on any tab for buyers and investors; the homepage $120k card
-shows the same count as Where to buy at $120,000; a town page loads; an old town address
-forwards to its new page; the Towns page finds a neighborhood and lists 12 towns; a town page
-opened from a ZIP shows the "You searched" banner and that ZIP's card; investors' ZIP table links
-to town pages; the Towns tab takes buyers to the Towns page. Exits with status 1 if anything fails.
+Checks: the homepage opens with its map colored (on phones after "See it on the map");
+its "See all N places" button opens Where to buy with the same count at $120,000; Back
+returns to the homepage; no JavaScript errors on any tab for buyers and investors; a town
+page loads; an old town address forwards to its new page; the Towns page finds a neighborhood
+and lists 12 towns; a town page opened from a ZIP shows the "You searched" banner and that
+ZIP's card; investors' ZIP table links to town pages; the Towns tab takes buyers to the Towns
+page. Exits with status 1 if anything fails.
 """
 import functools, http.server, os, re, sys, threading
 
@@ -57,10 +59,32 @@ def main():
 
             page.goto(base)
             page.wait_for_timeout(1500)
-            hero = page.inner_text("#heroCard")
-            m = re.search(r"(\d+)\s+of\s+(\d+)\s+ZIP codes", hero)
+            if not page.is_visible("#home h1"):
+                problems.append(f"{name}: the homepage isn't showing at {base}")
+            hero = page.inner_text("#hmOv")
+            m = re.search(r"(\d+) New Jersey ZIP codes have a typical home", hero)
+            if phone:
+                page.click("#hmMapBtn")
+                page.wait_for_timeout(300)
+            colored = page.evaluate("() => [...document.querySelectorAll('#hmZips path')].filter(p => (p.getAttribute('fill') || '').startsWith('#')).length")
+            if colored < 400 or not page.is_visible("#hmMap"):
+                problems.append(f"{name}: homepage map isn't showing or colored ({colored} areas)")
             if shots:
-                page.screenshot(path=os.path.join(shots, f"home-{name}.png"))
+                page.screenshot(path=os.path.join(shots, f"home-{name}.png"), full_page=True)
+
+            # "See all N places" -> Where to buy, same count; Back -> homepage
+            page.click("#hmOv a[data-hgo=find]")
+            page.wait_for_timeout(600)
+            summary = page.inner_text("#buyerSummary")
+            w = re.search(r"(\d+)\s*\n\s*Under 28% of income", summary) or re.search(r"(\d+) ZIP codes have a typical home", summary)
+            if not m or not w:
+                problems.append(f"{name}: couldn't read the counts (homepage: {hero[:80]!r}, Where to buy: {summary[:80]!r})")
+            elif m.group(1) != w.group(1):
+                problems.append(f"{name}: homepage says {m.group(1)} but Where to buy says {w.group(1)} at $120,000")
+            page.go_back()
+            page.wait_for_timeout(400)
+            if not page.is_visible("#home h1"):
+                problems.append(f"{name}: Back from Where to buy didn't return to the homepage")
 
             for aud in ("buyer", "investor"):
                 for view in ("find", "map", "zips", "deal", "learn"):
@@ -68,15 +92,6 @@ def main():
                     page.wait_for_timeout(250)
                     if shots:
                         page.screenshot(path=os.path.join(shots, f"{aud}-{view}-{name}.png"), full_page=True)
-
-            page.evaluate("() => { setAud('buyer'); showView('find'); $('b-inc').value = 120000; renderBuyer(); }")
-            page.wait_for_timeout(500)
-            summary = page.inner_text("#buyerSummary")
-            w = re.search(r"(\d+)\s*\n\s*Under 28% of income", summary) or re.search(r"(\d+) ZIP codes have a typical home", summary)
-            if not m or not w:
-                problems.append(f"{name}: couldn't read the counts (card: {hero[:80]!r}, Where to buy: {summary[:80]!r})")
-            elif m.group(1) != w.group(1):
-                problems.append(f"{name}: homepage card says {m.group(1)} but Where to buy says {w.group(1)} at $120,000")
 
             page.evaluate("() => { setAud('investor'); showView('zips'); }")
             page.wait_for_timeout(800)
