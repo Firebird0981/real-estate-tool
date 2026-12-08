@@ -39,7 +39,7 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOWNS = os.path.join(ROOT, "towns")
 SOLD_MIN = 30          # sales needed to show a sales median and price range
-ASSET_V = "20261208"   # change when town.css or town.js changes, so browsers fetch the new files
+ASSET_V = "20261208b"   # change when town.css or town.js changes, so browsers fetch the new files
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 KIND = [("Twnshp", "township"), ("Township", "township"), ("Twp", "township"), ("Borough", "borough"), ("Boro", "borough"),
         ("City", "city"), ("Town", "town"), ("Village", "village")]
@@ -47,7 +47,7 @@ SYSTEM = {"NJT": "NJ Transit rail", "LR": "light rail", "PATCO": "PATCO to Phila
 CRIME_SRC = {"t": "town's own reports", "s": "State Police area", "c": "county average"}
 FLOOD = ["Few homes carry a federal flood policy", "Some homes are in mapped flood zones", "Many homes are in mapped flood zones"]
 SPR = '<a href="https://www.nj.gov/education/spr/" rel="noopener noreferrer">NJ School Performance Report</a>'
-FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500'
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600'
          '&family=Public+Sans:wght@400;500;600;700;800&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">')
 ICON = ("<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' "
         "fill='%231f4a37'/%3E%3Cpath d='M9 21 20 11l11 10' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\">")

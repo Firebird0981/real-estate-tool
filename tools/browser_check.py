@@ -9,7 +9,8 @@ Uses its own local web server (the site is served at /real-estate-tool/ like Git
 and blocks every outside request (fonts, GoatCounter), so test runs never count as visits.
 Set CHROME_PATH to use an installed Chrome instead of Playwright's.
 
-Checks: the homepage opens with its map colored (on phones after "See it on the map");
+Checks: the homepage opens with its map colored (on phones after "See it on the map"); its
+"Find a town or ZIP" box selects Iselin and zooms in, and "Show whole state" zooms out;
 on phones a tap on a small ZIP zooms in and a second tap picks it; its "See all N places" button opens Where to buy with the same count at $120,000; Back
 returns to the homepage; no JavaScript errors on any tab for buyers and investors; a town
 page loads; an old town address forwards to its new page; the Towns page finds a neighborhood
@@ -72,13 +73,32 @@ def main():
             if shots:
                 page.screenshot(path=os.path.join(shots, f"home-{name}.png"), full_page=True)
 
+            # "Find a town or ZIP" selects the area and zooms in; "Show whole state" zooms back out
+            page.fill("#hmFind", "iselin")
+            page.wait_for_timeout(200)
+            page.click("#hmFindList [data-fz]")
+            page.wait_for_timeout(500)
+            sel_txt = page.inner_text("#hmSel") if page.is_visible("#hmSel") else ""
+            if not sel_txt.startswith("Iselin") or not page.is_visible("#hmWhole"):
+                problems.append(f"{name}: homepage search for Iselin didn't select and zoom to it ({sel_txt[:60]!r})")
+            if shots:
+                page.screenshot(path=os.path.join(shots, f"home-search-{name}.png"), full_page=True)
+            if page.is_visible("#hmWhole"):
+                page.click("#hmWhole")
+                page.wait_for_timeout(400)
+                if page.is_visible("#hmWhole"):
+                    problems.append(f"{name}: 'Show whole state' didn't zoom out")
+            page.click("#hmSel [data-hclose]") if page.is_visible("#hmSel [data-hclose]") else None
+            page.fill("#hmFind", "")
+            page.wait_for_timeout(200)
+
             if phone:
                 # a small ZIP (Glen Rock, a few px wide): the first tap zooms in, the second picks it
                 where = """() => { const p = document.querySelector('#hmZips path[data-z="07452"]'); p.scrollIntoView({block: 'center'});
                                    const r = p.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }"""
                 page.touchscreen.tap(*page.evaluate(where))
                 page.wait_for_timeout(500)
-                zoomed = page.is_visible("#hmZoomOut") and not page.is_visible("#hmSel")
+                zoomed = page.is_visible("#hmWhole") and not page.is_visible("#hmSel")
                 page.touchscreen.tap(*page.evaluate(where))
                 page.wait_for_timeout(500)
                 picked = page.is_visible("#hmSel") and "Glen Rock" in page.inner_text("#hmSel")
@@ -86,8 +106,8 @@ def main():
                     problems.append(f"{name}: tapping a small ZIP on the map didn't zoom then pick it (zoomed={zoomed}, picked={picked})")
                 if shots:
                     page.screenshot(path=os.path.join(shots, f"home-zoomed-{name}.png"))
-                if page.is_visible("#hmZoomOut"):
-                    page.click("#hmZoomOut")
+                if page.is_visible("#hmWhole"):
+                    page.click("#hmWhole")
 
             # "See all N places" -> Where to buy, same count; Back -> homepage
             page.click("#hmOv a[data-hgo=find]")
@@ -104,7 +124,7 @@ def main():
                 problems.append(f"{name}: Back from Where to buy didn't return to the homepage")
 
             for aud in ("buyer", "investor"):
-                for view in ("find", "map", "zips", "deal", "learn"):
+                for view in ("find", "zips", "deal", "learn"):
                     page.evaluate(f"() => {{ setAud('{aud}'); showView('{view}'); }}")
                     page.wait_for_timeout(250)
                     if shots:

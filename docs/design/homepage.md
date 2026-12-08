@@ -47,3 +47,10 @@ The homepage map replaces the Map tab, for buyers and investors alike. Remove it
 - Remove the Map tab and its view (`showView('map')`, `renderMap()`, the metric chips and options), its GoatCounter event, and any links or buttons that open it. Keep `nj-geo`: the homepage map uses it.
 - What goes with it: the 12 map colorings (livability, safety score, best investment score, rent yield, price, tax rate, growth, price-to-rent, rent burden, income, Section 8 edge, schools), the county view and the commute filter idea. Investors keep those numbers in the investor ZIP table.
 - Update `tools/browser_check.py`, which visits every tab, and the Help page or anything else that mentions the map.
+
+## Built (Dec 8, 2026, branch `new-homepage`)
+
+- The homepage from the older local branch `homepage-redesign` (income box, fit map, three suggestions, the selected-area card, tap-to-zoom on phones) was carried onto today's `main` and finished: the "Find a town or ZIP" box (towns, neighborhoods and ZIP codes; picking one selects it and zooms in), "Show whole state", legend counts, the hover line on desktop, + and − buttons and drag to move once zoomed (a drag doesn't count as a click). Picking from the search zooms in at most 5 times.
+- At $120,000: Fits 44, A stretch 70, Out of reach 429, No data 46 (55+ ZIPs count as no data).
+- The Map tab, its view, code and styles are gone; old `#map` links open the homepage. The glossary's price-to-rent and rent burden entries no longer link to a map. `GEO`, `findZip()` and `listingLinks()` stayed (other code uses them).
+- Newsreader replaces Fraunces on the town pages and the 404 page too.

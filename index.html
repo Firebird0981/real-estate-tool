@@ -293,30 +293,7 @@ body.simple #showAll{display:inline-block}
 body.simple #dealOut:not(.all) .stat:nth-child(n+8){display:none}
 .moreopts summary{font-size:14px;color:var(--accent);margin-top:14px}
 
-/* map v2 */
-.mapctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 14px;align-items:end;margin:10px 0 14px}
-.mapctl label.chk{display:flex;align-items:center;gap:8px;font-size:15px;padding:10px 0}
-.mapctl label.chk input{width:22px;height:22px}
-.mapgrid{display:grid;grid-template-columns:minmax(300px,1.1fr) minmax(300px,1fr);gap:18px;align-items:start}
-@media (max-width:860px){.mapgrid{grid-template-columns:1fr}}
-.mapbox{position:relative;background:var(--card2,#eef3f0);border:1px solid var(--line);border-radius:14px;overflow:hidden;touch-action:none}
-#njsvg{display:block;width:100%;height:min(74vh,720px);cursor:grab}
-@media (max-width:860px){#njsvg{height:62vh}}
-#njZips path{stroke:#fff;stroke-width:.6;cursor:pointer;transition:opacity .15s}
-#njZips path:hover{stroke:var(--ink);stroke-width:1.6}
-#njZips path.sel{stroke:#000;stroke-width:2.4}
-#njLabels text{font:700 15px 'Barlow Semi Condensed',sans-serif;fill:#15232d;paint-order:stroke;stroke:#fff;stroke-width:3px;pointer-events:none;opacity:.85}
-.zoomctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
-.zoomctl button{min-width:46px;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:22px;font-weight:700;cursor:pointer;color:var(--ink)}
-.maptip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.18);display:none;max-width:230px;z-index:3}
-.maptip.on{display:block}
-.mapside{display:grid;gap:14px}
-.lg-t{font-weight:700;margin-bottom:4px}
 
-.lg-ramp{display:flex;height:16px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
-.lg-ramp span{flex:1;display:block}.lg-ramp i{display:block;height:100%;width:100%}
-.lg-ends{display:flex;justify-content:space-between;font-size:14px;margin:4px 0 6px;color:var(--muted,#566)}
-.lg-cat{display:flex;gap:14px;flex-wrap:wrap}.lg-cat i{display:inline-block;width:16px;height:16px;border-radius:4px;margin-right:6px;vertical-align:-3px;border:1px solid var(--line)}
 .toplist{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
 .toplist button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:46px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font:inherit;font-size:16px;color:var(--ink);cursor:pointer;text-align:left}
 .toplist button:hover{border-color:var(--accent)}
@@ -349,46 +326,12 @@ body.simple .note,body.simple .hint{font-size:16px}
 #accBody table{width:100%;border-collapse:collapse;font-size:14px}
 #accBody td,#accBody th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 
-/* map v3 */
-.mapchips{display:flex;align-items:flex-start;gap:10px;margin:8px 0;flex-wrap:wrap}
-.chiplab{font-weight:700;font-size:14px;min-width:70px;padding-top:11px;color:var(--muted,#566)}
+/* chips */
 .chips{display:flex;flex-wrap:wrap;gap:8px;flex:1}
 .chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 16px;font:600 15px var(--ui,inherit);cursor:pointer;min-height:44px}
 .chip:hover{border-color:var(--accent)}
 .chip.on{background:var(--accent);border-color:var(--accent);color:var(--onacc,#fff)}
-.mapchips label.chk{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px;margin-left:auto}
-.mapchips label.chk input{width:22px;height:22px}
-.mapfindrow{margin:8px 0}.mapfindrow input{width:100%;min-height:50px;font-size:17px}
-.maphint{margin:8px 0 12px;font-size:15px;background:var(--accent2);border-radius:10px;padding:8px 12px}
-.cgrp{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:1 1 100%}
-.cgl{font:700 12px var(--ui,inherit);text-transform:uppercase;letter-spacing:.05em;color:var(--muted,#566);min-width:118px}
-.maptool{display:none;gap:8px;margin:8px 0}
-.maptool select{flex:1;min-width:0;min-height:48px;font-size:16px}
-.maptool .chip{white-space:nowrap}
-.mapmini{display:none}
-#mapIncRow{margin:8px 0}#mapIncRow label{display:block;font-weight:600}#mapIncRow input{width:100%;min-height:50px;font-size:17px;margin-top:4px}
-@media (max-width:860px){
-  .maptool{display:flex}
-  #metricRow{display:none}
-  .mapopts{display:none}.mapopts.open{display:block}
-  .maphint,.maplede,#mapIncRow .note{display:none}
-  .mapmini{display:block;position:absolute;left:8px;top:8px;right:68px;z-index:3;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:12px;line-height:1.3;pointer-events:none}
-  .mapmini .lg-ramp{height:10px;margin-top:3px}.mapmini .lg-ends{font-size:11px;margin:2px 0 0}.mapmini .lg-cat{gap:8px;margin-top:3px}.mapmini .lg-cat i{width:12px;height:12px;margin-right:3px}
-  #njsvg{height:min(64vh,540px)}
-}
-#njLabels text{font:700 1em 'Barlow Semi Condensed',sans-serif;fill:#15232d;paint-order:stroke;stroke:#fff;stroke-width:.22em;pointer-events:none;opacity:.9}
-#njLabels tspan.lv{font-weight:800;fill:#0b3d2b}
-#njTown text{font:600 1em 'Public Sans',sans-serif;fill:#15232d;paint-order:stroke;stroke:#fff;stroke-width:.2em;pointer-events:none}
-#njZips path.hov{filter:brightness(.9)}
-.pin circle{fill:#15232d;stroke:#fff;cursor:pointer}.pin text{fill:#fff;font-family:'Barlow Semi Condensed',sans-serif;font-weight:800;pointer-events:none}
-.mappeek{display:none;position:absolute;left:8px;right:8px;bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 8px 28px rgba(0,0,0,.25);z-index:4}
-.mappeek.on{display:block}
-@media (min-width:861px){.mappeek.on{display:none}}
-.mappeek .pk-n{font-weight:800;font-size:18px;padding-right:30px}.mappeek small{font-weight:500;color:var(--muted,#566);font-size:13px}
-.mappeek .pk-v{font-size:16px;margin-top:2px}.mappeek .pk-s{font-size:14px;color:var(--muted,#566);margin:2px 0 8px}
-.peekx{position:absolute;right:6px;top:4px;width:44px;height:44px;border:0;background:transparent;font-size:28px;cursor:pointer;color:var(--ink)}
 .whatif{border-collapse:collapse;margin:8px 0;font-size:15px}.whatif th,.whatif td{border:1px solid var(--line);padding:6px 12px;text-align:center}.whatif td.good{background:var(--accent2);font-weight:700}.whatif td.cur{outline:3px solid var(--straw,#c9a227);outline-offset:-3px}
-#mapBox{touch-action:none}
 @media (pointer:coarse),(max-width:640px){button,.btn,select,.chip{min-height:44px}.row .star{min-width:44px;min-height:44px}}
 
 /* ===== v16 professional polish ===== */
@@ -653,12 +596,6 @@ body.deal-empty[data-aud="buyer"] label.pricelbl .pricehint{display:block}
 body.deal-empty[data-aud="buyer"] #d-price{color:transparent}
 /* ZIP explorer on a phone: drop the County column for buyers (the area name already says it) */
 @media(max-width:640px){body[data-aud="buyer"] #zTable :is(th,td):nth-child(2){display:none}}
-/* map: keep zoom buttons narrow so the legend never covers them; put the map right under the income box on phones */
-.zoomctl{width:46px}.zoomctl button{width:46px;min-width:46px;padding:0}#zReset{font-size:11px;line-height:1.1}
-@media (max-width:860px){
-  #v-map>.card{display:flex;flex-direction:column}
-  #v-map .mapfindrow{order:5}#v-map .mapgrid{order:4}#v-map .maphint{order:6}#v-map>.card>.note{order:7}
-}
 /* iPhones zoom the page when a text box is under 16px */
 textarea,#pasteText{font-size:16px!important}
 /* public tax-record card in Check a home */
@@ -846,6 +783,7 @@ body.home{background:#f6f2ea}
 #home .hm-head{padding-top:26px;padding-bottom:26px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
 #home .hm-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--h-ink)}
 #home .hm-logo span{font-family:var(--h-serif);font-weight:600;font-size:20px}
+#home nav{position:static;border:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;z-index:auto}
 #home .hm-nav{display:flex;flex-wrap:wrap;gap:28px;font-size:15.5px;font-weight:500}
 #home .hm-nav a{text-decoration:none;color:var(--h-ink)}#home .hm-nav a:hover{text-decoration:underline}
 #home .hm-main{flex:1;padding-top:36px;padding-bottom:64px;display:flex;flex-direction:column;gap:30px}
@@ -869,7 +807,26 @@ body.home{background:#f6f2ea}
 #home .hm-map{width:100%;height:auto;max-height:700px;display:block;touch-action:manipulation}
 #home .hm-map path.z{cursor:pointer;transition:fill .25s;stroke:#fffdf8;stroke-width:.7px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 #home .hm-mapwrap{position:relative}
-#home .hm-zoomout{position:absolute;top:6px;right:6px;z-index:1;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--h-acc);background:var(--h-card);color:var(--h-acc);font:600 15px 'Public Sans',sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(28,36,32,.15)}
+#home .hm-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#home .hm-findrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#home .hm-find{position:relative;flex:1 1 220px;min-width:0}
+#home .hm-find input{width:100%;height:44px;box-sizing:border-box;border:1.5px solid #cfc6b6;border-radius:12px;background:var(--h-card);padding:0 14px;font:500 16px 'Public Sans',sans-serif;color:var(--h-ink);margin:0}
+#home .hm-find input:focus{outline:none;border-color:var(--h-acc);box-shadow:0 0 0 3px rgba(31,74,55,.18)}
+#home .hm-findlist{position:absolute;left:0;right:0;top:50px;z-index:5;list-style:none;margin:0;padding:6px;background:var(--h-card);border:1px solid var(--h-line);border-radius:18px;box-shadow:0 10px 30px rgba(28,36,32,.14)}
+#home .hm-findlist button{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 12px;border:none;border-radius:12px;background:transparent;text-align:left;cursor:pointer;font-family:inherit;color:var(--h-ink)}
+#home .hm-findlist button:hover,#home .hm-findlist button:focus{background:var(--h-bg)}
+#home .hm-findlist b{font-size:15.5px;font-weight:600}#home .hm-findlist span{font-size:13.5px;color:var(--h-ink3)}
+#home .hm-findlist .none{padding:10px 12px;font-size:14.5px;color:var(--h-ink2)}
+#home .hm-whole{height:44px;padding:0 16px;border-radius:999px;border:1px solid #cfc6b6;background:var(--h-bg);color:var(--h-ink);font:600 14.5px 'Public Sans',sans-serif;cursor:pointer}
+#home .hm-whole:hover{border-color:var(--h-acc)}
+#home .hm-hover{min-height:22px;font-size:14.5px;font-weight:600;color:var(--h-ink);padding:0 6px}
+@media (hover:none){#home .hm-hover{display:none}}
+#home .hm-zoom{position:absolute;top:8px;right:8px;z-index:1;display:flex;flex-direction:column;gap:6px}
+#home .hm-zoom button{width:44px;height:44px;border-radius:10px;border:1px solid #cfc6b6;background:var(--h-card);color:var(--h-ink);font:600 21px/1 'Public Sans',sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(28,36,32,.08);padding:0}
+#home .hm-zoom button:hover:not(:disabled){border-color:var(--h-acc)}
+#home .hm-zoom button:disabled{opacity:.45;cursor:default}
+#home .hm-map.zoomed{touch-action:none;cursor:grab}#home .hm-map.zoomed path.z{cursor:inherit}
+#home .hm-map.dragging{cursor:grabbing}#home .hm-map.dragging path.z:hover{filter:none}
 #home .hm-map path.z:hover{filter:brightness(.92)}
 #home .hm-tapnote{font-size:13px;color:var(--h-ink3);padding:0 6px}
 #home .hm-card{background:var(--h-card);border:1px solid var(--h-line);border-radius:20px;padding:24px 26px;display:flex;flex-direction:column;gap:16px}
@@ -977,8 +934,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </style>
 </head>
 <body>
-<script>/* open on the homepage unless the address asks for a tab (#map) or a home (?zip=) */
-if ((!location.hash || location.hash==="#home") && !/[?&]zip=/.test(location.search)) document.body.classList.add("home");</script>
+<script>/* open on the homepage unless the address asks for a tab (#find) or a home (?zip=); old #map links get the homepage map */
+if ((!location.hash || location.hash==="#home" || location.hash==="#map") && !/[?&]zip=/.test(location.search)) document.body.classList.add("home");</script>
 <div id="home">
   <header class="hm-wrap hm-head">
     <a class="hm-logo" href="./" data-home="1">
@@ -1004,21 +961,27 @@ if ((!location.hash || location.hash==="#home") && !/[?&]zip=/.test(location.sea
     </div>
     <div class="hm-grid">
       <div class="hm-mapcard" id="hmMapCard">
-        <div class="hm-legend" aria-hidden="true">
-          <span><i style="background:#3f8a5c"></i>Fits (under 28%)</span>
-          <span><i style="background:#ecc46a"></i>A stretch</span>
-          <span><i style="background:#9fb1bf"></i>Out of reach</span>
-          <span><i class="nd"></i>No data</span>
+        <div class="hm-findrow">
+          <div class="hm-find"><label class="hm-vh" for="hmFind">Find a town or ZIP</label><input id="hmFind" type="search" autocomplete="off" placeholder="Find a town or ZIP" aria-controls="hmFindList" aria-autocomplete="list"><ul class="hm-findlist" id="hmFindList" hidden></ul></div>
+          <button type="button" class="hm-whole" id="hmWhole" hidden>Show whole state</button>
         </div>
+        <div class="hm-legend" id="hmLegend">
+          <span><i style="background:#3f8a5c"></i><span id="hmLgFit">Fits</span></span>
+          <span><i style="background:#ecc46a"></i><span id="hmLgStr">A stretch</span></span>
+          <span><i style="background:#9fb1bf"></i><span id="hmLgOut">Out of reach</span></span>
+          <span><i class="nd"></i><span id="hmLgNd">No data</span></span>
+        </div>
+        <div class="hm-hover" id="hmHover">Point at the map to see each area. Click one for its numbers.</div>
         <div class="hm-mapwrap">
-        <button type="button" class="hm-zoomout" id="hmZoomOut" hidden>Zoom out</button>
+        <div class="hm-zoom"><button type="button" id="hmZin" aria-label="Zoom in">+</button><button type="button" id="hmZout" aria-label="Zoom out" disabled>−</button></div>
         <svg class="hm-map" id="hmMap" role="img" aria-label="Map of New Jersey ZIP codes colored by whether a typical home fits your income. The list beside it has the same results.">
           <defs><pattern id="hm-nodata" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f6f2ea"></rect><rect width="1.4" height="6" fill="#cfc6b6"></rect></pattern></defs>
           <g id="hmZips"></g>
-          <path id="hmSelPath" d="" fill="none" stroke="#1c2420" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke" pointer-events="none"></path>
+          <path id="hmHovPath" d="" fill="none" stroke="#1c2420" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke" pointer-events="none"></path>
+          <path id="hmSelPath" d="" fill="none" stroke="#1c2420" stroke-width="2.8" stroke-linejoin="round" vector-effect="non-scaling-stroke" pointer-events="none"></path>
         </svg>
         </div>
-        <span class="hm-tapnote" id="hmTapNote">Tap any area to see its numbers.</span>
+        <span class="hm-tapnote" id="hmTapNote"></span>
       </div>
       <section class="hm-card hm-ov" id="hmOv" aria-live="polite"></section>
       <button type="button" class="hm-btn ghost hm-mapbtn" id="hmMapBtn">See it on the map</button>
@@ -1063,7 +1026,6 @@ if ((!location.hash || location.hash==="#home") && !/[?&]zip=/.test(location.sea
 </header>
 <nav><div class="tabs" id="tabs">
   <button data-v="find" class="on">Where to buy</button>
-  <button data-v="map">Map</button>
   <button data-v="zips">Towns</button>
   <button data-v="compare" class="adv">Compare</button>
   <button data-v="deal">Check a home</button>
@@ -1177,40 +1139,6 @@ if ((!location.hash || location.hash==="#home") && !/[?&]zip=/.test(location.sea
     <div><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Stress-tested by default</h3><p>Every result is re-run with rents 8% lower and the rate a point higher, so you see which deals survive a bad year.</p></div>
     <div><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Free, and it shows its work</h3><p>No account, no paywall. Each number says where it came from and how confident we are in it.</p></div>
   </div>
-</section>
-
-<!-- MAP -->
-<section class="view" id="v-map">
-  <div class="card">
-    <h2>Map of New Jersey</h2>
-    <p class="hint maplede">Pick what you care about. Greener means better. Tap a county to zoom in, then tap a ZIP code for its numbers.</p>
-    <div class="maptool"><select id="mapSelM" aria-label="Show me"></select><button type="button" class="chip" id="mapOpt" aria-expanded="false" aria-controls="mapOpts">Options</button></div>
-    <div class="mapchips" id="metricRow"><span class="chiplab">Show me</span><div class="chips" id="metricChips"></div></div>
-    <div class="mapopts" id="mapOpts">
-    <div class="mapchips" id="typeRow"><span class="chiplab">For</span><div class="chips" id="typeChips"></div></div>
-    <div class="mapchips"><span class="chiplab">View</span><div class="chips" id="viewChips"><button class="chip" data-v="county">Counties</button><button class="chip" data-v="zip">ZIP codes</button></div>
-      <label class="chk inv-only"><input type="checkbox" id="mapBudget"> Only places that fit my budget</label></div>
-    </div>
-    <div class="buy-only" id="mapIncRow"><label>Your household income per year ($)<input id="mapInc" type="number" step="5000" placeholder="e.g. 120000"></label><p class="note" style="margin:4px 0 0">Uses the down payment, loan and rate from the Where to buy tab.</p></div>
-    <div class="mapfindrow"><input id="mapFind" list="placeList" placeholder="Find a town or ZIP, e.g. Rahway or 07065" autocomplete="off" aria-label="Find a town or ZIP code"></div>
-    <p class="maphint" id="mapHint"></p>
-    <div class="mapgrid">
-      <div class="mapbox" id="mapBox">
-        <svg id="njsvg" viewBox="0 0 620 1150" role="img" aria-label="Map of New Jersey ZIP codes"><g id="njZips"></g><g id="njLabels"></g><g id="njTown"></g><g id="njPins"></g></svg>
-        <div class="zoomctl"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button><button id="zReset" aria-label="Show all of New Jersey" title="Show all of New Jersey">All NJ</button></div>
-        <div class="maptip" id="mapTip" role="status"></div>
-        <div class="mappeek" id="mapPeek" aria-live="polite"></div>
-        <div class="mapmini" id="mapMini" aria-hidden="true"></div>
-      </div>
-      <div class="mapside">
-        <div id="mapLegend"></div>
-        <div id="zipProfile"></div>
-        <div id="mapTop"></div>
-      </div>
-    </div>
-    <p class="note" style="margin-top:10px">Shapes are 2010 Census ZIP code areas (simplified). White gaps are parks, military land and other areas without a ZIP code area. Gray means no data, or outside your budget when that box is ticked.</p>
-  </div>
-  <div class="card"><div id="countyProfile"></div></div>
 </section>
 
 <!-- ZIP EXPLORER -->
@@ -1521,7 +1449,7 @@ if ((!location.hash || location.hash==="#home") && !/[?&]zip=/.test(location.sea
     <p class="hint">Free tools, official sources and local groups for each stage of buying your first (or next) New Jersey rental. Everything here is free to use. We earn nothing from these links.</p>
     <div class="rchips" aria-label="Jump to a stage"><a href="#rs-learn" class="rchip" data-scroll="rs-learn">Learn the basics</a><a href="#rs-market" class="rchip" data-scroll="rs-market">Choose a market</a><a href="#rs-find" class="rchip" data-scroll="rs-find">Find deals</a><a href="#rs-analyze" class="rchip" data-scroll="rs-analyze">Analyze a deal</a><a href="#rs-rules" class="rchip" data-scroll="rs-rules">Know the NJ rules</a><a href="#rs-run" class="rchip" data-scroll="rs-run">Insure, inspect and manage</a><a href="#rs-team" class="rchip" data-scroll="rs-team">Build your team and community</a></div>
   </div>
-  <div class="card rcard" id="rs-learn"><div class="rhead"><div><h2>1. Learn the basics</h2><p class="hint" style="margin:0">Start here if you have never owned a rental. Know the vocabulary and the math before you look at a single listing.</p></div><button class="btn sm ghost" data-go="learn">Plain-English word help →</button></div><ul class="rlist"><li><a class="rlink" href="https://www.irs.gov/publications/p527" target="_blank" rel="noopener noreferrer"><span class="rn">IRS Publication 527: Residential Rental Property<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">The official guide to what rental income and expenses are taxable, and how depreciation works.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://www.consumerfinance.gov/owning-a-home/" target="_blank" rel="noopener noreferrer"><span class="rn">CFPB: Owning a Home<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Plain-language guides to how mortgages, closing costs and offers work, from the federal consumer watchdog.</span></a><span class="rt">Free</span></li></ul></div><div class="card rcard" id="rs-market"><div class="rhead"><div><h2>2. Choose a market</h2><p class="hint" style="margin:0">Compare places on rent, prices, taxes, safety and schools before you pick where to look.</p></div><button class="btn sm ghost" data-go="zips">ZIP explorer and map →</button></div><ul class="rlist"><li><a class="rlink" href="https://www.zillow.com/research/data/" target="_blank" rel="noopener noreferrer"><span class="rn">Zillow Research data<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Home value and observed rent indexes by ZIP, county and metro. This app uses them.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://www.huduser.gov/portal/datasets/fmr.html" target="_blank" rel="noopener noreferrer"><span class="rn">HUD Fair Market Rents<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Official Section 8 rent benchmarks by area, including ZIP-level Small Area FMRs.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://www.nj.gov/treasury/taxation/" target="_blank" rel="noopener noreferrer"><span class="rn">NJ Division of Taxation: property taxes<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Tax rates and ratios for every NJ municipality. Taxes are often the biggest swing in NJ cash flow.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://cde.ucr.cjis.gov/" target="_blank" rel="noopener noreferrer"><span class="rn">FBI Crime Data Explorer<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Official crime statistics by agency, so you can check the town and not just the county.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://rc.doe.state.nj.us/" target="_blank" rel="noopener noreferrer"><span class="rn">NJ School Performance Reports<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">School and district results from the NJ Department of Education. Schools drive tenant demand and resale value.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://msc.fema.gov/portal/home" target="_blank" rel="noopener noreferrer"><span class="rn">FEMA Flood Map Service Center<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Check a property&#x27;s flood zone. Flood insurance can change a deal&#x27;s math.</span></a><span class="rt">Free</span></li></ul></div><div class="card rcard" id="rs-find"><div class="rhead"><div><h2>3. Find deals</h2><p class="hint" style="margin:0">Where listings live. These free sites show most houses, condos and 2–4 unit buildings.</p></div><button class="btn sm ghost" data-go="deal">Check a home you found →</button></div><ul class="rlist"><li><a class="rlink" href="https://www.zillow.com/" target="_blank" rel="noopener noreferrer"><span class="rn">Zillow<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">The biggest consumer listing site. Good for houses, condos and 2–4 unit buildings.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://www.redfin.com/" target="_blank" rel="noopener noreferrer"><span class="rn">Redfin<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Listings with fast updates and sold-price history. Useful for checking recent comparable sales.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://www.realtor.com/" target="_blank" rel="noopener noreferrer"><span class="rn">Realtor.com<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Listings that come straight from MLS feeds, with filters by property type.</span></a><span class="rt">Free</span></li></ul></div><div class="card rcard" id="rs-analyze"><div class="rhead"><div><h2>4. Analyze a deal</h2><p class="hint" style="margin:0">Test the numbers before you make an offer. These free tools check payments and rents, and our Check a home tool does the full cash-flow math.</p></div><button class="btn sm ghost" data-go="deal">Garden State Yield: check a home →</button></div><ul class="rlist"><li><a class="rlink" href="https://www.zillow.com/mortgage-calculator/" target="_blank" rel="noopener noreferrer"><span class="rn">Zillow Mortgage Calculator<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Check a monthly payment at different prices, rates and down payments.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://www.zillow.com/homes/for_rent/" target="_blank" rel="noopener noreferrer"><span class="rn">Zillow Rentals<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">See what similar places are asking in rent. Rent is the number that matters most.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://www.apartments.com/" target="_blank" rel="noopener noreferrer"><span class="rn">Apartments.com<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Another large rental listing site for checking asking rents near a property.</span></a><span class="rt">Free</span></li></ul></div><div class="card rcard" id="rs-rules"><div class="rhead"><div><h2>5. Know the NJ rules</h2><p class="hint" style="margin:0">New Jersey has some of the strictest landlord rules in the country. Learn them before you close.</p></div><button class="btn sm ghost" data-go="find">Rent-control flags on each ZIP →</button></div><ul class="rlist"><li><a class="rlink" href="https://www.nj.gov/dca/divisions/codes/resources/leadpaint.html" target="_blank" rel="noopener noreferrer"><span class="rn">NJ lead-safe certification (DCA)<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Rentals built before 1978 need a lead-safe certificate, usually at tenant turnover. The official page and guide.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://www.lsnjlaw.org/legal-topics/housing/landlord-tenant/repairs-habitability/pages/landlord-registration" target="_blank" rel="noopener noreferrer"><span class="rn">Landlord registration (Legal Services of NJ)<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Who must register, where, and what happens if you do not. Buildings with 3+ units register with the state.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://www.nj.gov/dca/codes/forms/pdf_lti/landlord_regs.pdf" target="_blank" rel="noopener noreferrer"><span class="rn">NJ landlord registration form (DCA)<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">The official one- and two-unit registration form with instructions.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://www.njcourts.gov/self-help/landlord-tenant" target="_blank" rel="noopener noreferrer"><span class="rn">NJ Courts: landlord-tenant help<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">How evictions and landlord-tenant court work in New Jersey.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://www.nj.gov/treasury/taxation/lpt/lpt-appeal.shtml" target="_blank" rel="noopener noreferrer"><span class="rn">NJ property tax appeals<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">How to appeal an assessment. The usual deadline is April 1, with exceptions by county and revaluation.</span></a><span class="rt">Free</span></li></ul></div><div class="card rcard" id="rs-run"><div class="rhead"><div><h2>6. Insure, inspect and manage</h2><p class="hint" style="margin:0">Once you own it. Stay licensed, insured and inside the rules.</p></div><button class="btn sm ghost" data-go="saved">Saved homes →</button></div><ul class="rlist"><li><a class="rlink" href="https://www.nj.gov/dobi/" target="_blank" rel="noopener noreferrer"><span class="rn">NJ Department of Banking and Insurance<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Consumer help with property and landlord insurance in New Jersey.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://www.njconsumeraffairs.gov/" target="_blank" rel="noopener noreferrer"><span class="rn">NJ Division of Consumer Affairs<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Check that a home inspector, contractor or agent is properly licensed.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://www.nj.gov/dca/divisions/codes/" target="_blank" rel="noopener noreferrer"><span class="rn">NJ DCA Division of Codes and Standards<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">The state agency behind rental registration, inspections and landlord-tenant rules.</span></a><span class="rt">Free</span></li></ul></div><div class="card rcard" id="rs-team"><div class="rhead"><div><h2>7. Build your team and community</h2><p class="hint" style="margin:0">Your agent, lender, attorney and accountant matter as much as the property. Meet people who already do this in NJ.</p></div></div><ul class="rlist"><li><a class="rlink" href="https://www.sjreia.org/" target="_blank" rel="noopener noreferrer"><span class="rn">South Jersey Real Estate Investors Association<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Education and networking for South Jersey investors. Visitors are welcome at meetings.</span></a><span class="rt">Free to visit</span></li><li><a class="rlink" href="https://www.njsba.com/" target="_blank" rel="noopener noreferrer"><span class="rn">NJ State Bar Association: find a lawyer<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Find a real estate or landlord-tenant attorney. Have one review your contract and entity setup.</span></a><span class="rt">Free to search</span></li><li><a class="rlink" href="https://www.njcpa.org/" target="_blank" rel="noopener noreferrer"><span class="rn">NJ Society of CPAs<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Find an accountant who knows rental property taxes, depreciation and entity structures.</span></a><span class="rt">Free to search</span></li><li><a class="rlink" href="https://www.njrealtor.com/" target="_blank" rel="noopener noreferrer"><span class="rn">NJ Realtors<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">The state association. Useful for finding an agent and for market and legal updates.</span></a><span class="rt">Free</span></li></ul></div>
+  <div class="card rcard" id="rs-learn"><div class="rhead"><div><h2>1. Learn the basics</h2><p class="hint" style="margin:0">Start here if you have never owned a rental. Know the vocabulary and the math before you look at a single listing.</p></div><button class="btn sm ghost" data-go="learn">Plain-English word help →</button></div><ul class="rlist"><li><a class="rlink" href="https://www.irs.gov/publications/p527" target="_blank" rel="noopener noreferrer"><span class="rn">IRS Publication 527: Residential Rental Property<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">The official guide to what rental income and expenses are taxable, and how depreciation works.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://www.consumerfinance.gov/owning-a-home/" target="_blank" rel="noopener noreferrer"><span class="rn">CFPB: Owning a Home<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Plain-language guides to how mortgages, closing costs and offers work, from the federal consumer watchdog.</span></a><span class="rt">Free</span></li></ul></div><div class="card rcard" id="rs-market"><div class="rhead"><div><h2>2. Choose a market</h2><p class="hint" style="margin:0">Compare places on rent, prices, taxes, safety and schools before you pick where to look.</p></div><button class="btn sm ghost" data-go="zips">ZIP explorer →</button></div><ul class="rlist"><li><a class="rlink" href="https://www.zillow.com/research/data/" target="_blank" rel="noopener noreferrer"><span class="rn">Zillow Research data<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Home value and observed rent indexes by ZIP, county and metro. This app uses them.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://www.huduser.gov/portal/datasets/fmr.html" target="_blank" rel="noopener noreferrer"><span class="rn">HUD Fair Market Rents<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Official Section 8 rent benchmarks by area, including ZIP-level Small Area FMRs.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://www.nj.gov/treasury/taxation/" target="_blank" rel="noopener noreferrer"><span class="rn">NJ Division of Taxation: property taxes<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Tax rates and ratios for every NJ municipality. Taxes are often the biggest swing in NJ cash flow.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://cde.ucr.cjis.gov/" target="_blank" rel="noopener noreferrer"><span class="rn">FBI Crime Data Explorer<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Official crime statistics by agency, so you can check the town and not just the county.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://rc.doe.state.nj.us/" target="_blank" rel="noopener noreferrer"><span class="rn">NJ School Performance Reports<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">School and district results from the NJ Department of Education. Schools drive tenant demand and resale value.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://msc.fema.gov/portal/home" target="_blank" rel="noopener noreferrer"><span class="rn">FEMA Flood Map Service Center<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Check a property&#x27;s flood zone. Flood insurance can change a deal&#x27;s math.</span></a><span class="rt">Free</span></li></ul></div><div class="card rcard" id="rs-find"><div class="rhead"><div><h2>3. Find deals</h2><p class="hint" style="margin:0">Where listings live. These free sites show most houses, condos and 2–4 unit buildings.</p></div><button class="btn sm ghost" data-go="deal">Check a home you found →</button></div><ul class="rlist"><li><a class="rlink" href="https://www.zillow.com/" target="_blank" rel="noopener noreferrer"><span class="rn">Zillow<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">The biggest consumer listing site. Good for houses, condos and 2–4 unit buildings.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://www.redfin.com/" target="_blank" rel="noopener noreferrer"><span class="rn">Redfin<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Listings with fast updates and sold-price history. Useful for checking recent comparable sales.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://www.realtor.com/" target="_blank" rel="noopener noreferrer"><span class="rn">Realtor.com<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Listings that come straight from MLS feeds, with filters by property type.</span></a><span class="rt">Free</span></li></ul></div><div class="card rcard" id="rs-analyze"><div class="rhead"><div><h2>4. Analyze a deal</h2><p class="hint" style="margin:0">Test the numbers before you make an offer. These free tools check payments and rents, and our Check a home tool does the full cash-flow math.</p></div><button class="btn sm ghost" data-go="deal">Garden State Yield: check a home →</button></div><ul class="rlist"><li><a class="rlink" href="https://www.zillow.com/mortgage-calculator/" target="_blank" rel="noopener noreferrer"><span class="rn">Zillow Mortgage Calculator<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Check a monthly payment at different prices, rates and down payments.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://www.zillow.com/homes/for_rent/" target="_blank" rel="noopener noreferrer"><span class="rn">Zillow Rentals<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">See what similar places are asking in rent. Rent is the number that matters most.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://www.apartments.com/" target="_blank" rel="noopener noreferrer"><span class="rn">Apartments.com<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Another large rental listing site for checking asking rents near a property.</span></a><span class="rt">Free</span></li></ul></div><div class="card rcard" id="rs-rules"><div class="rhead"><div><h2>5. Know the NJ rules</h2><p class="hint" style="margin:0">New Jersey has some of the strictest landlord rules in the country. Learn them before you close.</p></div><button class="btn sm ghost" data-go="find">Rent-control flags on each ZIP →</button></div><ul class="rlist"><li><a class="rlink" href="https://www.nj.gov/dca/divisions/codes/resources/leadpaint.html" target="_blank" rel="noopener noreferrer"><span class="rn">NJ lead-safe certification (DCA)<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Rentals built before 1978 need a lead-safe certificate, usually at tenant turnover. The official page and guide.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://www.lsnjlaw.org/legal-topics/housing/landlord-tenant/repairs-habitability/pages/landlord-registration" target="_blank" rel="noopener noreferrer"><span class="rn">Landlord registration (Legal Services of NJ)<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Who must register, where, and what happens if you do not. Buildings with 3+ units register with the state.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://www.nj.gov/dca/codes/forms/pdf_lti/landlord_regs.pdf" target="_blank" rel="noopener noreferrer"><span class="rn">NJ landlord registration form (DCA)<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">The official one- and two-unit registration form with instructions.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://www.njcourts.gov/self-help/landlord-tenant" target="_blank" rel="noopener noreferrer"><span class="rn">NJ Courts: landlord-tenant help<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">How evictions and landlord-tenant court work in New Jersey.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://www.nj.gov/treasury/taxation/lpt/lpt-appeal.shtml" target="_blank" rel="noopener noreferrer"><span class="rn">NJ property tax appeals<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">How to appeal an assessment. The usual deadline is April 1, with exceptions by county and revaluation.</span></a><span class="rt">Free</span></li></ul></div><div class="card rcard" id="rs-run"><div class="rhead"><div><h2>6. Insure, inspect and manage</h2><p class="hint" style="margin:0">Once you own it. Stay licensed, insured and inside the rules.</p></div><button class="btn sm ghost" data-go="saved">Saved homes →</button></div><ul class="rlist"><li><a class="rlink" href="https://www.nj.gov/dobi/" target="_blank" rel="noopener noreferrer"><span class="rn">NJ Department of Banking and Insurance<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Consumer help with property and landlord insurance in New Jersey.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://www.njconsumeraffairs.gov/" target="_blank" rel="noopener noreferrer"><span class="rn">NJ Division of Consumer Affairs<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Check that a home inspector, contractor or agent is properly licensed.</span></a><span class="rt">Free</span></li><li><a class="rlink" href="https://www.nj.gov/dca/divisions/codes/" target="_blank" rel="noopener noreferrer"><span class="rn">NJ DCA Division of Codes and Standards<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">The state agency behind rental registration, inspections and landlord-tenant rules.</span></a><span class="rt">Free</span></li></ul></div><div class="card rcard" id="rs-team"><div class="rhead"><div><h2>7. Build your team and community</h2><p class="hint" style="margin:0">Your agent, lender, attorney and accountant matter as much as the property. Meet people who already do this in NJ.</p></div></div><ul class="rlist"><li><a class="rlink" href="https://www.sjreia.org/" target="_blank" rel="noopener noreferrer"><span class="rn">South Jersey Real Estate Investors Association<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Education and networking for South Jersey investors. Visitors are welcome at meetings.</span></a><span class="rt">Free to visit</span></li><li><a class="rlink" href="https://www.njsba.com/" target="_blank" rel="noopener noreferrer"><span class="rn">NJ State Bar Association: find a lawyer<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Find a real estate or landlord-tenant attorney. Have one review your contract and entity setup.</span></a><span class="rt">Free to search</span></li><li><a class="rlink" href="https://www.njcpa.org/" target="_blank" rel="noopener noreferrer"><span class="rn">NJ Society of CPAs<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">Find an accountant who knows rental property taxes, depreciation and entity structures.</span></a><span class="rt">Free to search</span></li><li><a class="rlink" href="https://www.njrealtor.com/" target="_blank" rel="noopener noreferrer"><span class="rn">NJ Realtors<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="rd">The state association. Useful for finding an agent and for market and legal updates.</span></a><span class="rt">Free</span></li></ul></div>
   <div class="card"><p class="note" style="margin:0">Links open outside sites that we do not control. Everything listed is free to use, but some sites show ads or offer optional paid upgrades, and things change, so check each site. A listing here is not an endorsement or advice.</p></div>
   <div class="card cta-band"><div><h2 style="margin:0 0 4px">Ready to run the numbers?</h2><p class="hint" style="margin:0">Enter your budget and cash and see what fits.</p></div><button class="btn cta" data-go="#budgetCard">Find a good place to buy</button></div>
 </section>
@@ -1691,7 +1619,7 @@ if ((!location.hash || location.hash==="#home") && !/[?&]zip=/.test(location.sea
       <div class="cols">
         <div><div class="brandrow"><svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#5cc2a6"/><path d="M9 21 20 11l11 10" fill="none" stroke="#0d2b25" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="24" width="3.6" height="7" rx="1" fill="#0d2b25"/><rect x="18.2" y="21" width="3.6" height="10" rx="1" fill="#0d2b25"/><rect x="23.4" y="17.5" width="3.6" height="13.5" rx="1" fill="#0d2b25"/></svg><span class="ft-brand">Garden State Yield</span></div>
           <p class="blurb">Free tools for New Jersey home buyers and rental investors. Built on public data.</p></div>
-        <div><h4>Explore</h4><a href="#find" data-go="find">Where to buy</a><a href="#map" data-go="map">Map</a><a href="towns/">Towns</a><a href="#deal" data-go="deal">Check a home</a></div>
+        <div><h4>Explore</h4><a href="#find" data-go="find">Where to buy</a><a href="towns/">Towns</a><a href="#deal" data-go="deal">Check a home</a></div>
         <div><h4>Learn</h4><a href="#resources" data-go="resources">Free resources</a><a href="#learn" data-go="learn">Word help</a><a href="#data" data-go="data">Data sources</a></div>
         <div><h4>Company</h4><a href="towns/">Browse all NJ towns</a><a href="#privacy" data-go="privacy">Privacy policy</a><a href="#terms" data-go="terms">Terms of Use</a><a href="mailto:larose.christian1@gmail.com?subject=Garden%20State%20Yield%20feedback">Send feedback</a> <a href="mailto:larose.christian1@gmail.com?subject=Garden%20State%20Yield%3A%20data%20problem&amp;body=Page%20or%20town%3A%0AWhat%20looks%20wrong%3A%0AWhere%20the%20right%20number%20comes%20from%20(if%20you%20know)%3A%0A">Report a data problem</a><a href="#" id="ftSubscribe">Monthly report</a></div>
       </div>
@@ -1892,7 +1820,7 @@ let TOWNS = store.get("towns", []).filter(t=>t.inc!==undefined);
 let LW = store.get("lw", {...LW_DEFAULT});
 let SAVED = store.get("saved", []);
 let COMPS = [];   // sold comps for the deal on screen
-let strategy = "balanced", dealMode = "rental", mapMetric = "best", mapSel = "Middlesex";
+let strategy = "balanced", dealMode = "rental";
 let cmpSel = store.get("cmp", ["Bergen","Middlesex","Monmouth"]);
 let sortKey = "liv", sortDir = -1;
 const ALL = () => DATA.concat(TOWNS);
@@ -1993,7 +1921,7 @@ let searchLevel = "county";
 const $ = id => document.getElementById(id);
 // ---- money boxes show thousands separators as you type (1,250,000). The page still reads plain numbers from them.
 (function(){
-  const IDS = ["b-inc","b-debt","b-cash","b-price","f-budget","f-cash","mapInc","z-max","d-price","d-rent","d-sqft","d-rehab","d-arv","d-inc","d-debt","d-myrent","d-ins","d-hoa","d-assess","d-flood","d-supp","d-util","d-cfee","d-ccost","d-repairs","d-rarv","d-adr"];
+  const IDS = ["b-inc","b-debt","b-cash","b-price","f-budget","f-cash","z-max","d-price","d-rent","d-sqft","d-rehab","d-arv","d-inc","d-debt","d-myrent","d-ins","d-hoa","d-assess","d-flood","d-supp","d-util","d-cfee","d-ccost","d-repairs","d-rarv","d-adr"];
   const nat = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
   const fmt = v => { v = String(v==null ? "" : v).replace(/[^0-9.\-]/g, ""); const neg = v[0]==="-"; v = v.replace(/-/g,""); const i = v.indexOf("."); let ip = i<0 ? v : v.slice(0,i), fp = i<0 ? "" : "."+v.slice(i+1).replace(/\./g,""); return (neg?"-":"") + ip.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + fp; };
   IDS.forEach(id=>{
@@ -2248,7 +2176,7 @@ function renderFind(){
 }
 function toggleShort(id){
   const i = SHORT.indexOf(id); if (i>=0) SHORT.splice(i,1); else SHORT.push(id);
-  store.set("short", SHORT); renderFind(); if (typeof renderMap==="function" && mapBuilt) renderMap();
+  store.set("short", SHORT); renderFind();
 }
 function renderShort(){
   const f = getF();
@@ -2350,24 +2278,7 @@ function sendToDeal(c, t, f){
   showView("deal"); renderDeal();
 }
 
-// ================= MAP =================
-const MAP_METRICS = [
-  {k:"liv",l:"Livability score",f:livability,fmt:v=>Math.round(v),hi:true},
-  {k:"safe",l:"Safety score",f:safety,fmt:v=>Math.round(v),hi:true},
-  {k:"best",l:"Best investment score (your settings)",f:null,fmt:v=>v==null?"—":Math.round(v),hi:true},
-  {k:"yield",l:"Gross rent yield",f:grossYield,fmt:v=>pct(v),hi:true},
-  {k:"price",l:"Median price",f:c=>c.price,fmt:fmtK,hi:false},
-  {k:"tax",l:"Property tax rate",f:c=>c.tax,fmt:v=>v.toFixed(1)+"%",hi:false},
-  {k:"appr",l:"Price growth (1 yr)",f:c=>c.appr,fmt:v=>v.toFixed(1)+"%",hi:true},
-  {k:"p2r",l:"Price-to-rent ratio",f:p2r,fmt:v=>v.toFixed(0)+"×",hi:false},
-  {k:"burden",l:"Rent burden (rent ÷ income)",f:rentBurden,fmt:v=>pct(v,0),hi:false},
-  {k:"inc",l:"Median household income",f:c=>c.inc,fmt:fmtK,hi:true},
-  {k:"s8",l:"Section 8 edge (3BR FMR ÷ market)",f:c=>c.fmr3/(c.rent*1.3),fmt:v=>pct(v,0),hi:true},
-  {k:"sch",l:"Schools (district score)",f:c=>c.sch,fmt:v=>(+v).toFixed(1)+"/10",hi:true}
-];
-function hexToRgb(h){h=h.replace("#","");return [0,2,4].map(i=>parseInt(h.substr(i,2),16));}
-function mix(a,b,t){const A=hexToRgb(a),B=hexToRgb(b);return A.map((x,i)=>Math.round(x+(B[i]-x)*t));}
-const dark = () => window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+// ================= ZIP SHAPES (the homepage map) =================
 // ---- ZIP shapes: 2010 Census ZCTAs (OpenDataDE), projected and simplified, varint-encoded ----
 const GEO = (()=>{ const A="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_", I={}; for (let i=0;i<64;i++) I[A[i]]=i;
   const dec = s => { const o=[]; let i=0; while(i<s.length){ let z=0,sh=0,d; do{ d=I[s[i++]]; z|=(d&31)<<sh; sh+=5; }while(d&32); o.push(z&1 ? -((z+1)>>1) : z>>1); } return o; };
@@ -2379,353 +2290,17 @@ const GEO = (()=>{ const A="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz
       bb:[Math.min(...all.map(q=>q[0])),Math.min(...all.map(q=>q[1])),Math.max(...all.map(q=>q[0])),Math.max(...all.map(q=>q[1]))]};
   });
   return G; })();
-const FITCATS = [{v:2,l:"Under 28% of income",c:"#3f9a77",dk:"#4f9a77"},{v:1,l:"28–36% of income",c:"#e2b24a",dk:"#b98a2c"},{v:0,l:"Over 36% of income",c:"#d7a79d",dk:"#8a4f48"}];
-const RCCATS = [{v:1,l:"Rent control town",c:"#d9822b",dk:"#d9822b"},{v:0,l:"No rent control",c:"#e9ece6",dk:"#33403a"}];
-let MAPB = null, FITZ = {};
-// does a typical home in this place fit the buyer's income? 2 = within the 28% guide (28% / 36%), 1 = above it (36% / 43%), 0 = above the usual limits, null = no income or no price
-function fitFor(c, b){ if (!(b.inc>0) || !(c.price>0)) return null; const o = computeOwn(buyerD(c,b)), g = b.inc/12, h = o.total/g, a = (o.total+b.debt)/g; return (h<=0.28&&a<=0.36) ? 2 : (h<=0.36&&a<=0.43) ? 1 : 0; }
-const payOf = c => computeOwn(buyerD(c, MAPB || readBuyer())).total;
-const MAPM = [
-  {k:"best", l:"Overall investing score", dir:1, u:a=>a.score, fmt:v=>Math.round(v)+" of 100", why:"Combines monthly income, long-term growth, safety and livability for the kind of property you pick."},
-  {k:"cf",   l:"Money left each month (cash flow)", dir:1, u:a=>a.cf, fmt:v=>fmt$(v)+"/mo", why:"Rent minus every bill and the mortgage, using your down payment and rate."},
-  {k:"coc",  l:"Yearly return on your cash", dir:1, u:a=>a.coc, fmt:v=>pct(v), why:"Yearly cash flow ÷ the cash you put in."},
-  {k:"price",l:"Typical home price", dir:0, z:z=>z.price, fmt:fmtK, why:"Zillow's typical home value for the ZIP."},
-  {k:"rent", l:"Typical rent", dir:0, z:z=>z.rent, fmt:v=>fmt$(v)+"/mo", why:"Typical monthly rent for the ZIP (Zillow where available)."},
-  {k:"yoy",  l:"Home prices: change in the last year", dir:1, z:z=>z.yoy, fmt:v=>(v>0?"+":"")+v+"%", why:"How much typical values rose or fell over 12 months."},
-  {k:"s8",   l:"Section 8 rent compared with price", dir:1, z:z=>z.fmr3*12/z.price, fmt:v=>pct(v,1), why:"A year of HUD's 3-bedroom voucher rent ÷ typical price. Higher means rent pays back the price faster."},
-  {k:"tax",  l:"Property tax rate", dir:-1, z:z=>z.tax, fmt:v=>v.toFixed(2)+"%", why:"Effective tax rate from the NJ Division of Taxation. Lower is better."},
-  {k:"safe", l:"Safety", dir:1, z:z=>safety(z), fmt:v=>Math.round(v)+" of 100", why:"Where the place ranks among NJ ZIPs on violent and property crime per resident (NJ State Police, 2023–24)."},
-  {k:"sch",  l:"Schools", dir:1, z:z=>z.sch, fmt:v=>(+v).toFixed(1)+" of 10", why:"Where the town's school district ranks among NJ districts: state test results, absence and graduation (NJ Dept. of Education, 2023–25). Public schools only."},
-  {k:"liv",  l:"Livability", dir:1, z:z=>livability(z), fmt:v=>Math.round(v)+" of 100", why:"A mix of safety, schools, jobs, amenities and affordability. You can change the weights on the Compare tab."},
-  {k:"fit",  l:"Does a typical home fit my income?", cat:true, cats:FITCATS, catv:z=>FITZ[z.zip]==null ? null : FITZ[z.zip], catc:c=>fitFor(c, MAPB),
-    why:"Green: the ZIP's typical home keeps housing under 28% of income (all debts under 36%). Amber: 28 to 36% (all debts up to 43%). Rose: above what most lenders allow. A rule of thumb, not a lending decision. Uses your down payment, loan and rate from the Where to buy tab."},
-  {k:"pay",  l:"Monthly cost of a typical home", dir:0, z:z=>payOf(z), fmt:v=>fmt$(v)+"/mo", why:"Mortgage, property tax and insurance on the ZIP's typical home, using the down payment, loan and rate from the Where to buy tab."},
-  {k:"sold", l:"Recent sale price (town median)", dir:0, zonly:true, z:z=>{ const sd = soldFor(z.zip); return sd ? sd.p[2] : null; }, fmt:fmtK, why:"The middle sale price in the town over the last 12 months (NJ Division of Taxation records). It covers the whole town, so ZIPs in the same town show the same number. Towns with fewer than 10 sales are blank."},
-  {k:"rc",   l:"Towns with rent control", cat:true, cats:RCCATS, catv:z=>(z.rcInfo && !z.rcInfo.legacy ? 1 : 0), catc:c=>(c.rc>=2 ? 1 : 0), why:"Orange ZIPs are in towns with a rent control ordinance."}
-];
-const MAP_GROUPS = {
-  investor: [["Returns",["best","cf","coc","s8"]],["Prices and rent",["price","rent","yoy"]],["The place",["safe","sch","liv","tax","rc"]]],
-  buyer:    [["Affordability",["fit","pay","price","sold"]],["The place",["liv","safe","sch","tax","yoy"]]]
-};
-const MAP_LAB = {best:"Best overall",cf:"Monthly cash flow",coc:"Return on cash",s8:"Section 8",price:"Home prices",rent:"Rents",yoy:"Price growth",safe:"Safety",sch:"Schools",liv:"Livability",tax:"Property tax",rc:"Rent control",fit:"Fits my income",pay:"Monthly cost to own",sold:"Recent sales"};
-const mapAud = () => AUD==="buyer" ? "buyer" : "investor";
-// the layer actually drawn: "fits my income" falls back to monthly cost until an income is entered
-function mapCur(){ let m = MAPM.find(x=>x.k===mapMetric) || MAPM[0]; if (m.k==="fit" && !(MAPB && MAPB.inc>0)) m = MAPM.find(x=>x.k==="pay"); return m; }
-function catTxt(m, v, county){ if (m.k==="rc") return v ? (county ? "Rent control common" : "Rent control town") : (county ? "Rent control rare" : "No rent control"); const ct = m.cats.find(c=>c.v===v); return ct ? ct.l : "No data"; }
-function catColor(m, v, dk, none){ const ct = m.cats.find(c=>c.v===v); return ct ? (dk ? ct.dk : ct.c) : none; }
-function buildMetricChips(){
-  const grp = MAP_GROUPS[mapAud()], q = t=>t.replace(/"/g,"&quot;");
-  $("metricChips").innerHTML = grp.map(([g,ks])=>`<div class="cgrp"><span class="cgl">${g}</span>${ks.map(k=>`<button class="chip" data-m="${k}" title="${q(MAPM.find(m=>m.k===k).why)}">${MAP_LAB[k]}</button>`).join("")}</div>`).join("");
-  $("mapSelM").innerHTML = grp.map(([g,ks])=>`<optgroup label="${g}">${ks.map(k=>`<option value="${k}">${MAP_LAB[k]}</option>`).join("")}</optgroup>`).join("");
-}
-let mapLastAud = null;
-function mapAudSync(){ if (mapLastAud!==mapAud()){ mapLastAud = mapAud(); mapMetric = MAP_GROUPS[mapLastAud][0][1][0]; } buildMetricChips(); renderMap(); }
-function buyerZipStats(p, S2){
-  const b = MAPB || readBuyer(), o = computeOwn(buyerD(p,b)), sd = soldFor(p.zip), f = fitFor(p,b), FL = {2:"Under 28% of income",1:"28–36% of income",0:"Over 36% of income"};
-  return `<div class="out" style="margin-top:8px">
-      ${S2("Typical home price", fmtK(p.price))}${S2("Monthly cost to own", fmt$(o.total))}
-      ${f!=null ? S2("For your income", FL[f], f===2?"good":f===1?"":"bad") : ""}${sd ? S2(`Recent sales (${sd.n}, whole town)`, soldRange(sd)) : ""}
-      ${S2("Property tax", p.tax+"%")}${S2("Price change, 1 yr", (p.yoy>0?"+":"")+p.yoy+"%", p.yoy>=0?"good":"bad")}${S2("Safety", Math.round(safety(p))+" of 100")}
-    </div>`;
-}
-const RAMP = { good:["#f3eecb","#d8e8c3","#b1d4ad","#7fbb95","#4f9a77","#2b795b","#155943"], gooddk:["#283126","#2c4634","#2e5e45","#327854","#449767","#67b787","#9fd8b1"],
-  neu:["#eef3f7","#d2e1ed","#afcadf","#86adcc","#5f8eb4","#3f6e96","#264f6e"], neudk:["#1f2a33","#253a4c","#2c4c66","#365f81","#48779d","#6996bb","#9dbfd9"] };
-let mapType = "mf24", mapSelZip = null, mapVB = [0,0,620,1150], mapBuilt = false;
-const MAPVB0 = [0,0,620,1150];
-let mapView = "county", MAPFIT = true, COUNTY_C = {}, mapHov = null;
-function svgBox(){ const r = $("njsvg").getBoundingClientRect(); return {w:r.width||420, h:r.height||720, l:r.left, t:r.top}; }
-function fitW(){ const b = svgBox(); return Math.max(640, 1190/(b.h/b.w)); }
-function setVB(v){   // v = [x, y, width, height]; the box is re-centred and given the element's own aspect ratio, so the map always fills the frame
-  const b = svgBox(), asp = b.h/b.w, w = clamp(v[2], 40, fitW()), cx = v[0]+v[2]/2, cy = v[1]+v[3]/2, hh = w*asp;
-  mapVB = [cx-w/2, cy-hh/2, w, hh]; MAPFIT = w >= fitW()-1;
-  $("njsvg").setAttribute("viewBox", mapVB.map(n=>n.toFixed(1)).join(" "));
-  updateOverlays();
-}
-function fitAll(){ const w = fitW(); setVB([310-w/2, 575, w, 0]); }
-function zoomAt(f, cx, cy){
-  const [x,y,w,hh] = mapVB, nw = clamp(w*f, 40, fitW()), nh = hh*nw/w;
-  cx = cx ?? x+w/2; cy = cy ?? y+hh/2;
-  setVB([cx-(cx-x)*nw/w, cy-(cy-y)*nh/hh, nw, nh]);
-}
-function zoomToBox(a,b,c,d,pad){ const bx = svgBox(), asp = bx.h/bx.w; const w = Math.max((c-a)+pad*2, ((d-b)+pad*2)/asp, 60); setVB([(a+c)/2-w/2, (b+d)/2, w, 0]); }
-function zoomToZip(zip){
-  const g = GEO[zip]; if (!g) return; zoomToBox(g.bb[0],g.bb[1],g.bb[2],g.bb[3],28);
-  if (window.innerWidth<=860){ const [x,y,w,hh] = mapVB; setVB([x, y+hh*0.22+hh/2, w, 0]); }   // on phones, keep the chosen ZIP above the details card
-}
-function zoomToCounty(n){
-  let a=1e9,b=1e9,c=-1e9,d=-1e9; ZIPP.forEach(z=>{ if (z.county!==n) return; const g=GEO[z.zip]; if(!g) return; a=Math.min(a,g.bb[0]); b=Math.min(b,g.bb[1]); c=Math.max(c,g.bb[2]); d=Math.max(d,g.bb[3]); });
-  if (a<1e9) zoomToBox(a,b,c,d,18);
-}
-function updateOverlays(){
-  const bx = svgBox(), u = mapVB[2]/bx.w;   // user units per screen pixel
-  const lab = $("njLabels"); lab.style.display = (mapView==="county" || mapVB[2] > 330) ? "" : "none"; lab.style.fontSize = (u*(mapView==="county"?12.5:12))+"px";
-  const tw = $("njTown"), fs = u*11; tw.style.fontSize = fs+"px";
-  const showT = mapView==="zip" && mapVB[2] < 200; tw.style.display = showT ? "" : "none";
-  if (showT) tw.querySelectorAll("text").forEach(t=>{ t.style.display = (+t.dataset.w) > fs*3.4 ? "" : "none"; });
-  document.querySelectorAll("#njPins circle").forEach(c=>{ c.setAttribute("r", (u*12).toFixed(2)); c.setAttribute("stroke-width",(u*2).toFixed(2)); });
-  document.querySelectorAll("#njPins text").forEach(t=>{ t.setAttribute("font-size",(u*13).toFixed(2)); t.setAttribute("dy",(u*4.6).toFixed(2)); });
-}
-function buildChips(){
-  buildMetricChips();
-  const tl = {sfh:"Single-family",condo:"Condo",mf24:"2–4 units",mf5:"5+ units",str:"Short-term"};
-  $("typeChips").innerHTML = TYPES.map(t=>`<button class="chip" data-t="${t.k}">${tl[t.k]}</button>`).join("");
-  $("metricChips").onclick = e=>{ const b = e.target.closest("[data-m]"); if (b){ mapMetric = b.dataset.m; renderMap(); } };
-  $("typeChips").onclick = e=>{ const b = e.target.closest("[data-t]"); if (b){ mapType = b.dataset.t; renderMap(); } };
-  $("mapSelM").onchange = e=>{ mapMetric = e.target.value; renderMap(); };
-  $("mapOpt").onclick = ()=>{ const on = $("mapOpts").classList.toggle("open"); $("mapOpt").setAttribute("aria-expanded", on); };
-  $("mapInc").addEventListener("input", ()=>{ const b = $("b-inc"); b.value = $("mapInc").value; b.dispatchEvent(new Event("input", {bubbles:true})); });
-  $("viewChips").onclick = e=>{ const b = e.target.closest("[data-v]"); if (!b) return; mapView = b.dataset.v; if (mapView==="county"){ mapSelZip = null; fitAll(); } renderMap(); };
-}
-function buildMap(){
-  if (mapBuilt) return; mapBuilt = true;
-  const zc = {}; ZIPP.forEach(z=>zc[z.zip]=z.county);
-  $("njZips").innerHTML = Object.entries(GEO).map(([z,g])=>`<path d="${g.d}" data-z="${z}" data-c="${zc[z]||""}" vector-effect="non-scaling-stroke"></path>`).join("");
-  const acc = {}; ZIPP.forEach(z=>{ const g=GEO[z.zip]; if(!g) return; (acc[z.county] = acc[z.county]||[0,0,0]); acc[z.county][0]+=g.c[0]; acc[z.county][1]+=g.c[1]; acc[z.county][2]++; });
-  const NUDGE = {Bergen:[22,-22],Passaic:[-26,-10],Hudson:[26,16],Essex:[-18,-6],Union:[-6,16],Middlesex:[10,14],Somerset:[-18,4],Morris:[-14,-10]};   // keeps names apart in the crowded northeast
-  Object.entries(acc).forEach(([n,[x,y,k]])=>{ const d = NUDGE[n]||[0,0]; COUNTY_C[n] = [Math.round(x/k)+d[0], Math.round(y/k)+d[1]]; });
-  $("njTown").innerHTML = ZIPP.filter(z=>GEO[z.zip]).map(z=>{ const g=GEO[z.zip]; return `<text data-z="${z.zip}" data-w="${g.bb[2]-g.bb[0]}" x="${g.c[0]}" y="${g.c[1]}" text-anchor="middle" dominant-baseline="middle">${z.area.replace(/ \(.*\)/,"")}</text>`; }).join("");
-  buildChips();
-  const svg = $("njsvg"), box = $("mapBox"), tip = $("mapTip");
-  const pt = ev => { const b = svgBox(); return [mapVB[0] + (ev.clientX-b.l)/b.w*mapVB[2], mapVB[1] + (ev.clientY-b.t)/b.h*mapVB[3]]; };
-  const ptrs = new Map(); let drag = null, moved = false, pinch0 = null;
-  svg.addEventListener("pointerdown", ev=>{
-    ptrs.set(ev.pointerId, {x:ev.clientX, y:ev.clientY});
-    if (ptrs.size===1){ drag = {x:ev.clientX, y:ev.clientY, vb:[...mapVB]}; moved = false; }
-    else if (ptrs.size===2){ const [a,b] = [...ptrs.values()]; pinch0 = {d:Math.hypot(a.x-b.x,a.y-b.y)||1, vb:[...mapVB]}; drag = null; moved = true; }
-  });
-  window.addEventListener("pointermove", ev=>{
-    if (!ptrs.has(ev.pointerId)) return; ptrs.set(ev.pointerId, {x:ev.clientX, y:ev.clientY});
-    const bx = svgBox();
-    if (ptrs.size===2 && pinch0){
-      const [a,b] = [...ptrs.values()], d = Math.hypot(a.x-b.x,a.y-b.y)||1, [x,y,w,hh] = pinch0.vb;
-      const cx = x+((a.x+b.x)/2-bx.l)/bx.w*w, cy = y+((a.y+b.y)/2-bx.t)/bx.h*hh, nw = clamp(w*pinch0.d/d, 40, fitW()), nh = hh*nw/w;
-      setVB([cx-(cx-x)*nw/w, cy-(cy-y)*nh/hh, nw, nh]); return;
-    }
-    if (drag && ptrs.size===1){
-      const dx = (ev.clientX-drag.x)/bx.w*drag.vb[2], dy = (ev.clientY-drag.y)/bx.h*drag.vb[3];
-      if (Math.abs(ev.clientX-drag.x)+Math.abs(ev.clientY-drag.y) > 6){ moved = true; setVB([drag.vb[0]-dx, drag.vb[1]-dy, drag.vb[2], drag.vb[3]]); }
-    }
-  });
-  const up = ev=>{ ptrs.delete(ev.pointerId); if (ptrs.size<2) pinch0 = null; if (!ptrs.size) drag = null; };
-  window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
-  svg.addEventListener("wheel", ev=>{ ev.preventDefault(); const [cx,cy] = pt(ev); zoomAt(ev.deltaY>0 ? 1.2 : 1/1.2, cx, cy); }, {passive:false});
-  svg.addEventListener("click", ev=>{
-    if (moved) return;
-    const pin = ev.target.closest("[data-pz]"); if (pin){ selectZip(pin.dataset.pz, false); return; }
-    const p = ev.target.closest("path[data-z]"); if (!p) return;
-    if (mapView==="county") selectCounty(p.dataset.c); else selectZip(p.dataset.z, false);
-  });
-  svg.addEventListener("mousemove", ev=>{
-    const p = ev.target.closest("path[data-z]");
-    if (mapHov && (!p || p.dataset.c!==mapHov)){ svg.querySelectorAll(".hov").forEach(x=>x.classList.remove("hov")); mapHov = null; }
-    if (!p || drag && moved){ tip.classList.remove("on"); return; }
-    if (mapView==="county" && p.dataset.c!==mapHov){ mapHov = p.dataset.c; svg.querySelectorAll(`path[data-c="${mapHov}"]`).forEach(x=>x.classList.add("hov")); }
-    tip.innerHTML = mapView==="county" ? countyTipHTML(p.dataset.c) : mapTipHTML(p.dataset.z); tip.classList.add("on");
-    const r = box.getBoundingClientRect(); let x = ev.clientX - r.left + 14, y = ev.clientY - r.top + 14;
-    if (x > r.width - 230) x -= 250; tip.style.left = x+"px"; tip.style.top = y+"px";
-  });
-  svg.addEventListener("mouseleave", ()=>{ tip.classList.remove("on"); svg.querySelectorAll(".hov").forEach(x=>x.classList.remove("hov")); mapHov = null; });
-  $("zIn").onclick = ()=>zoomAt(1/1.6); $("zOut").onclick = ()=>zoomAt(1.6);
-  $("zReset").onclick = ()=>{ mapView = "county"; mapSelZip = null; fitAll(); renderMap(); };
-  $("mapBudget").onchange = ()=>renderMap();
-  $("mapFind").addEventListener("change", ()=>{ const z = findZip($("mapFind").value); if (z){ selectZip(z.zip, true); $("mapFind").value=""; } else toast("No NJ ZIP code or town by that name in our data"); });
-  window.addEventListener("resize", ()=>{ if ($("v-map").classList.contains("on")){ if (MAPFIT) fitAll(); else setVB([...mapVB]); } });
-  fitAll();
-}
+// a town name or ZIP typed into a box -> the ZIP row (Compare and the address box use it)
 function findZip(q){
   q = String(q||"").trim().toLowerCase(); if (!q) return null;
   const m = q.match(/\b(0[78]\d{3})\b/); if (m) return ZIPP.find(z=>z.zip===m[1]) || null;
   return ZIPP.find(z=>z.area.toLowerCase()===q) || ZIPP.find(z=>z.area.toLowerCase().startsWith(q)) || ZIPP.find(z=>z.area.toLowerCase().includes(q)) || null;
 }
-let MAPVAL = {}, MAPU = {}, CVAL = {};
-function renderMap(){
-  buildMap();
-  MAPB = readBuyer();
-  { const ok = MAP_GROUPS[mapAud()].flatMap(g=>g[1]); if (!ok.includes(mapMetric)) mapMetric = ok[0]; }
-  const m = mapCur(), needInc = mapMetric==="fit" && !(MAPB.inc>0);
-  const f = getF(), budget = $("mapBudget").checked && mapAud()!=="buyer", dk = dark();
-  FITZ = {}; if (m.k==="fit") ZIPP.forEach(z=>{ FITZ[z.zip] = AGE55[z.zip] ? null : ((MAPB.price>0 && !(nearInfo(z, MAPB.price)||{}).ok) ? null : fitFor(z, MAPB)); });
-  $("mapSelM").value = mapMetric; $("mapIncRow").style.display = mapMetric==="fit" ? "" : "none";
-  if (document.activeElement !== $("mapInc")) $("mapInc").value = MAPB.inc>0 ? MAPB.inc : "";
-  document.querySelectorAll("#metricChips .chip").forEach(b=>b.classList.toggle("on", b.dataset.m===m.k));
-  document.querySelectorAll("#typeChips .chip").forEach(b=>b.classList.toggle("on", b.dataset.t===mapType));
-  document.querySelectorAll("#viewChips .chip").forEach(b=>b.classList.toggle("on", b.dataset.v===mapView));
-  $("typeRow").style.display = m.u ? "" : "none";
-  $("mapHint").textContent = mapView==="county" ? "Tap a county to zoom in and see its ZIP codes." : "Tap a ZIP code for its numbers. The numbered dots mark the 8 best places for what you picked. Drag to move, pinch or use + and − to zoom.";
-  const all = (mapAud()==="buyer" && !m.u) ? [] : scoreAll({...f, level:"zip"});
-  MAPU = {}; all.forEach(a=>{ if (a.t.k===mapType) MAPU[a.c.zip] = a; });
-  MAPVAL = {};
-  ZIPP.forEach(z=>{ const a = MAPU[z.zip]; if (budget && a && !a.fits) return;
-    MAPVAL[z.zip] = m.cat ? m.catv(z) : (m.u ? (a ? m.u(a) : null) : m.z(z)); });
-  CVAL = {};
-  const cAll = m.u ? scoreAll({...f, level:"county"}) : null;
-  DATA.forEach(c=>{
-    let v;
-    if (m.cat) v = m.catc(c);
-    else if (m.zonly){ const arr = ZIPP.filter(z=>z.county===c.c).map(z=>MAPVAL[z.zip]).filter(x=>x!=null && isFinite(x)).sort((a,b)=>a-b); v = arr.length ? arr[arr.length>>1] : null; }
-    else if (m.u){ const a = cAll.find(x=>x.c===c && x.t.k===mapType); v = a && !(budget && !a.fits) ? m.u(a) : null; }
-    else v = m.z({...c, yoy:c.appr});
-    CVAL[c.c] = v;
-  });
-  const src = mapView==="county" ? CVAL : MAPVAL;
-  const ramp = m.dir===0 ? (dk?RAMP.neudk:RAMP.neu) : (dk?RAMP.gooddk:RAMP.good), none = dk ? "#2a302d" : "#dfe3df";
-  const vals = Object.values(src).filter(v=>v!=null && isFinite(v)).sort((a,b)=>a-b);
-  const q = k => vals[Math.min(vals.length-1, Math.floor(vals.length*k/7))];
-  const br = [1,2,3,4,5,6].map(q);
-  const cls = v => { let i=0; while (i<6 && v>=br[i]) i++; return m.dir===-1 ? 6-i : i; };
-  const colorOf = v => m.cat ? catColor(m, v, dk, none) : (v==null || !isFinite(v) ? none : ramp[cls(v)]);
-  document.querySelectorAll("#njZips path").forEach(p=>{
-    const col = colorOf(mapView==="county" ? CVAL[p.dataset.c] : MAPVAL[p.dataset.z]);
-    p.style.fill = col; p.style.stroke = mapView==="county" ? col : "";
-    p.classList.toggle("sel", mapView==="zip" && p.dataset.z===mapSelZip);
-  });
-  // county names (with the value, in county view)
-  $("njLabels").innerHTML = Object.entries(COUNTY_C).map(([n,[x,y]])=>{
-    const v = CVAL[n], val = mapView==="county" && !m.cat && v!=null && isFinite(v) ? `<tspan class="lv" x="${x}" dy="1.15em">${m.fmt(v)}</tspan>` : "";
-    return `<text x="${x}" y="${y}" text-anchor="middle"><tspan x="${x}">${n}</tspan>${val}</text>`; }).join("");
-  // legend
-  if (m.cat){
-    const cats = m.cats.map(ct=>`<span><i style="background:${dk?ct.dk:ct.c}"></i>${ct.l}</span>`).join(""); let extra = "";
-    if (m.k==="fit"){ const vs = Object.values(MAPVAL), n2 = vs.filter(v=>v===2).length, n1 = vs.filter(v=>v===1).length, n = vs.filter(v=>v!=null).length; extra = ` <b>${n2} of ${n} ZIPs</b> have ${MAPB.price>0 ? "homes around "+fmtK(MAPB.price)+" under 28% of your income" : "a typical home under 28% of your income"}, and ${n1} more are above it but within many lenders' limits.${MAPB.price>0 ? " Grey ZIPs are those where few homes sell near your price." : ""}`; }
-    $("mapLegend").innerHTML = `<div class="lg-t">${m.l}</div><div class="lg-cat">${cats}</div><p class="note">${m.why}${extra}</p>`;
-  }
-  else {
-    const lo = vals[0], hi = vals[vals.length-1], edges = [lo, ...br, hi];
-    const sw = ramp.map((c,i)=>{ const j = m.dir===-1 ? 6-i : i; return `<span title="${m.fmt(edges[j])} – ${m.fmt(edges[j+1])}"><i style="background:${c}"></i></span>`; }).join("");
-    $("mapLegend").innerHTML = `<div class="lg-t">${m.l}</div><div class="lg-ramp">${sw}</div>
-      <div class="lg-ends"><span>${m.dir===0?"Lower":"Worse"}: ${m.fmt(m.dir===-1?hi:lo)}</span><span>${m.dir===0?"Higher":"Better"}: ${m.fmt(m.dir===-1?lo:hi)}</span></div><p class="note">${m.why}${m.u?` Shown for a <b>${TYPES.find(t=>t.k===mapType).n.toLowerCase()}</b> with your settings on the Where to buy tab.`:""}</p>`;
-  }
-  if (needInc) $("mapLegend").insertAdjacentHTML("beforeend", '<p class="note"><b>Enter your household income above</b> to color the map by what fits. Until then it shows the monthly cost of a typical home.</p>');
-  { const lg = $("mapLegend"), r = lg.querySelector(".lg-ramp") || lg.querySelector(".lg-cat"), e = lg.querySelector(".lg-ends");
-    $("mapMini").innerHTML = `<b>${needInc ? "Enter your income" : m.l}</b>` + (r ? r.outerHTML : "") + (e ? e.outerHTML : ""); }
-  // top list and numbered pins
-  const ranked = Object.entries(MAPVAL).filter(([z,v])=>v!=null && isFinite(v) && !m.cat && !(ZIPP.find(x=>x.zip===z)||{}).age55)
-    .sort((a,b)=> m.dir===-1 ? a[1]-b[1] : b[1]-a[1]).slice(0,8);
-  const rankedC = Object.entries(CVAL).filter(([n,v])=>v!=null && isFinite(v) && !m.cat).sort((a,b)=> m.dir===-1 ? a[1]-b[1] : b[1]-a[1]).slice(0,5);
-  if (m.cat || m.dir===0) $("mapTop").innerHTML = "";
-  else if (mapView==="county") $("mapTop").innerHTML = `<h3>Best counties for this</h3><ol class="toplist">${rankedC.map(([n,v])=>`<li><button data-mc="${n}"><span>${n} County</span><b>${m.fmt(v)}</b></button></li>`).join("")}</ol>`;
-  else $("mapTop").innerHTML = `<h3>Best ZIP codes for this</h3><ol class="toplist">${ranked.map(([z,v])=>{ const p=ZIPP.find(x=>x.zip===z); return `<li><button data-mz="${z}"><span>${p.area} <small>${z}</small></span><b>${m.fmt(v)}</b></button></li>`; }).join("")}</ol>`;
-  $("njPins").innerHTML = mapView==="zip" && !m.cat && m.dir!==0 ? ranked.map(([z],i)=>{ const g=GEO[z]; return g ? `<g class="pin" data-pz="${z}"><circle cx="${g.c[0]}" cy="${g.c[1]}" r="8"></circle><text x="${g.c[0]}" y="${g.c[1]}" text-anchor="middle">${i+1}</text></g>` : ""; }).join("") : "";
-  document.querySelectorAll("[data-mz]").forEach(b=>b.onclick=()=>selectZip(b.dataset.mz, true));
-  document.querySelectorAll("[data-mc]").forEach(b=>b.onclick=()=>selectCounty(b.dataset.mc));
-  updateOverlays(); renderZipProfile(); renderPeek();
-}
-function countyTipHTML(n){
-  const m = mapCur(), v = CVAL[n], c = DATA.find(x=>x.c===n);
-  return `<b>${n} County</b><br>${m.cat ? catTxt(m, v, true) : `${m.l}: <b>${v==null||!isFinite(v)?"—":m.fmt(v)}</b>`}<br><span class="note">${c?(AUD==="buyer" ? `Typical price ${fmtK(c.price)} · tax rate ${c.tax}% · ` : `Typical price ${fmtK(c.price)} · rent ${fmt$(c.rent)}/mo · `):""}tap to zoom in</span>`;
-}
-function mapTipHTML(zip){
-  const p = ZIPP.find(x=>x.zip===zip), m = mapCur();
-  if (!p) return `<b>ZIP ${zip}</b><br><span class="note">No data for this ZIP</span>`;
-  const v = MAPVAL[zip];
-  return `<b>${p.area}</b> <span class="note">${zip} · ${p.county} Co.</span><br>${m.cat ? catTxt(m, v) : `${m.l}: <b>${v==null||!isFinite(v)?"—":m.fmt(v)}</b>`}<br><span class="note">${AUD==="buyer" ? `Typical price ${fmtK(p.price)} · about ${fmt$(payOf(p))}/mo to own` : `Typical price ${fmtK(p.price)} · rent ${fmt$(p.rent)}/mo`}</span>`;
-}
-function selectCounty(n){
-  mapView = "zip"; mapSelZip = null; mapSel = n; zoomToCounty(n); renderMap(); renderProfile();
-}
+// listing-site links for a ZIP (this later definition is the one in use; the one in FIND VIEW is shadowed)
 function listingLinks(zip){
   if (!/^\d{5}$/.test(zip||"")) return "";
   const L=[["Zillow","https://www.zillow.com/homes/"+zip+"_rb/"],["Redfin","https://www.redfin.com/zipcode/"+zip],["Realtor.com","https://www.realtor.com/realestateandhomes-search/"+zip]];
   return `<div class="findl"><b>Find listings in ${zip}:</b>${L.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener noreferrer">${x[0]}<span class="sr-only"> (opens in a new tab)</span></a>`).join("")}</div>`;
-}
-function renderPeek(){
-  const el = $("mapPeek"), p = mapSelZip && ZIPP.find(x=>x.zip===mapSelZip);
-  if (!p || mapView!=="zip"){ el.classList.remove("on"); el.innerHTML = ""; return; }
-  const m = mapCur(), v = MAPVAL[p.zip], a = MAPU[p.zip], t = TYPES.find(x=>x.k===mapType);
-  el.innerHTML = `<button class="peekx" id="pkX" aria-label="Close">×</button>
-    <div class="pk-n">${p.area} <small>${p.zip} · ${p.county} Co.</small></div>
-    <div class="pk-v">${m.cat ? catTxt(m, v) : `${m.l}: <b>${v==null||!isFinite(v)?"—":m.fmt(v)}</b>`}</div>
-    <div class="pk-s">${AUD==="buyer" ? `Home ${fmtK(p.price)} · about ${fmt$(payOf(p))}/mo to own` : `Home ${fmtK(p.price)} · rent ${fmt$(p.rent)}/mo${a?` · cash flow ${fmt$(a.cf)}/mo`:""}`}</div>
-    <div class="btns"><button class="btn sm" id="pkDeal">Check a home here</button>${AUD==="buyer" ? cmpBtnHTML(p.zip) : ""}<button class="btn sm ghost" id="pkMore">All numbers ↓</button></div>${listingLinks(p.zip)}`;
-  el.classList.add("on");
-  $("pkX").onclick = ()=>{ mapSelZip = null; renderMap(); };
-  $("pkDeal").onclick = ()=>{ if (AUD==="buyer") buyerToDeal(p.zip); else sendToDeal(p, t, getF()); }; bindCmp(el);
-  $("pkMore").onclick = ()=>$("zipProfile").scrollIntoView({behavior:"smooth", block:"start"});
-}
-function selectZip(zip, zoom){
-  const p = ZIPP.find(x=>x.zip===zip); if (!p) return;
-  const wasCounty = mapView==="county";
-  mapSelZip = zip; mapSel = p.county; mapView = "zip"; renderProfile();
-  if (zoom) zoomToZip(zip);
-  if (wasCounty) renderMap();
-  else { document.querySelectorAll("#njZips path").forEach(q=>q.classList.toggle("sel", q.dataset.z===zip));
-    const sp = document.querySelector(`#njZips path[data-z="${zip}"]`); if (sp) sp.parentNode.appendChild(sp);
-    updateOverlays(); renderZipProfile(); renderPeek(); document.querySelectorAll("#viewChips .chip").forEach(b=>b.classList.toggle("on", b.dataset.v===mapView)); }
-}
-function renderZipProfile(){
-  const el = $("zipProfile"), p = mapSelZip && ZIPP.find(x=>x.zip===mapSelZip);
-  if (!p){ el.innerHTML = `<div class="zp-empty">Tap a county, then a ZIP code on the map, or type a town above, to see its numbers here.</div>`; return; }
-  const a = MAPU[p.zip], t = TYPES.find(x=>x.k===mapType);
-  const S2 = (l,v,cls="") => `<div class="stat"><div class="l">${l}</div><div class="v ${cls}" style="font-size:21px">${v}</div></div>`;
-  el.innerHTML = `<div class="zp">
-    <div class="zp-h"><div><div class="zp-n">${p.area}</div><div class="note">ZIP ${p.zip} · ${p.county} County${p.taxDistrict?` · ${p.taxDistrict}`:""}</div></div>
-      ${a?`<div class="zp-s"><b>${Math.round(a.score)}</b><small>score</small></div>`:""}</div>
-    <div>${flagPills(p)}</div>
-    ${AUD==="buyer" ? buyerZipStats(p, S2) : `<div class="out" style="margin-top:8px">
-      ${S2("Typical home price", fmtK(p.price))}${S2("Typical rent", fmt$(p.rent)+"/mo")}
-      ${a?S2(`Cash flow: ${t.n.toLowerCase()}`, fmt$(a.cf)+"/mo", a.cf>=0?"good":"bad"):""}
-      ${S2("Property tax", p.tax+"%")}${S2("Price change, 1 yr", (p.yoy>0?"+":"")+p.yoy+"%", p.yoy>=0?"good":"bad")}${S2("Safety", Math.round(safety(p))+" of 100")}
-    </div>`}
-    ${AUD==="buyer" ? "" : rentNote(p)}
-    <p class="note" style="margin-top:8px">${crimeNote(p)}</p>
-    ${crimeExtra(p) ? `<p class="note" style="margin-top:6px">${crimeExtra(p)}</p>` : ""}
-    <p class="note" style="margin-top:6px">${schoolNote(p)}</p>
-    ${commuteNote(p) ? `<p class="note" style="margin-top:6px">${commuteNote(p)}</p>` : ""}
-    ${floodNote(p) ? `<p class="note" style="margin-top:6px">${floodNote(p)}</p>` : ""}
-    ${AUD==="buyer" ? "" : `<p class="note" style="margin-top:8px">${marketTake(p)}</p>`}
-    <div class="btns" style="margin-top:8px"><button class="btn" id="zpDeal">Check a home here</button>${AUD==="buyer" ? cmpBtnHTML(p.zip) : `<button class="btn ghost" id="zpList">See it in the ZIP list</button>`}</div>
-    ${listingLinks(p.zip)}
-    ${crimeMapLink(p)}
-  </div>`;
-  $("zpDeal").onclick = ()=>{ if (AUD==="buyer") buyerToDeal(p.zip); else sendToDeal(p, t, getF()); }; bindCmp(el);
-  if ($("zpList")) $("zpList").onclick = ()=>{ $("z-q").value = p.zip; zShow=60; renderZips(); showView("zips"); };
-}
-function renderProfile(){
-  const c = findPlace(mapSel); if (!c) return;
-  const f = {...getF(), level:"county"}, all = scoreAll(f);
-  const rows = TYPES.map(t=>all.find(a=>a.c===c && a.t.k===t.k)).sort((a,b)=>b.score-a.score);
-  const rankLiv = DATA.slice().sort((a,b)=>livability(b)-livability(a)).findIndex(x=>x.c===c.c)+1;
-  $("countyProfile").innerHTML = `
-    <div class="flexbar" style="margin:0 0 6px"><h2 style="margin:0;font-family:'Barlow Semi Condensed',sans-serif;font-size:22px">${c.c} County</h2>
-      <span class="pill">#${rankLiv} of 21 for livability</span></div>
-    <div>${flagPills(c)}</div>
-    <div class="out" style="margin-top:10px">
-      <div class="stat"><div class="l">Median price</div><div class="v">${fmtK(c.price)}</div></div>
-      <div class="stat"><div class="l">Typical rent</div><div class="v">${fmt$(c.rent)}</div></div>
-      <div class="stat"><div class="l">Property tax</div><div class="v">${c.tax}%</div></div>
-      <div class="stat"><div class="l">Safety</div><div class="v">${Math.round(safety(c))}</div></div>
-      <div class="stat"><div class="l">Livability</div><div class="v">${Math.round(livability(c))}</div></div>
-      <div class="stat"><div class="l">Price growth (1 yr)</div><div class="v">${c.appr}%</div></div>
-      <div class="stat"><div class="l">Median income</div><div class="v">${fmtK(c.inc)}</div></div>
-      <div class="stat"><div class="l">Price-to-rent</div><div class="v">${p2r(c).toFixed(1)}×</div></div>
-      <div class="stat"><div class="l">Rent burden</div><div class="v">${pct(rentBurden(c),0)}</div></div>
-      <div class="stat"><div class="l">HUD FMR 2BR · 3BR</div><div class="v" style="font-size:16px">${fmt$(c.fmr2)} · ${fmt$(c.fmr3)}</div></div>
-      <div class="stat"><div class="l">Homes for sale</div><div class="v">${(c.inv||0).toLocaleString()}</div></div>
-      <div class="stat"><div class="l">Violent · property crime /1k</div><div class="v" style="font-size:16px">${c.vio} · ${c.prop}</div></div>
-    </div>
-    <p class="note" style="margin-top:8px">${crimeNote(c)}</p>
-    <p class="note" style="margin-top:8px">${marketTake(c)}</p>
-    <h3>Property types here (your settings)</h3>
-    <div class="rank">${rows.map(a=>`<div class="row" style="grid-template-columns:1fr auto;cursor:default">
-      <div><div class="t">${a.t.n} ${a.fits?'':'<span class="pill w">outside budget/filters</span>'}</div>
-      <div class="m">${fmtK(a.price)} · ${fmt$(a.cf)}/mo · ${pct(a.coc)} CoC · ${pct(a.totRet)} total</div></div>
-      <div class="s">${Math.round(a.score)}<small><a href="#" data-send="${c.c}|${a.t.k}" style="color:var(--accent)">analyze →</a></small></div></div>`).join("")}</div>`;
-  document.querySelectorAll("#countyProfile [data-send]").forEach(b=>b.onclick=e=>{
-    e.preventDefault(); const [ci,tk]=b.dataset.send.split("|"); sendToDeal(findPlace(ci), TYPES.find(t=>t.k===tk), getF());
-  });
-}
-
-function marketTake(c){
-  const t=[];
-  const r=p2r(c);
-  t.push(r<15?`Price-to-rent of ${r.toFixed(1)}× favors cash-flow investing.`:r<21?`Price-to-rent of ${r.toFixed(1)}× is moderate — cash flow is possible with the right deal.`:`Price-to-rent of ${r.toFixed(1)}× means buying is expensive relative to rent; this is mainly an appreciation market.`);
-  const b=rentBurden(c);
-  if (b>0.30) t.push(`Typical rent is ${pct(b,0)} of median income, so tenants are stretched — expect slower rent growth and more turnover.`);
-  if (c.fmr3 > c.rent*1.3*1.02) t.push(`HUD's 3BR Fair Market Rent beats typical market rent — Section 8 tenants can pay above market here.`);
-  if (c.appr>=5) t.push(`Values rose ${c.appr}% last year, among the fastest in NJ.`);
-  if (c.rc>=2) t.push(`Rent control is common in this county's cities — check the town ordinance.`);
-  if (c.flood>=2) t.push(`Coastal/flood exposure — price in flood insurance.`);
-  return t.join(" ");
 }
 
 // ================= ZIP EXPLORER =================
@@ -3815,7 +3390,7 @@ function renderData(){
 function persist(){ store.set("data3",DATA); store.set("towns",TOWNS); }
 
 // ================= WIRING =================
-function renderAll(data=true){ buildZips(); renderFind(); renderZips(); renderMap(); renderCompare(); fillCountySelects(); if(data) renderData(); renderSaved(); }
+function renderAll(data=true){ buildZips(); renderFind(); renderZips(); renderCompare(); fillCountySelects(); if(data) renderData(); renderSaved(); }
 function fillCountySelects(){
   const cur = $("d-county").value;
   $("d-county").innerHTML = ALL().map(c=>`<option value="${c.c}">${c.town?c.c+" ("+c.county+")":c.c}</option>`).join("");
@@ -3846,15 +3421,14 @@ function showView(v){
   if (onTab) { const T=$("tabs"); try{ T.scrollTo({left: onTab.offsetLeft - (T.clientWidth - onTab.offsetWidth)/2, behavior:"auto"}); }catch(e){} }
   if (typeof appStarted!=="undefined" && appStarted && v==="find") { const h=document.querySelector("header.top"), st=document.querySelector(".sources-strip"); window.scrollTo({top:(h?h.offsetHeight:0)+(st?st.offsetHeight:0)}); }
   else window.scrollTo({top:0});
-  if (v==="map" && typeof fitAll==="function" && mapBuilt) requestAnimationFrame(()=>{ if (MAPFIT) fitAll(); else setVB([...mapVB]); });
 }
 document.querySelectorAll("#tabs button, .helpnav button").forEach(b=>b.onclick=()=>{ if (b.dataset.v==="zips" && AUD!=="investor"){ location.href="towns/"; return; } showView(b.dataset.v); });
 if ($("zToInv")) $("zToInv").onclick=()=>{ setAud("investor"); showView("zips"); };
 window.addEventListener("hashchange", ()=>{ const h=location.hash.slice(1); if ($("v-"+h)) showView(h); });
 document.querySelectorAll("#strategy button").forEach(b=>b.onclick=()=>{
-  strategy=b.dataset.s; document.querySelectorAll("#strategy button").forEach(x=>x.classList.toggle("on",x===b)); $("stratHelp").textContent = STRAT_HELP[strategy]; renderFind(); renderMap();
+  strategy=b.dataset.s; document.querySelectorAll("#strategy button").forEach(x=>x.classList.toggle("on",x===b)); $("stratHelp").textContent = STRAT_HELP[strategy]; renderFind();
 });
-["f-budget","f-cash","f-down","f-rate","f-term","f-mgmt","f-safe","f-typefilter","f-flood","f-basis","f-level"].forEach(id=>$(id).addEventListener("input",()=>{renderFind(); renderZips(); if(mapMetric==="best"||true) renderProfile();}));
+["f-budget","f-cash","f-down","f-rate","f-term","f-mgmt","f-safe","f-typefilter","f-flood","f-basis","f-level"].forEach(id=>$(id).addEventListener("input",()=>{renderFind(); renderZips();}));
 $("f-typefilter").innerHTML += TYPES.map(t=>`<option value="${t.k}">${t.n}</option>`).join("");
 $("placeList").innerHTML = ZIPP.map(z=>`<option value="${z.area} ${z.zip}">`).join("");
 const LOANS = {fha:{down:3.5,mi:0.55,uf:1.75}, conv:{down:5,mi:0.6,uf:0}, va:{down:0,mi:0,uf:2.15}};
@@ -4057,8 +3631,8 @@ const GLOSSARY = [
  // ---- Market data ----
  {id:"zhvi", t:"Zillow Home Value Index (ZHVI)", c:"Market data", d:"Zillow's measure of the typical home value in an area (homes in the middle third of prices). The tool's ZIP prices come from it."},
  {id:"zori", t:"Zillow Observed Rent Index (ZORI)", c:"Market data", d:"Zillow's measure of typical asking rent in an area. Used for ZIP rents marked \"Zillow\" in the tool."},
- {id:"p2r", t:"Price-to-rent ratio", c:"Market data", d:"Home price divided by a year of rent. Lower means rent covers more of the price.", good:"Under 15 favors cash flow; over 21 is mainly an appreciation market.", go:"map"},
- {id:"burden", t:"Rent burden", c:"Market data", d:"Typical rent as a share of the median household income. Above 30% means tenants are stretched, which can mean slower rent growth and more turnover.", go:"map"},
+ {id:"p2r", t:"Price-to-rent ratio", c:"Market data", d:"Home price divided by a year of rent. Lower means rent covers more of the price.", good:"Under 15 favors cash flow; over 21 is mainly an appreciation market."},
+ {id:"burden", t:"Rent burden", c:"Market data", d:"Typical rent as a share of the median household income. Above 30% means tenants are stretched, which can mean slower rent growth and more turnover."},
  {id:"inventory", t:"Inventory (homes for sale)", c:"Market data", d:"How many homes are listed. Low inventory favors sellers; rising inventory gives buyers more negotiating room."},
  {id:"livability", t:"Livability score", c:"Market data", d:"This tool's 0–100 blend of safety, schools, jobs and commute, amenities and affordability. You can change the weights on the Compare tab.", go:"compare"},
  {id:"safety", t:"Safety score", c:"Market data", d:"This tool's 0–100 crime score: where a place ranks among NJ ZIPs on police-reported crime per resident (NJ State Police, 2023–24), counting violent crime about twice as much as property crime. 50 is typical; higher means lower reported crime. It reflects the whole town, not a block. Crime data is imperfect and describes places, not the people who live there."}
@@ -4150,7 +3724,6 @@ function setAud(a, save=true){
   if (save && prev!==a){ try{ renderHero(); renderBuyer(); renderZips(); }catch(e){ console.warn(e); } }
   const o = AUD_OFFER[a||"investor"], set = (id,v)=>{ const e=$(id); if (e) e.textContent = v; };
   set("hdrSubscribe", a ? o.btn : "Free monthly report"); set("leadInT", a ? o.inT : "Get the free NJ monthly update"); set("leadInD", a ? o.inD : "Mortgage rates, price and rent moves, and new public data for New Jersey, once a month. No spam; unsubscribe anytime.");
-  try{ if (mapBuilt) mapAudSync(); }catch(e){ console.warn(e); }
 }
 function openLead(reason, after){
   /* sign-ups paused: no email capture; just run the follow-up (e.g. the download) */
@@ -4693,7 +4266,7 @@ function renderHero(){
   const saved = store.get("binp", {});
   BUY_IDS.forEach(id=>{ const k=id.slice(2); if (saved[k]!==undefined && saved[k]!=="" && !(k==="inc" && !saved[k])) $(id).value = saved[k]; });
   if (saved.rateManual) MANUAL.add("b-rate"); else syncBuyerRate();
-  const upd = ()=>{ buyN = 5; try{ store.set("binp", {...readBuyer(), rateManual: MANUAL.has("b-rate")}); }catch(e){} renderBuyer(); try{ if (mapBuilt) renderMap(); }catch(e){} };
+  const upd = ()=>{ buyN = 5; try{ store.set("binp", {...readBuyer(), rateManual: MANUAL.has("b-rate")}); }catch(e){} renderBuyer(); };
   BUY_IDS.forEach(id=>$(id).addEventListener(id==="b-loan"?"change":"input", ()=>{
     if (id==="b-loan"){ $("b-down").value = {conv:10, fha:3.5, va:0}[$("b-loan").value]; }
     upd(); }));
@@ -5088,6 +4661,7 @@ try{ $("ftYear").textContent = new Date().getFullYear(); document.querySelectorA
     zg.innerHTML = ent.map(([z,g])=>{ const p = BYZ[z]; return `<path class="z" d="${g.d}" data-z="${z}"><title>${esc(p ? p.area+" · ZIP "+z : "ZIP "+z)}</title></path>`; }).join("");
     paths = [...zg.querySelectorAll("path")];
     zg.addEventListener("click", e=>{
+      if (dragged){ dragged = false; return; }
       const p = e.target.closest("path[data-z]"); if (!p) return;
       // on touch screens a tap on a small area zooms in around it first; the next tap picks
       if (!zoomed && touchy()){
@@ -5096,11 +4670,23 @@ try{ $("ftYear").textContent = new Date().getFullYear(); document.querySelectorA
       }
       pick(p.dataset.z===SEL ? null : p.dataset.z);
     });
+    zg.addEventListener("pointerover", e=>{ if (e.pointerType!=="mouse" || drag) return; const p = e.target.closest("path[data-z]"); if (p) hover(p.dataset.z); });
+    svg.addEventListener("pointerleave", ()=>hover(null));
+  }
+  // the line above the map (desktop): "Vernon · $2,641/mo · fits"
+  const HOVER0 = "Point at the map to see each area. Click one for its numbers.";
+  let HOV = null;
+  function hover(z){
+    if (z===HOV) return; HOV = z;
+    $("hmHovPath").setAttribute("d", z && GEO[z] ? GEO[z].d : "");
+    if (!z){ $("hmHover").textContent = HOVER0; return; }
+    const c = BYZ[z], r = R && R.by[z];
+    $("hmHover").textContent = r ? `${c.area} · ${fmt$(r.o.total)}/mo · ${{ok:"fits",stretch:"a stretch",over:"out of reach"}[r.st]}` : `${c ? c.area : "ZIP "+z} · no estimate`;
   }
 
-  // ---- zoom (phones): small ZIPs are a few pixels wide on a 350px map
+  // ---- zoom: + and − buttons, drag to move once zoomed in. On touch screens a tap on a small ZIP zooms in first.
   const MIN_TAP = 28;   // on-screen size (px) below which a tap zooms instead of picking
-  let VB0 = null, VB = null, zoomed = false, anim = 0;
+  let VB0 = null, VB = null, zoomed = false, anim = 0, drag = null, dragged = false;
   const touchy = () => isPhone() || window.matchMedia("(pointer:coarse)").matches;
   const zoomFor = s => Math.min(8, Math.max(3, 44/Math.max(s,1)));
   const pxPerUnit = () => (svg.clientWidth || 1) / VB0[2];
@@ -5112,18 +4698,30 @@ try{ $("ftYear").textContent = new Date().getFullYear(); document.querySelectorA
     anim = requestAnimationFrame(step);
   }
   function svgPoint(e){ const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); }
+  // keep the box's centre inside the state
+  function clampVB(v){ const [x0,y0,W,Hh] = VB0, cx = Math.min(Math.max(v[0]+v[2]/2, x0), x0+W), cy = Math.min(Math.max(v[1]+v[3]/2, y0), y0+Hh); return [cx-v[2]/2, cy-v[3]/2, v[2], v[3]]; }
+  function setZoomed(on){
+    zoomed = on; $("hmWhole").hidden = !on; $("hmZout").disabled = !on;
+    svg.classList.toggle("zoomed", on);
+    $("hmTapNote").textContent = touchy() ? (on ? "Zoomed in. Drag to move around; tap an area to see its numbers." : "Tap any area to see its numbers.")
+      : "Use + and − to zoom, drag to move around. Click any area for its numbers.";
+  }
   function zoomTo(cx, cy, k){
     const w = VB0[2]/k, h = VB0[3]/k;
-    const x = Math.min(Math.max(cx-w/2, VB0[0]), VB0[0]+VB0[2]-w), y = Math.min(Math.max(cy-h/2, VB0[1]), VB0[1]+VB0[3]-h);
-    zoomed = true; $("hmZoomOut").hidden = false;
-    $("hmTapNote").textContent = "Zoomed in. Tap an area to see its numbers.";
-    animVB([x, y, w, h]);
+    setZoomed(true); animVB(clampVB([cx-w/2, cy-h/2, w, h]));
   }
-  function zoomOut(){
-    if (!zoomed) return;
-    zoomed = false; $("hmZoomOut").hidden = true;
-    $("hmTapNote").textContent = "Tap any area to see its numbers.";
-    animVB(VB0.slice());
+  function zoomOut(){ if (!zoomed) return; setZoomed(false); animVB(VB0.slice()); }
+  function zoomBy(f){
+    const w = VB[2]*f;
+    if (w >= VB0[2]*0.98){ zoomOut(); return; }
+    const k = VB0[2]/Math.max(w, 40);
+    zoomTo(VB[0]+VB[2]/2, VB[1]+VB[3]/2, Math.min(k, 14));
+  }
+  // zoom to one ZIP (search): about three times its size, at most 5 times closer than the whole state
+  function zoomToArea(z){
+    const g = GEO[z]; if (!g) return;
+    const k = Math.min(5, Math.max(1.5, VB0[2]/Math.max((g.bb[2]-g.bb[0])*3.2, (g.bb[3]-g.bb[1])*3.2*VB0[2]/VB0[3], 40)));
+    zoomTo((g.bb[0]+g.bb[2])/2, (g.bb[1]+g.bb[3])/2, k);
   }
   // a place picked from the list: zoom to it if it would be too small to see
   function zoomToZip(z){
@@ -5132,7 +4730,22 @@ try{ $("ftYear").textContent = new Date().getFullYear(); document.querySelectorA
     if (s < MIN_TAP) zoomTo((g.bb[0]+g.bb[2])/2, (g.bb[1]+g.bb[3])/2, zoomFor(s));
     else zoomOut();
   }
-  function paint(){ paths.forEach(p=>{ const r = R && R.by[p.dataset.z]; p.setAttribute("fill", r ? FILL[r.st] : "url(#hm-nodata)"); }); }
+  svg.addEventListener("pointerdown", e=>{ if (!zoomed || (e.pointerType==="mouse" && e.button!==0)) return; drag = {x:e.clientX, y:e.clientY, vb:VB.slice(), w:svg.clientWidth||1}; dragged = false; });
+  window.addEventListener("pointermove", e=>{
+    if (!drag) return; const dx = e.clientX-drag.x, dy = e.clientY-drag.y;
+    if (!dragged && Math.hypot(dx,dy) < 6) return;
+    if (!dragged){ dragged = true; svg.classList.add("dragging"); hover(null); }
+    const u = drag.vb[2]/drag.w; cancelAnimationFrame(anim); setVB(clampVB([drag.vb[0]-dx*u, drag.vb[1]-dy*u, drag.vb[2], drag.vb[3]]));
+  });
+  const endDrag = ()=>{ if (!drag) return; drag = null; svg.classList.remove("dragging"); if (dragged) setTimeout(()=>{ dragged = false; }, 0); };
+  window.addEventListener("pointerup", endDrag); window.addEventListener("pointercancel", endDrag);
+  function paint(){
+    const n = {ok:0, stretch:0, over:0, nd:0};
+    paths.forEach(p=>{ const r = R && R.by[p.dataset.z]; p.setAttribute("fill", r ? FILL[r.st] : "url(#hm-nodata)"); n[r ? r.st : "nd"]++; });
+    const lab = (id, t, k)=>{ $(id).textContent = R ? `${t} (${n[k]})` : t; };
+    lab("hmLgFit","Fits","ok"); lab("hmLgStr","A stretch","stretch"); lab("hmLgOut","Out of reach","over"); lab("hmLgNd","No data","nd");
+    if (HOV){ const z = HOV; HOV = null; hover(z); }
+  }
 
   function placeRow(r){
     return `<li><button type="button" data-pick="${r.c.zip}"><span class="hm-dot" style="background:${DOT[r.st]}" aria-hidden="true"></span>`
@@ -5184,7 +4797,45 @@ try{ $("ftYear").textContent = new Date().getFullYear(); document.querySelectorA
     if (z && isPhone()){ H.classList.add("map-on"); requestAnimationFrame(()=>sel.scrollIntoView({behavior:"smooth", block:"nearest"})); }
     if (z && fromList && touchy()) zoomToZip(z);
   }
-  $("hmZoomOut").onclick = zoomOut;
+  $("hmWhole").onclick = ()=>{ zoomOut(); };
+  $("hmZin").onclick = ()=>zoomBy(1/1.6); $("hmZout").onclick = ()=>zoomBy(1.6);
+  // ---- "Find a town or ZIP": towns (from towns.json), neighborhoods (ZIP mailing names) and ZIP codes
+  const fin = $("hmFind"), flist = $("hmFindList");
+  let TOWNS = [];
+  // a town's own ZIP: the one whose mailing name is the town's name, else its main ZIP
+  const townZip = t=>t.z.find(z=>BYZ[z] && BYZ[z].area.toLowerCase()===t.n.toLowerCase()) || t.z[0];
+  function findHits(q){
+    q = q.trim().toLowerCase(); if (!q) return [];
+    const out = [], seen = {}, add = (z, name, sub, rank)=>{ if (seen[z] || !GEO[z]) return; seen[z] = 1; out.push({z, name, sub, rank}); };
+    if (/^\d{1,5}$/.test(q)){ ZIPP.filter(c=>c.zip.startsWith(q)).sort((a,b)=>a.zip<b.zip?-1:1).forEach(c=>add(c.zip, c.area, `${c.county} County · ZIP ${c.zip}`, 0)); return out.slice(0,6); }
+    TOWNS.forEach(t=>{ const n = t.n.toLowerCase(), r = n.startsWith(q) ? 0 : n.includes(q) ? 2 : -1; if (r>=0) add(townZip(t), t.n, `${t.c} · ${t.z.length>1 ? t.z.length+" ZIP codes" : "ZIP "+t.z[0]}`, r); });
+    ZIPP.forEach(c=>{ const a = c.area.toLowerCase(), r = a.startsWith(q) ? 1 : a.includes(q) ? 3 : -1; if (r>=0) add(c.zip, c.area, `${c.county} County · ZIP ${c.zip}`, r); });
+    return out.sort((a,b)=>a.rank-b.rank || a.name.localeCompare(b.name)).slice(0,6);
+  }
+  function showFind(){
+    const hits = findHits(fin.value);
+    flist.innerHTML = hits.map(h=>`<li><button type="button" data-fz="${h.z}"><b>${esc(h.name)}</b><span>${esc(h.sub)}</span></button></li>`).join("")
+      || (fin.value.trim().length>1 ? `<li class="none">No New Jersey town or ZIP matches that.</li>` : "");
+    flist.hidden = !flist.innerHTML;
+  }
+  function findPick(z){
+    flist.hidden = true; const c = BYZ[z]; fin.value = c ? c.area : z;
+    pick(z); zoomToArea(z);
+  }
+  fin.addEventListener("input", showFind);
+  fin.addEventListener("keydown", e=>{
+    if (e.key==="Enter"){ const b = flist.querySelector("[data-fz]"); if (b && !flist.hidden){ e.preventDefault(); findPick(b.dataset.fz); } }
+    else if (e.key==="Escape") flist.hidden = true;
+    else if (e.key==="ArrowDown"){ const b = flist.querySelector("[data-fz]"); if (b && !flist.hidden){ e.preventDefault(); b.focus(); } }
+  });
+  flist.addEventListener("keydown", e=>{
+    const bs = [...flist.querySelectorAll("[data-fz]")], i = bs.indexOf(document.activeElement);
+    if (e.key==="ArrowDown" && i<bs.length-1){ e.preventDefault(); bs[i+1].focus(); }
+    else if (e.key==="ArrowUp"){ e.preventDefault(); (i>0 ? bs[i-1] : fin).focus(); }
+    else if (e.key==="Escape"){ flist.hidden = true; fin.focus(); }
+  });
+  flist.addEventListener("click", e=>{ const b = e.target.closest("[data-fz]"); if (b) findPick(b.dataset.fz); });
+  document.addEventListener("click", e=>{ if (!e.target.closest(".hm-find")) flist.hidden = true; });
 
   // leaving the homepage for a tool: carry the income, keep Back working
   function leave(go){
@@ -5226,10 +4877,11 @@ try{ $("ftYear").textContent = new Date().getFullYear(); document.querySelectorA
   window.addEventListener("hashchange", ()=>{ if (!location.hash || location.hash==="#home") showHome(); });
 
   fetch("towns/towns.json").then(r=>r.json()).then(list=>{
+    TOWNS = list.filter(t=>!FORWARDS[t.s]); if (fin.value.trim()) showFind();
     TOWNPG = {}; list.forEach(t=>{ if (FORWARDS[t.s]) return; (t.z||[]).forEach(z=>{ if (!TOWNPG[z]) TOWNPG[z] = t; }); });
     if (SEL) renderSel();
   }).catch(()=>{});
-  drawMap(); render();
+  drawMap(); setZoomed(false); render();
 })();
 </script>
 <script>
