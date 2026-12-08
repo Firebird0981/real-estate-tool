@@ -10,7 +10,7 @@ and blocks every outside request (fonts, GoatCounter), so test runs never count 
 Set CHROME_PATH to use an installed Chrome instead of Playwright's.
 
 Checks: the homepage opens with its map colored (on phones after "See it on the map");
-its "See all N places" button opens Where to buy with the same count at $120,000; Back
+on phones a tap on a small ZIP zooms in and a second tap picks it; its "See all N places" button opens Where to buy with the same count at $120,000; Back
 returns to the homepage; no JavaScript errors on any tab for buyers and investors; a town
 page loads; an old town address forwards to its new page; the Towns page finds a neighborhood
 and lists 12 towns; a town page opened from a ZIP shows the "You searched" banner and that
@@ -71,6 +71,23 @@ def main():
                 problems.append(f"{name}: homepage map isn't showing or colored ({colored} areas)")
             if shots:
                 page.screenshot(path=os.path.join(shots, f"home-{name}.png"), full_page=True)
+
+            if phone:
+                # a small ZIP (Glen Rock, a few px wide): the first tap zooms in, the second picks it
+                where = """() => { const p = document.querySelector('#hmZips path[data-z="07452"]'); p.scrollIntoView({block: 'center'});
+                                   const r = p.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }"""
+                page.touchscreen.tap(*page.evaluate(where))
+                page.wait_for_timeout(500)
+                zoomed = page.is_visible("#hmZoomOut") and not page.is_visible("#hmSel")
+                page.touchscreen.tap(*page.evaluate(where))
+                page.wait_for_timeout(500)
+                picked = page.is_visible("#hmSel") and "Glen Rock" in page.inner_text("#hmSel")
+                if not (zoomed and picked):
+                    problems.append(f"{name}: tapping a small ZIP on the map didn't zoom then pick it (zoomed={zoomed}, picked={picked})")
+                if shots:
+                    page.screenshot(path=os.path.join(shots, f"home-zoomed-{name}.png"))
+                if page.is_visible("#hmZoomOut"):
+                    page.click("#hmZoomOut")
 
             # "See all N places" -> Where to buy, same count; Back -> homepage
             page.click("#hmOv a[data-hgo=find]")

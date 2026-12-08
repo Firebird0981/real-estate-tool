@@ -867,7 +867,9 @@ body.home{background:#f6f2ea}
 #home .hm-legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
 #home .hm-legend .nd{background:repeating-linear-gradient(45deg,#f6f2ea 0 3px,#cfc6b6 3px 4px);border:1px solid #cfc6b6;box-sizing:border-box}
 #home .hm-map{width:100%;height:auto;max-height:700px;display:block;touch-action:manipulation}
-#home .hm-map path.z{cursor:pointer;transition:fill .25s;stroke:#fffdf8;stroke-width:.8;stroke-linejoin:round}
+#home .hm-map path.z{cursor:pointer;transition:fill .25s;stroke:#fffdf8;stroke-width:.7px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#home .hm-mapwrap{position:relative}
+#home .hm-zoomout{position:absolute;top:6px;right:6px;z-index:1;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--h-acc);background:var(--h-card);color:var(--h-acc);font:600 15px 'Public Sans',sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(28,36,32,.15)}
 #home .hm-map path.z:hover{filter:brightness(.92)}
 #home .hm-tapnote{font-size:13px;color:var(--h-ink3);padding:0 6px}
 #home .hm-card{background:var(--h-card);border:1px solid var(--h-line);border-radius:20px;padding:24px 26px;display:flex;flex-direction:column;gap:16px}
@@ -1008,12 +1010,15 @@ if ((!location.hash || location.hash==="#home") && !/[?&]zip=/.test(location.sea
           <span><i style="background:#9fb1bf"></i>Out of reach</span>
           <span><i class="nd"></i>No data</span>
         </div>
+        <div class="hm-mapwrap">
+        <button type="button" class="hm-zoomout" id="hmZoomOut" hidden>Zoom out</button>
         <svg class="hm-map" id="hmMap" role="img" aria-label="Map of New Jersey ZIP codes colored by whether a typical home fits your income. The list beside it has the same results.">
           <defs><pattern id="hm-nodata" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f6f2ea"></rect><rect width="1.4" height="6" fill="#cfc6b6"></rect></pattern></defs>
           <g id="hmZips"></g>
           <path id="hmSelPath" d="" fill="none" stroke="#1c2420" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke" pointer-events="none"></path>
         </svg>
-        <span class="hm-tapnote">Tap any area to see its numbers.</span>
+        </div>
+        <span class="hm-tapnote" id="hmTapNote">Tap any area to see its numbers.</span>
       </div>
       <section class="hm-card hm-ov" id="hmOv" aria-live="polite"></section>
       <button type="button" class="hm-btn ghost hm-mapbtn" id="hmMapBtn">See it on the map</button>
@@ -5079,10 +5084,53 @@ try{ $("ftYear").textContent = new Date().getFullYear(); document.querySelectorA
   function drawMap(){
     const ent = Object.entries(GEO); let a=1e9, b=1e9, c=-1e9, d=-1e9;
     ent.forEach(([,g])=>{ a=Math.min(a,g.bb[0]); b=Math.min(b,g.bb[1]); c=Math.max(c,g.bb[2]); d=Math.max(d,g.bb[3]); });
-    svg.setAttribute("viewBox", `${a-4} ${b-4} ${c-a+8} ${d-b+8}`);
+    VB0 = [a-4, b-4, c-a+8, d-b+8]; setVB(VB0.slice());
     zg.innerHTML = ent.map(([z,g])=>{ const p = BYZ[z]; return `<path class="z" d="${g.d}" data-z="${z}"><title>${esc(p ? p.area+" · ZIP "+z : "ZIP "+z)}</title></path>`; }).join("");
     paths = [...zg.querySelectorAll("path")];
-    zg.addEventListener("click", e=>{ const p = e.target.closest("path[data-z]"); if (p) pick(p.dataset.z===SEL ? null : p.dataset.z, false); });
+    zg.addEventListener("click", e=>{
+      const p = e.target.closest("path[data-z]"); if (!p) return;
+      // on touch screens a tap on a small area zooms in around it first; the next tap picks
+      if (!zoomed && touchy()){
+        const r = p.getBoundingClientRect(), s = Math.max(r.width, r.height);
+        if (s < MIN_TAP){ const q = svgPoint(e); zoomTo(q.x, q.y, zoomFor(s)); return; }
+      }
+      pick(p.dataset.z===SEL ? null : p.dataset.z);
+    });
+  }
+
+  // ---- zoom (phones): small ZIPs are a few pixels wide on a 350px map
+  const MIN_TAP = 28;   // on-screen size (px) below which a tap zooms instead of picking
+  let VB0 = null, VB = null, zoomed = false, anim = 0;
+  const touchy = () => isPhone() || window.matchMedia("(pointer:coarse)").matches;
+  const zoomFor = s => Math.min(8, Math.max(3, 44/Math.max(s,1)));
+  const pxPerUnit = () => (svg.clientWidth || 1) / VB0[2];
+  function setVB(v){ VB = v; svg.setAttribute("viewBox", v.map(n=>+n.toFixed(2)).join(" ")); }
+  function animVB(to){
+    cancelAnimationFrame(anim);
+    const from = VB.slice(), t0 = performance.now(), dur = 260;
+    const step = now=>{ const k = Math.min(1, (now-t0)/dur), e = 1-Math.pow(1-k,3); setVB(from.map((f,i)=>f+(to[i]-f)*e)); if (k<1) anim = requestAnimationFrame(step); };
+    anim = requestAnimationFrame(step);
+  }
+  function svgPoint(e){ const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); }
+  function zoomTo(cx, cy, k){
+    const w = VB0[2]/k, h = VB0[3]/k;
+    const x = Math.min(Math.max(cx-w/2, VB0[0]), VB0[0]+VB0[2]-w), y = Math.min(Math.max(cy-h/2, VB0[1]), VB0[1]+VB0[3]-h);
+    zoomed = true; $("hmZoomOut").hidden = false;
+    $("hmTapNote").textContent = "Zoomed in. Tap an area to see its numbers.";
+    animVB([x, y, w, h]);
+  }
+  function zoomOut(){
+    if (!zoomed) return;
+    zoomed = false; $("hmZoomOut").hidden = true;
+    $("hmTapNote").textContent = "Tap any area to see its numbers.";
+    animVB(VB0.slice());
+  }
+  // a place picked from the list: zoom to it if it would be too small to see
+  function zoomToZip(z){
+    const g = GEO[z]; if (!g) return;
+    const s = Math.max(g.bb[2]-g.bb[0], g.bb[3]-g.bb[1]) * pxPerUnit();
+    if (s < MIN_TAP) zoomTo((g.bb[0]+g.bb[2])/2, (g.bb[1]+g.bb[3])/2, zoomFor(s));
+    else zoomOut();
   }
   function paint(){ paths.forEach(p=>{ const r = R && R.by[p.dataset.z]; p.setAttribute("fill", r ? FILL[r.st] : "url(#hm-nodata)"); }); }
 
@@ -5130,11 +5178,13 @@ try{ $("ftYear").textContent = new Date().getFullYear(); document.querySelectorA
     R = inc>=20000 ? result(inc) : null;
     paint(); renderOv(); renderSel();
   }
-  function pick(z){
+  function pick(z, fromList){
     SEL = z; renderSel();
     // phones show the area's card under the map: open the map and bring the card into view
     if (z && isPhone()){ H.classList.add("map-on"); requestAnimationFrame(()=>sel.scrollIntoView({behavior:"smooth", block:"nearest"})); }
+    if (z && fromList && touchy()) zoomToZip(z);
   }
+  $("hmZoomOut").onclick = zoomOut;
 
   // leaving the homepage for a tool: carry the income, keep Back working
   function leave(go){
