@@ -197,7 +197,7 @@ def header(up, here, search=True):
             'placeholder="Town, neighborhood or ZIP" aria-controls="tresults"><ul id="tresults" hidden></ul></label>') if search else ""
     return (f'<header class="hd"><a class="brand" href="{up}">Garden State Yield</a>\n'
             '<button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="hdnav"><i></i><i></i><i></i></button>\n'
-            f'<nav id="hdnav" aria-label="Main"><a href="{up}#find">Where to buy</a><a href="{up}#map">Map</a><a href="{here}" aria-current="page">Towns</a>'
+            f'<nav id="hdnav" aria-label="Main"><a href="{up}#find">Where to buy</a><a href="{here}" aria-current="page">Towns</a>'
             f'<a href="{up}#deal">Check a home</a><a href="{up}#learn">Help &amp; data</a></nav>\n{srch}</header>\n')
 
 
