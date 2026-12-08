@@ -161,3 +161,7 @@ th,td{border-bottom-color:#ece6da}
   #ttable td small{display:block;font-size:13px;color:#56615b;margin-top:2px}#ttable td{padding:11px 6px}
 }
 /* TOWNS-END */
+
+/* one logo everywhere (Dec 8, 2026): the homepage mark */
+.hd .brand{display:inline-flex;align-items:center;gap:10px;font-family:'Newsreader',Georgia,serif;font-weight:600;font-size:20px;color:#1c2420;text-decoration:none;letter-spacing:0}
+.hd .brand svg{flex:none}

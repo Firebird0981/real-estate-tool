@@ -29,6 +29,7 @@ Both must say they passed.
 | `build_towns.py` | Builds every town page, the Towns page (`towns/index.html`) and `towns/towns.json` from `index.html`'s data (it reads the app's computed ZIP list in headless Chrome, so the numbers match the app). Dry run by default: says which files would change and shows the first differences; `--show <town-address>` prints every change on one page; `--apply` writes. Towns and their ZIPs (main ZIP first) come from `towns/towns.json`. Run it after any data refresh or template change. Never hand-edit town pages. Needs Playwright. |
 | `seo_titles.py` | Rebuilds titles, meta descriptions, breadcrumb JSON-LD and rounded intro prices from each page's own content. Dry run by default; add `--apply` to write. Town pages now get the same titles from `build_towns.py`; this is still the tool for the homepage and the directory. |
 | `og/og.html` and `og/render_og.py` | The share image shown when the link is posted. Update the three monthly costs in `og.html` to match the homepage card, then run `python3 tools/og/render_og.py` to rewrite `og-image.png`. |
+| `og/render_icon.py` | Draws `apple-touch-icon.png` (the phone home-screen icon) from the logo mark. Run `python3 tools/og/render_icon.py` after changing the logo. |
 
 ## oneoff/
 

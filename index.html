@@ -6,7 +6,7 @@
 <title>Garden State Yield: Free NJ Home Buying &amp; Rental Tools</title>
 <meta name="description" content="Free New Jersey home buying and investing tools. See which towns fit your income and the real monthly cost of a home, using each town&#x27;s tax rate.">
 <link rel="canonical" href="https://firebird0981.github.io/real-estate-tool/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231f4a37'/%3E%3Cpath d='M9 21 20 11l11 10' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='13' y='24' width='3.6' height='7' rx='1' fill='white'/%3E%3Crect x='18.2' y='21' width='3.6' height='10' rx='1' fill='white'/%3E%3Crect x='23.4' y='17.5' width='3.6' height='13.5' rx='1' fill='white'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%231f4a37'/%3E%3Cpath d='M7 14.5 14 8.5l7 6V21H7z' fill='none' stroke='%23f6f2ea' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
 
 <meta property="og:type" content="website"><meta property="og:site_name" content="Garden State Yield">
 <meta property="og:title" content="Garden State Yield — Check the numbers before you buy in New Jersey"><meta property="og:url" content="https://firebird0981.github.io/real-estate-tool/">
@@ -769,6 +769,8 @@ body{font-variant-numeric:lining-nums}
 @media (prefers-color-scheme: dark){.pill.w{background:#3a2a1c;color:#e9a06b}.pill.b{background:#3b1f20;color:#ef8a8d}}
 @media (max-width:520px){.row{grid-template-columns:16px minmax(0,1fr) auto;gap:8px;padding:12px}}
 
+/* one logo everywhere (Dec 8, 2026): the homepage mark */
+header.top .brand{gap:10px}header.top .brand svg{width:28px;height:28px}header.top .brand svg rect{fill:#1f4a37}header.top .brand svg path{stroke:#f6f2ea;fill:none}header.top .brand h1{font:600 20px/1 var(--display);color:#1c2420;letter-spacing:0}.brandrow svg{width:28px;height:28px}.brandrow svg rect:first-child{fill:#f6f2ea}.brandrow svg path{stroke:#1f4a37;fill:none}
 /* REFRESH-END */
 /* HOME-START: the calmer homepage (spec: docs/design/homepage.md). Shown while body has class "home". */
 body:not(.home) #home{display:none}
@@ -997,7 +999,7 @@ if ((!location.hash || location.hash==="#home" || location.hash==="#map") && !/[
   </footer>
 </div>
 <header class="top">
-  <div class="brand"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="10" fill="var(--accent)"/><path d="M9 21 20 11l11 10" fill="none" stroke="var(--onacc)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="24" width="3.6" height="7" rx="1" fill="var(--onacc)"/><rect x="18.2" y="21" width="3.6" height="10" rx="1" fill="var(--onacc)"/><rect x="23.4" y="18" width="3.6" height="13" rx="1" fill="var(--onacc)"/></svg><h1>Garden State Yield</h1></div>
+  <div class="brand"><svg class="gsy-mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#1f4a37"/><path d="M7 14.5 14 8.5l7 6V21H7z" fill="none" stroke="#f6f2ea" stroke-width="1.8" stroke-linejoin="round"/></svg><h1>Garden State Yield</h1></div>
   <div class="hdr-actions">
     <label class="switch" title="Plain-English explanations, fewer inputs"><input type="checkbox" id="simpleT"> Explain<span class="sw-more"> as I go</span></label>
     <button class="btn sm" id="hdrSubscribe">Free monthly report</button>
@@ -1617,7 +1619,7 @@ if ((!location.hash || location.hash==="#home" || location.hash==="#map") && !/[
   <footer class="sitefoot">
     <div class="in">
       <div class="cols">
-        <div><div class="brandrow"><svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#5cc2a6"/><path d="M9 21 20 11l11 10" fill="none" stroke="#0d2b25" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="24" width="3.6" height="7" rx="1" fill="#0d2b25"/><rect x="18.2" y="21" width="3.6" height="10" rx="1" fill="#0d2b25"/><rect x="23.4" y="17.5" width="3.6" height="13.5" rx="1" fill="#0d2b25"/></svg><span class="ft-brand">Garden State Yield</span></div>
+        <div><div class="brandrow"><svg class="gsy-mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#1f4a37"/><path d="M7 14.5 14 8.5l7 6V21H7z" fill="none" stroke="#f6f2ea" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="ft-brand">Garden State Yield</span></div>
           <p class="blurb">Free tools for New Jersey home buyers and rental investors. Built on public data.</p></div>
         <div><h4>Explore</h4><a href="#find" data-go="find">Where to buy</a><a href="towns/">Towns</a><a href="#deal" data-go="deal">Check a home</a></div>
         <div><h4>Learn</h4><a href="#resources" data-go="resources">Free resources</a><a href="#learn" data-go="learn">Word help</a><a href="#data" data-go="data">Data sources</a></div>
