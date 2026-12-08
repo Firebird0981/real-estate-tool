@@ -11,7 +11,7 @@ pip install playwright
 python -m playwright install chromium
 ```
 
-`check_site.py` and `seo_titles.py` need only Python 3. The browser tools need Playwright. To use your installed Chrome instead of Playwright's, set `CHROME_PATH` to its location.
+`check_site.py` and `seo_titles.py` need only Python 3. The browser tools and `build_towns.py` need Playwright. To use your installed Chrome instead of Playwright's, set `CHROME_PATH` to its location.
 
 ## Before every push
 
@@ -26,7 +26,8 @@ Both must say they passed.
 | --- | --- |
 | `check_site.py` | Static checks, no browser needed. Every internal link and sitemap URL exists, every real town page is in the sitemap, JSON-LD parses, titles are 61 characters or fewer and descriptions 160 or fewer, no ZIP's county disagrees with its municipality, and town intro prices are rounded. |
 | `browser_check.py` | Headless Chrome at desktop and phone width. No JavaScript errors on any tab for buyers or investors, the homepage $120k card matches Where to buy, and a town page and an old forwarding address work. It blocks GoatCounter so tests don't count as visits. Add `--shots out/` to save screenshots of every tab. |
-| `seo_titles.py` | Rebuilds titles, meta descriptions, breadcrumb JSON-LD and rounded intro prices from each page's own content. Dry run by default; add `--apply` to write. Run it after any data refresh that changes town pages. |
+| `build_towns.py` | Builds every town page, the towns directory and `towns/towns.json` from `index.html`'s data (it reads the app's computed ZIP list in headless Chrome, so the numbers match the app). Dry run by default: says which files would change and shows the first differences; `--show <town-address>` prints every change on one page; `--apply` writes. Towns and their ZIPs (main ZIP first) come from `towns/towns.json`. Run it after any data refresh or template change. Never hand-edit town pages. Needs Playwright. |
+| `seo_titles.py` | Rebuilds titles, meta descriptions, breadcrumb JSON-LD and rounded intro prices from each page's own content. Dry run by default; add `--apply` to write. Town pages now get the same titles from `build_towns.py`; this is still the tool for the homepage and the directory. |
 | `og/og.html` and `og/render_og.py` | The share image shown when the link is posted. Update the three monthly costs in `og.html` to match the homepage card, then run `python3 tools/og/render_og.py` to rewrite `og-image.png`. |
 
 ## oneoff/
@@ -38,5 +39,4 @@ Changes already applied, kept as a record and as worked examples of changing the
 
 ## Still missing
 
-- A town page generator, built from `towns/*/index.html` and `index.html`'s data, so a data refresh can rebuild all town pages at once. The original was lost.
-- A data refresh script (Zillow, Freddie Mac, NJ tax rates).
+- A data refresh script (Zillow, Freddie Mac, NJ tax rates) that updates `index.html`'s data and then runs `build_towns.py --apply`.

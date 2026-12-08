@@ -13,7 +13,7 @@ A static site with no build step and no server.
   - Key functions: `readBuyer()`, `buyerRows()`, `renderBuyer()`, `computeOwn()`, `computeDeal()`, `renderMap()`, `livability()`, `safety()`, `njRecord()` (live NJ tax-record lookup from the browser, NJ Office of GIS parcels + MOD-IV ArcGIS service).
   - The design refresh is an override layer between `/* REFRESH-START */` and `/* REFRESH-END */` at the end of the main `<style>`.
   - `CONFIG` near the top of the main script holds the owner name, contact email, site URL and dates.
-- `towns/<slug>/index.html`: 437 static town pages, plus `towns/index.html` (directory), `towns/towns.json`, `towns/assets/town.css` and `town.js`. Each page has a `<script id="town-data">` JSON block. The generator that built these pages was lost; edit the pages with scripts that patch every file the same way, or rebuild a generator into `tools/` first.
+- `towns/<slug>/index.html`: 437 static town pages, plus `towns/index.html` (directory), `towns/towns.json`, `towns/assets/town.css` and `town.js`. Each page has a `<script id="town-data">` JSON block. **Don't hand-edit town pages: change the template in `tools/build_towns.py` or the data in `index.html`, then run `python3 tools/build_towns.py --apply`.** It reads the app's own ZIP numbers (`ZIPP`) in headless Chrome, so town pages use the app's math. Which towns exist and their ZIPs (main ZIP first) come from `towns/towns.json`.
 - Two town addresses are forwarding pages (noindex + canonical): `branchburg-township-hunterdon-county-nj` → `readington-nj`, `mansfield-township-hunterdon-county-nj` → `mansfield-township-warren-county-nj`.
 - `sitemap.xml`, `robots.txt`, `404.html`, `og-image.png` (share image, 1200x630, made from `tools/og/og.html`), `apple-touch-icon.png`.
 - `tools/`: helper scripts (checks, SEO titles, share image). Not part of the website.
@@ -33,6 +33,7 @@ A static site with no build step and no server.
 
 - `main`: the live site.
 - `launch-ready`: ready to merge into `main`. Contains the launch fixes (share tags, canonical, 404, icon, data-problem links), the two wrong-county ZIP fixes (08887 Three Bridges is Readington; 07865 Port Murray is Mansfield, Warren County), the homepage card matching Where to buy, titles of 60 characters or fewer and descriptions of 160 or fewer, and BreadcrumbList/WebSite JSON-LD.
+- `town-generator`: `tools/build_towns.py`, which rebuilds every town page, the directory and `towns.json`, and the 44 pages it corrected. Branched from `main`; waiting for the owner's go.
 - `renter-mode`: renter audience ("Where can I afford to rent", "Is this rent fair", rent vs buy). On hold. It was branched before `launch-ready`, so rebase it onto `launch-ready` and fix the town pages before using it.
 
 ## Tools and testing
@@ -53,4 +54,4 @@ A static site with no build step and no server.
 3. Calmer Check a home: address and income first, result right away, details behind "Adjust the details". Also fix the loan type ("Conventional: 5% down") disagreeing with the 10% down payment field.
 4. Home value estimate in Check a home: assessed value ÷ town assessment ratio, plus last sale × ZIP home-value growth since the sale date, shown as a range.
 5. Map fixes: open already colored, phone label overlap, legend wording, hide the empty card, tap through to town pages, commute filter.
-6. Rebuild the town page generator into `tools/` so data updates don't mean hand-patching hundreds of files. Then a data refresh script in `tools/`.
+6. ~~Rebuild the town page generator~~: done on branch `town-generator` (`tools/build_towns.py`). Next: a data refresh script in `tools/` that updates `index.html`'s data, then runs `build_towns.py --apply`.
