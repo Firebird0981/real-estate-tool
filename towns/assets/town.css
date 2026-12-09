@@ -180,11 +180,11 @@ th,td{border-bottom-color:#ece6da}
 @media (max-width:480px){.sitenav{gap:12px;font-size:14px}.sitelogo span{font-size:18px}}
 .sitehd{padding:0!important;margin:0!important}
 
-/* phone: the header links as three big, easy-to-tap tabs (Dec 8, 2026) */
+/* phone: the header links as underline tabs across the full width (Dec 9, 2026) */
 @media (max-width:560px){
-  .sitehd-in{row-gap:12px}
-  .sitenav{display:grid;grid-template-columns:1.2fr .8fr 1.2fr;gap:8px;width:100%;font-size:15px}
-  .sitenav a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:6px 4px;border-radius:12px;white-space:nowrap;background:#fffdf8;border:1px solid #d9d1c1;color:#1c2420;font-weight:600;line-height:1.2}
-  .sitenav a:hover{text-decoration:none;border-color:#1f4a37}
-  .sitenav a[aria-current]{background:#1f4a37;border-color:#1f4a37;color:#fffdf8}
+  .sitehd-in{row-gap:8px}
+  .sitenav{display:grid;grid-template-columns:1.2fr .8fr 1.2fr;gap:0;width:100%;font-size:16.5px;white-space:nowrap;border-bottom:1px solid #d9d1c1;margin-top:2px}
+  .sitenav a{display:flex;align-items:center;justify-content:center;min-height:46px;font-weight:600;color:#4a5550;border-bottom:3px solid transparent;margin-bottom:-1px}
+  .sitenav a:hover{text-decoration:none;color:#1f4a37}
+  .sitenav a[aria-current]{color:#1f4a37;font-weight:700;border-bottom-color:#1f4a37}
 }
