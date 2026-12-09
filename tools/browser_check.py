@@ -135,7 +135,7 @@ def main():
             if not page.query_selector('#zTable a.zt[href^="towns/"]'):
                 problems.append(f"{name}: investor ZIP table has no links to town pages")
             page.evaluate("() => setAud('buyer')")
-            page.click('#tabs button[data-v="zips"]')
+            page.click('#ghTowns') if page.is_visible('#ghTowns') else (page.click('#ghd .gmenu'), page.click('#ghTowns'))
             page.wait_for_timeout(800)
             if not page.url.rstrip("/").endswith("/towns"):
                 problems.append(f"{name}: Towns tab didn't open the Towns page for a buyer (ended at {page.url})")
