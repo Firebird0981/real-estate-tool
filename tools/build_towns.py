@@ -194,7 +194,7 @@ def header(up, here, search=True):
     """The site header, the same as the homepage's: logo on the left, three plain links on the right."""
     return (f'<header class="sitehd"><div class="sitehd-in"><a class="sitelogo" href="{up}"><svg class="gsy-mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#1f4a37"/><path d="M7 14.5 14 8.5l7 6V21H7z" fill="none" stroke="#f6f2ea" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Garden State Yield</span></a>'
             f'<nav class="sitenav" aria-label="Main"><a href="{up}#find">Where to buy</a><a href="{here}" aria-current="page">Towns</a>'
-            f'<a href="{up}#deal">Check a home</a><a href="{up}#learn">Help &amp; data</a></nav></div></header>\n')
+            f'<a href="{up}#deal">Check a home</a></nav></div></header>\n')
 
 def footer(up, towns, subject, email, js):
     mail = f'mailto:{email}?subject=' + quote(subject, safe="!*'()")
