@@ -774,38 +774,19 @@ header.top .brand{gap:10px}header.top .brand svg{width:28px;height:28px}header.t
 /* the new homepage replaces the old hero: tools open straight on their content (Dec 8, 2026) */
 header.top .hero-copy,header.top #heroCard{display:none!important}
 /* REFRESH-END */
-/* ONE-HEADER-START: the town pages' header on every page (Dec 8, 2026) */
-.ghd{background:#f3ecdf;color:#1c2420;border-bottom:1px solid #e4ddd0;padding:16px 28px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;font-family:'Public Sans',system-ui,sans-serif}
-.ghd .gbrand{display:inline-flex;align-items:center;gap:10px;font-family:'Newsreader',Georgia,serif;font-weight:600;font-size:20px;color:#1c2420;text-decoration:none}
-.ghd .gbrand svg{flex:none}
-.ghd nav{display:flex;gap:18px;font-size:15px;flex-wrap:wrap}
-.ghd nav a{color:#56615b;font-weight:500;text-decoration:none;padding:6px 0}
-.ghd nav a:hover{color:#1f4a37}
-.ghd nav a[aria-current]{color:#1f4a37;font-weight:700;border-bottom:2px solid #a8482a}
-.ghd .gsrch{margin-left:auto;position:relative;display:flex;align-items:center}
-.ghd .gsrch input{height:42px!important;min-height:0!important;box-sizing:border-box;width:250px;max-width:100%;border:1px solid #d9d1c1;background:#fff;border-radius:999px;padding:0 16px;font:16px 'Public Sans',sans-serif;color:#1c2420}
-.ghd .gsrch input:focus{outline:none;border-color:#1f4a37;box-shadow:0 0 0 3px rgba(31,74,55,.18)}
-.ghd .gsrch ul{position:absolute;right:0;top:48px;z-index:60;list-style:none;margin:0;padding:6px;width:340px;max-width:90vw;border-radius:20px;background:#fffdf8;border:1px solid #e4ddd0;box-shadow:0 10px 30px rgba(28,36,32,.12)}
-.ghd .gsrch li a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 12px;border-radius:12px;text-decoration:none;color:#1c2420;font-size:15px}
-.ghd .gsrch li a:hover,.ghd .gsrch li a:focus{background:#eef3ec}
-.ghd .gsrch li small{color:#5f6670;font-size:13px}
-.ghd .gsrch li.all a{font-size:14px;font-weight:600;color:#1f4a37}
-.ghd .gmenu{display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;border:1px solid #d9d1c1;background:#fffdf8;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0}
-.ghd .gmenu i{display:block;width:18px;height:2px;background:#1c2420;border-radius:1px}
-.ghd .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media(max-width:560px){
-  .ghd{padding:12px 16px;gap:10px}
-  .ghd .gmenu{display:flex}
-  .ghd nav{display:none;order:2;width:100%;flex-direction:column;gap:0}
-  .ghd.open nav{display:flex}
-  .ghd nav a{padding:11px 4px;border-bottom:1px solid #e4ddd0}
-  .ghd nav a[aria-current]{border-bottom:1px solid #e4ddd0;box-shadow:inset 3px 0 0 #a8482a;padding-left:12px}
-  .ghd .gsrch{order:3;margin-left:0;width:100%}
-  .ghd .gsrch input{flex:1;width:auto;height:46px}
-  .ghd .gsrch ul{left:0;right:0;width:auto;max-width:none}
-}
-body > .ghd{max-width:none!important;width:100%;margin:0!important;box-sizing:border-box}
-.ghd nav{background:none!important;border:0!important;position:static!important;box-shadow:none!important;backdrop-filter:none!important;margin:0;padding:0;max-width:none}
+/* ONE-HEADER-START: the homepage header on every page (Dec 8, 2026) */
+.sitehd{background:transparent;border:0;font-family:'Public Sans',system-ui,sans-serif}
+.sitehd-in{max-width:1160px;width:100%;margin:0 auto;box-sizing:border-box;padding:26px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+.sitelogo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#1c2420}
+.sitelogo svg{flex:none}
+.sitelogo span{font-family:'Newsreader',Georgia,serif;font-weight:600;font-size:20px}
+.sitenav{display:flex;flex-wrap:wrap;gap:28px;font-size:15.5px;font-weight:500;background:none;border:0;position:static;margin:0;padding:0}
+.sitenav a{text-decoration:none;color:#1c2420}
+.sitenav a:hover{text-decoration:underline}
+.sitenav a[aria-current]{color:#1f4a37;font-weight:700}
+@media (max-width:860px){.sitehd-in{padding:16px 20px}.sitenav{gap:18px;font-size:15px}}
+@media (max-width:480px){.sitenav{gap:14px;font-size:14.5px}.sitelogo span{font-size:18px}}
+body > .sitehd{max-width:none!important;width:100%;margin:0!important}
 header.top,body > nav:has(#tabs),#home .hm-head{display:none!important}
 .gtbar{max-width:1100px;margin:14px auto 0;padding:0 24px;display:flex;justify-content:flex-end;box-sizing:border-box}
 body.home .gtbar{display:none}
@@ -979,10 +960,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <body>
 <script>/* open on the homepage unless the address asks for a tab (#find) or a home (?zip=); old #map links get the homepage map */
 if ((!location.hash || location.hash==="#home" || location.hash==="#map") && !/[?&]zip=/.test(location.search)) document.body.classList.add("home");</script>
-<header class="ghd" id="ghd"><a class="gbrand" href="./" data-home="1"><svg class="gsy-mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#1f4a37"/><path d="M7 14.5 14 8.5l7 6V21H7z" fill="none" stroke="#f6f2ea" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Garden State Yield</span></a>
-<button class="gmenu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="ghnav"><i></i><i></i><i></i></button>
-<nav id="ghnav" aria-label="Main"><a href="#find" data-v="find">Where to buy</a><a href="towns/" id="ghTowns">Towns</a><a href="#deal" data-v="deal">Check a home</a><a href="#learn" data-v="learn">Help &amp; data</a></nav>
-<label class="gsrch"><span class="vh">Town, neighborhood or ZIP</span><input id="ghq" type="search" autocomplete="off" placeholder="Town, neighborhood or ZIP" aria-controls="ghres"><ul id="ghres" hidden></ul></label></header>
+<header class="sitehd" id="ghd"><div class="sitehd-in"><a class="sitelogo" href="./" data-home="1"><svg class="gsy-mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#1f4a37"/><path d="M7 14.5 14 8.5l7 6V21H7z" fill="none" stroke="#f6f2ea" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Garden State Yield</span></a><nav class="sitenav" id="ghnav" aria-label="Main"><a href="#find" data-v="find">Where to buy</a><a href="towns/" id="ghTowns">Towns</a><a href="#deal" data-v="deal">Check a home</a></nav></div></header>
 <div id="home">
   <header class="hm-wrap hm-head">
     <a class="hm-logo" href="./" data-home="1">
@@ -5034,33 +5012,18 @@ try{ $("ftYear").textContent = new Date().getFullYear(); document.querySelectorA
 <script data-goatcounter="https://larosec.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
 <script>
-/* ONE HEADER: links, current page, phone menu and the town search (same as the town pages) */
+/* ONE HEADER: links and the current page */
 (function(){
   const hd = document.getElementById("ghd"); if (!hd) return;
   const links = [...hd.querySelectorAll("nav a[data-v]")];
   window.gsyMarkNav = function(v){ links.forEach(a=>{ if (a.dataset.v === v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); }); const t = document.getElementById("ghTowns"); if (t){ if (v==="zips") t.setAttribute("aria-current","page"); else t.removeAttribute("aria-current"); } };
   { const h = location.hash.slice(1); if (!document.body.classList.contains("home")) gsyMarkNav((h==="resources"||h==="data") ? "learn" : (h || "find")); }
-  links.forEach(a=>a.addEventListener("click", e=>{ e.preventDefault(); hd.classList.remove("open"); if (typeof showView === "function") showView(a.dataset.v); window.scrollTo(0,0); }));
+  links.forEach(a=>a.addEventListener("click", e=>{ e.preventDefault(); if (typeof showView === "function") showView(a.dataset.v); window.scrollTo(0,0); }));
   // investors keep their ZIP code explorer under Towns; everyone else goes to the Towns page
-  document.getElementById("ghTowns").addEventListener("click", e=>{ if (typeof AUD!=="undefined" && AUD==="investor"){ e.preventDefault(); hd.classList.remove("open"); showView("zips"); window.scrollTo(0,0); } });
-  hd.querySelector("[data-home]").addEventListener("click", e=>{ e.preventDefault(); hd.classList.remove("open"); if (window.showHome) showHome(); });
-  const menu = hd.querySelector(".gmenu"); menu.addEventListener("click", ()=>{ const o = !hd.classList.contains("open"); hd.classList.toggle("open", o); menu.setAttribute("aria-expanded", o ? "true" : "false"); });
-  // the Explain switch moves out of the header into a bar above the tools
+  document.getElementById("ghTowns").addEventListener("click", e=>{ if (typeof AUD!=="undefined" && AUD==="investor"){ e.preventDefault(); showView("zips"); window.scrollTo(0,0); } });
+  hd.querySelector("[data-home]").addEventListener("click", e=>{ e.preventDefault(); if (window.showHome) showHome(); });
+  // the Explain switch sits in a bar above the tools
   const sw = document.querySelector("header.top .switch"), bar = document.getElementById("gtbar"); if (sw && bar) bar.appendChild(sw);
-  const inp = document.getElementById("ghq"), list = document.getElementById("ghres"); let IDX = null;
-  const load = cb=>{ if (IDX) return cb(); fetch("towns/towns.json").then(r=>r.json()).then(j=>{ IDX = j; cb(); }).catch(()=>{}); };
-  function find(q){ q = q.trim().toLowerCase(); if (!q) return [];
-    if (/^\d{3,5}$/.test(q)) return IDX.filter(t=>t.z.some(z=>z.indexOf(q)===0)).slice(0,8).map(t=>[t, t.z.find(z=>z.indexOf(q)===0)]);
-    const out = []; IDX.forEach(t=>{ const n = t.n.toLowerCase(); if (n.indexOf(q)===0) out.push([0,t]); else if (n.indexOf(q)>0 || (t.a||"").toLowerCase().indexOf(q)>=0) out.push([1,t]); });
-    out.sort((a,b)=>a[0]-b[0] || a[1].n.localeCompare(b[1].n)); return out.slice(0,8).map(x=>[x[1], null]); }
-  function show(){ const r = find(inp.value); list.innerHTML = ""; if (!r.length){ list.hidden = true; return; }
-    r.forEach(([t,z])=>{ const li = document.createElement("li"), a = document.createElement("a"); a.href = "towns/"+t.s+"/"+(z && t.z.length>1 ? "?zip="+z : "");
-      const s1 = document.createElement("span"); s1.textContent = t.n; const s2 = document.createElement("small"); s2.textContent = t.c; a.append(s1, s2); li.append(a); list.append(li); });
-    const li = document.createElement("li"); li.className = "all"; const a = document.createElement("a"); a.href = "towns/"; a.textContent = "Browse all 437 towns →"; li.append(a); list.append(li);
-    list.hidden = false; }
-  inp.addEventListener("input", ()=>load(show));
-  inp.addEventListener("keydown", e=>{ if (e.key==="Enter"){ const a = list.querySelector("a"); if (a){ e.preventDefault(); location.href = a.href; } } else if (e.key==="Escape") list.hidden = true; });
-  document.addEventListener("click", e=>{ if (!e.target.closest(".gsrch")) list.hidden = true; });
 })();
 </script>
 </body>

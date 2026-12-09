@@ -165,3 +165,16 @@ th,td{border-bottom-color:#ece6da}
 /* one logo everywhere (Dec 8, 2026): the homepage mark */
 .hd .brand{display:inline-flex;align-items:center;gap:10px;font-family:'Newsreader',Georgia,serif;font-weight:600;font-size:20px;color:#1c2420;text-decoration:none;letter-spacing:0}
 .hd .brand svg{flex:none}
+
+/* the homepage header on every page (Dec 8, 2026) */
+.sitehd{background:transparent;border:0;font-family:'Public Sans',system-ui,sans-serif}
+.sitehd-in{max-width:1160px;width:100%;margin:0 auto;box-sizing:border-box;padding:26px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+.sitelogo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#1c2420}
+.sitelogo svg{flex:none}
+.sitelogo span{font-family:'Newsreader',Georgia,serif;font-weight:600;font-size:20px}
+.sitenav{display:flex;flex-wrap:wrap;gap:28px;font-size:15.5px;font-weight:500;background:none;border:0;position:static;margin:0;padding:0}
+.sitenav a{text-decoration:none;color:#1c2420}
+.sitenav a:hover{text-decoration:underline}
+.sitenav a[aria-current]{color:#1f4a37;font-weight:700}
+@media (max-width:860px){.sitehd-in{padding:16px 20px}.sitenav{gap:18px;font-size:15px}}
+@media (max-width:480px){.sitenav{gap:14px;font-size:14.5px}.sitelogo span{font-size:18px}}

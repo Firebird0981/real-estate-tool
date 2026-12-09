@@ -39,7 +39,7 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOWNS = os.path.join(ROOT, "towns")
 SOLD_MIN = 30          # sales needed to show a sales median and price range
-ASSET_V = "20261208e"   # change when town.css or town.js changes, so browsers fetch the new files
+ASSET_V = "20261208g"   # change when town.css or town.js changes, so browsers fetch the new files
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 KIND = [("Twnshp", "township"), ("Township", "township"), ("Twp", "township"), ("Borough", "borough"), ("Boro", "borough"),
         ("City", "city"), ("Town", "town"), ("Village", "village")]
@@ -191,14 +191,10 @@ def head(title, desc, url, prefix, css, extra=""):
 
 
 def header(up, here, search=True):
-    """The site header. On a phone: the logo and a menu button, with the search box full width below."""
-    srch = ('<label class="srch"><span class="vh">Town, neighborhood or ZIP</span><input id="tsearch" type="search" autocomplete="off" '
-            'placeholder="Town, neighborhood or ZIP" aria-controls="tresults"><ul id="tresults" hidden></ul></label>') if search else ""
-    return (f'<header class="hd"><a class="brand" href="{up}"><svg class="gsy-mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#1f4a37"/><path d="M7 14.5 14 8.5l7 6V21H7z" fill="none" stroke="#f6f2ea" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Garden State Yield</span></a>\n'
-            '<button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="hdnav"><i></i><i></i><i></i></button>\n'
-            f'<nav id="hdnav" aria-label="Main"><a href="{up}#find">Where to buy</a><a href="{here}" aria-current="page">Towns</a>'
-            f'<a href="{up}#deal">Check a home</a><a href="{up}#learn">Help &amp; data</a></nav>\n{srch}</header>\n')
-
+    """The site header, the same as the homepage's: logo on the left, three plain links on the right."""
+    return (f'<header class="sitehd"><div class="sitehd-in"><a class="sitelogo" href="{up}"><svg class="gsy-mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#1f4a37"/><path d="M7 14.5 14 8.5l7 6V21H7z" fill="none" stroke="#f6f2ea" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Garden State Yield</span></a>'
+            f'<nav class="sitenav" aria-label="Main"><a href="{up}#find">Where to buy</a><a href="{here}" aria-current="page">Towns</a>'
+            f'<a href="{up}#deal">Check a home</a></nav></div></header>\n')
 
 def footer(up, towns, subject, email, js):
     mail = f'mailto:{email}?subject=' + quote(subject, safe="!*'()")
