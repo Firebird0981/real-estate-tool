@@ -94,7 +94,7 @@ function maxPrice(d,gross,hs,as){ function ok(p){var c=computeOwn(d,p);return c.
 function stored(){ try{ var s=JSON.parse(localStorage.getItem("njinv_binp")||"null"); return s&&typeof s==="object"?s:null; }catch(e){ return null; } }
 var S=stored();
 var loan=S&&LOANS[S.loan]?S.loan:"conv", credit=S&&S.credit?String(S.credit):"720";
-var down=S&&S.down!=null&&isFinite(S.down)&&(S.down>0||loan==="va")?+S.down:10;
+var down=S&&S.down!=null&&isFinite(S.down)&&(S.down>0||loan==="va")?+S.down:20;
 var rate=(S&&S.rateManual&&S.rate>0)?+S.rate:rateFor(loan,credit);
 var debt=S&&S.debt>0?+S.debt:0, income=S&&S.inc>0?+S.inc:0;
 var box=$("foryou-body"), inc=$("inc-in");

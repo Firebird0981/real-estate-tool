@@ -27,7 +27,7 @@ These files use the canvas's component format (`<x-dc>`, `{{ holes }}`, a `Compo
 
 ## Numbers
 
-- Use the same math as Where to buy: `buyerRows()` with 10% down and the default rate, **with no safety filter** (`safe = 0`), excluding 55+ ZIPs (`AGE55`). At $120,000: 44 fit, 70 are a stretch, $310,000 maximum price.
+- Use the same math as Where to buy: `buyerRows()` with 20% down (changed from 10% on Dec 8, 2026) and the default rate, **with no safety filter** (`safe = 0`), excluding 55+ ZIPs (`AGE55`). At $120,000: 44 fit, 70 are a stretch, $310,000 maximum price.
 - "Fits" = housing under 28% of gross income; "stretch" = 28-36%; "out of reach" = over 36%.
 - The three suggestions are the fitting ZIPs with the highest `livability()`; if fewer than three fit, fill with the closest stretch ones (amber dots).
 - Decide how Where to buy matches: it still applies its default safety filter (12 at $120k). Options: make the filter opt-in there, or say "44 places fit · 12 with lower reported crime" on the homepage.

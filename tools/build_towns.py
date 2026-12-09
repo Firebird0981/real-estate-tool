@@ -39,7 +39,7 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOWNS = os.path.join(ROOT, "towns")
 SOLD_MIN = 30          # sales needed to show a sales median and price range
-ASSET_V = "20261208e"   # change when town.css or town.js changes, so browsers fetch the new files
+ASSET_V = "20261208f"   # change when town.css or town.js changes, so browsers fetch the new files
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 KIND = [("Twnshp", "township"), ("Township", "township"), ("Twp", "township"), ("Borough", "borough"), ("Boro", "borough"),
         ("City", "city"), ("Town", "town"), ("Village", "village")]
