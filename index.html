@@ -811,6 +811,8 @@ body.home{background:#f6f2ea}
 #home .hm-map{width:100%;height:auto;max-height:700px;display:block;touch-action:manipulation}
 #home .hm-map path.z{cursor:pointer;transition:fill .25s;stroke:#fffdf8;stroke-width:.7px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 #home .hm-mapwrap{position:relative}
+#home .hm-loc{position:absolute;left:8px;bottom:8px;width:52px;height:99px;background:#fffdf8;border:1px solid #e4ddd0;border-radius:10px;padding:5px;pointer-events:none;display:none;box-shadow:0 1px 3px rgba(28,36,32,.08)}
+#home .hm-loc.on{display:block}
 #home .hm-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #home .hm-findrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 #home .hm-find{position:relative;flex:1 1 220px;min-width:0}
@@ -983,7 +985,9 @@ if ((!location.hash || location.hash==="#home" || location.hash==="#map") && !/[
           <g id="hmZips"></g>
           <path id="hmHovPath" d="" fill="none" stroke="#1c2420" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke" pointer-events="none"></path>
           <path id="hmSelPath" d="" fill="none" stroke="#1c2420" stroke-width="2.8" stroke-linejoin="round" vector-effect="non-scaling-stroke" pointer-events="none"></path>
+          <text id="hmSelLabel" text-anchor="middle" font-family="'Public Sans',sans-serif" font-weight="700" fill="#1c2420" stroke="#fffdf8" stroke-linejoin="round" paint-order="stroke" pointer-events="none"></text>
         </svg>
+        <svg class="hm-loc" id="hmLoc" viewBox="10 16 593 1127" aria-hidden="true"><path d="M14 818L16 827L31 839L23 855L26 874L19 876L22 894L31 894L38 902L46 904L58 926L71 930L73 938L84 948L89 943L95 947L100 962L109 971L116 964L122 966L126 978L139 984L143 992L148 992L154 1007L152 1011L163 1021L172 1007L196 1005L203 1010L201 1015L220 1015L245 1025L246 1056L224 1105L219 1132L221 1137L234 1139L259 1133L285 1109L287 1098L318 1054L315 1050L319 1038L346 994L368 975L369 966L380 959L383 962L418 940L450 900L434 904L424 902L420 893L424 893L422 888L430 882L419 872L417 859L439 853L446 857L446 871L465 870L514 786L529 753L548 617L552 599L560 599L552 590L572 502L571 442L563 426L557 425L565 441L560 455L547 452L512 432L506 438L499 433L491 442L470 430L465 420L476 404L475 391L487 386L495 348L505 348L521 323L522 323L521 332L511 347L529 346L532 339L539 337L536 334L540 332L539 325L543 326L550 318L555 295L588 232L599 185L464 109L318 20L297 25L293 33L283 36L284 41L271 52L261 69L257 79L260 84L252 101L238 120L217 134L214 143L220 141L221 145L206 153L202 166L166 187L164 198L168 199L193 244L188 254L177 254L181 265L172 281L164 288L151 286L142 298L147 307L139 326L148 334L140 345L145 356L140 361L145 382L154 384L162 379L169 380L187 395L186 434L190 452L201 458L212 455L223 461L230 486L253 503L268 531L291 545L309 577L284 588L275 585L260 605L234 612L206 635L195 639L184 654L167 661L163 667L165 688L162 695L144 699L120 712L89 716L65 735L66 739L48 753L43 773L33 783L30 797Z" fill="#d9d1c2"></path><rect id="hmLocBox" fill="rgba(31,74,55,.18)" stroke="#1f4a37" stroke-width="1.5" vector-effect="non-scaling-stroke"></rect></svg>
         </div>
         <span class="hm-tapnote" id="hmTapNote"></span>
       </div>
@@ -4695,7 +4699,22 @@ try{ $("ftYear").textContent = new Date().getFullYear(); document.querySelectorA
   const touchy = () => isPhone() || window.matchMedia("(pointer:coarse)").matches;
   const zoomFor = s => Math.min(8, Math.max(3, 44/Math.max(s,1)));
   const pxPerUnit = () => (svg.clientWidth || 1) / VB0[2];
-  function setVB(v){ VB = v; svg.setAttribute("viewBox", v.map(n=>+n.toFixed(2)).join(" ")); }
+  function setVB(v){ VB = v; svg.setAttribute("viewBox", v.map(n=>+n.toFixed(2)).join(" ")); extras(); }
+  // zoomed-in context: a small New Jersey locator with a box for the view, and the picked place's name on the map
+  function extras(){
+    try{
+      const loc = $("hmLoc"), box = $("hmLocBox"), lab = $("hmSelLabel");
+      if (loc && box){ loc.classList.toggle("on", !!zoomed); if (zoomed){ box.setAttribute("x", VB[0]); box.setAttribute("y", VB[1]); box.setAttribute("width", VB[2]); box.setAttribute("height", VB[3]); } }
+      if (lab){
+        const g = SEL && GEO[SEL], c = SEL && BYZ[SEL];
+        if (!g){ lab.textContent = ""; return; }
+        const u = Math.max(VB[2] / (svg.clientWidth || 1), VB[3] / (svg.clientHeight || 1));
+        lab.textContent = c ? c.area : "ZIP "+SEL;
+        lab.setAttribute("x", (g.bb[0]+g.bb[2])/2); lab.setAttribute("y", g.bb[1] - 7*u);
+        lab.setAttribute("font-size", (14*u).toFixed(2)); lab.setAttribute("stroke-width", (4*u).toFixed(2));
+      }
+    }catch(e){}
+  }
   function animVB(to){
     cancelAnimationFrame(anim);
     const from = VB.slice(), t0 = performance.now(), dur = 260;
@@ -4707,7 +4726,7 @@ try{ $("ftYear").textContent = new Date().getFullYear(); document.querySelectorA
   function clampVB(v){ const [x0,y0,W,Hh] = VB0, cx = Math.min(Math.max(v[0]+v[2]/2, x0), x0+W), cy = Math.min(Math.max(v[1]+v[3]/2, y0), y0+Hh); return [cx-v[2]/2, cy-v[3]/2, v[2], v[3]]; }
   function setZoomed(on){
     zoomed = on; $("hmWhole").hidden = !on; $("hmZout").disabled = !on;
-    svg.classList.toggle("zoomed", on);
+    svg.classList.toggle("zoomed", on); extras();
     $("hmTapNote").textContent = touchy() ? (on ? "Zoomed in. Drag to move around; tap an area to see its numbers." : "Tap any area to see its numbers.")
       : "Use + and − to zoom, drag to move around. Click any area for its numbers.";
   }
@@ -4770,7 +4789,7 @@ try{ $("ftYear").textContent = new Date().getFullYear(); document.querySelectorA
   }
   function renderSel(){
     H.classList.toggle("sel-on", !!SEL); sel.hidden = !SEL;
-    selPath.setAttribute("d", SEL && GEO[SEL] ? GEO[SEL].d : "");
+    selPath.setAttribute("d", SEL && GEO[SEL] ? GEO[SEL].d : ""); extras();
     if (!SEL){ sel.innerHTML = ""; return; }
     const c = BYZ[SEL], r = R && R.by[SEL], x = `<button type="button" class="hm-x" data-hclose="1" aria-label="Close and show the overall result">×</button>`;
     if (!r){

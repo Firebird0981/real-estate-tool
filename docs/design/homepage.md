@@ -54,3 +54,9 @@ The homepage map replaces the Map tab, for buyers and investors alike. Remove it
 - At $120,000: Fits 44, A stretch 70, Out of reach 429, No data 46 (55+ ZIPs count as no data).
 - The Map tab, its view, code and styles are gone; old `#map` links open the homepage. The glossary's price-to-rent and rent burden entries no longer link to a map. `GEO`, `findZip()` and `listingLinks()` stayed (other code uses them).
 - Newsreader replaces Fraunces on the town pages and the 404 page too.
+
+## Zoomed-in context (Dec 8, 2026)
+
+- When the map is zoomed in, a small New Jersey outline sits in its bottom-left corner with a box showing the part you're looking at.
+- The picked place's name is written just above it on the map, at the same size on screen at any zoom.
+- Phones and other touch screens hide the "Point at the map…" line and say "Tap any area…" under the map instead.
