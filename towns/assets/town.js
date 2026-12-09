@@ -94,7 +94,7 @@ function maxPrice(d,gross,hs,as){ function ok(p){var c=computeOwn(d,p);return c.
 function stored(){ try{ var s=JSON.parse(localStorage.getItem("njinv_binp")||"null"); return s&&typeof s==="object"?s:null; }catch(e){ return null; } }
 var S=stored();
 var loan=S&&LOANS[S.loan]?S.loan:"conv", credit=S&&S.credit?String(S.credit):"720";
-var down=S&&S.down!=null&&isFinite(S.down)&&(S.down>0||loan==="va")?+S.down:20;
+var down=S&&S.down!=null&&isFinite(S.down)&&(S.down>0||loan==="va")?+S.down:10;
 var rate=(S&&S.rateManual&&S.rate>0)?+S.rate:rateFor(loan,credit);
 var debt=S&&S.debt>0?+S.debt:0, income=S&&S.inc>0?+S.inc:0;
 var box=$("foryou-body"), inc=$("inc-in");
@@ -134,11 +134,13 @@ document.querySelectorAll(".zc").forEach(function(b){ b.addEventListener("click"
 /* "You searched 08830" banner when the page opens from a ZIP that isn't the town's own name */
 var qz=new URLSearchParams(location.search).get("zip"), note=$("zipnote");
 var hitZ=ZS.filter(function(x){return x[0]===qz})[0];
-if(note&&hitZ&&!hitZ[5]){
+var fromMap=new URLSearchParams(location.search).get("from")==="map";
+if(hitZ&&ZS.length>1) setPick(hitZ[0]);
+if(note&&hitZ&&(fromMap||!hitZ[5])){
   var sp=el("span");
-  sp.appendChild(document.createTextNode("You searched ")); sp.appendChild(el("b",null,hitZ[0]));
-  sp.appendChild(document.createTextNode(". "+hitZ[1]+" is one of "+T.name+"'s "+ZS.length+" ZIP codes, so it's on this page. "));
-  var go=el("a",null,"See "+hitZ[1]+"'s numbers"); go.href="#zips";
+  sp.appendChild(document.createTextNode(fromMap?"You picked ZIP ":"You searched ")); sp.appendChild(el("b",null,hitZ[0]));
+  sp.appendChild(document.createTextNode(hitZ[5]?". It's one of "+T.name+"'s "+ZS.length+" ZIP codes, so it's on this page. ":". "+hitZ[1]+" is one of "+T.name+"'s "+ZS.length+" ZIP codes, so it's on this page. "));
+  var go=el("a",null,hitZ[5]?"See its numbers":"See "+hitZ[1]+"'s numbers"); go.href="#zips";
   go.addEventListener("click",function(e){ e.preventDefault(); setPick(hitZ[0]); var s=$("zips"); if(s) s.scrollIntoView({behavior:"smooth",block:"start"}); var c=document.querySelector('.zc[data-z="'+hitZ[0]+'"]'); if(c) c.focus({preventScroll:true}); });
   sp.appendChild(go);
   var x=el("button","x","×"); x.type="button"; x.setAttribute("aria-label","Dismiss"); x.addEventListener("click",function(){ note.hidden=true; });

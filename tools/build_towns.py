@@ -39,7 +39,7 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOWNS = os.path.join(ROOT, "towns")
 SOLD_MIN = 30          # sales needed to show a sales median and price range
-ASSET_V = "20261208d"   # change when town.css or town.js changes, so browsers fetch the new files
+ASSET_V = "20261208e"   # change when town.css or town.js changes, so browsers fetch the new files
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 KIND = [("Twnshp", "township"), ("Township", "township"), ("Twp", "township"), ("Borough", "borough"), ("Boro", "borough"),
         ("City", "city"), ("Town", "town"), ("Village", "village")]
@@ -319,15 +319,15 @@ def town_page(s, by_county, app):
         sn = short(name)
         for z in sorted(s["zs"], key=lambda z: z["zip"]):
             zn = mail_name(z["area"])
-            zcards.append([z["zip"], zn, round(z["priceZ"] / 1000) * 1000, z["yoy"], z["rent"], 1 if sn.startswith(zn) else 0])
-        cards = "".join(f'<button class="zc" type="button" data-z="{zp}" aria-pressed="false"><span class="zz">{zp}</span><b>{esc(zn)}</b><span class="zv">{money(zv)}</span>'
+            zcards.append([z["zip"], zn, round(z["price"]), z["yoy"], z["rent"], 1 if sn.startswith(zn) else 0])   # the app's typical home, same as the homepage map
+        cards = "".join(f'<button class="zc" type="button" data-z="{zp}" aria-pressed="false"><span class="zz">{zp}</span><b>{esc(zn)}</b><span class="zv">{money(round(zv / 1000) * 1000)}</span>'
                         f'<span class="zs">{signed(zy)}% in a year<span class="zr"> · rent {money(zr)}</span></span></button>' for zp, zn, zv, zy, zr, _ in zcards)
-        how = ("The town figures above use recent sales, so the two can differ." if s["p"] else
+        how = ("The town figure above covers the whole town, so it can differ." if s["p"] else
                "The town's typical home above is the middle of these values.")
         out.append(f'<section class="card zips" id="zips" aria-labelledby="zh"><h2 id="zh">ZIP codes in {esc(sn)}</h2>'
                    f'<p class="txt">{esc(sn)}\'s neighborhoods have their own ZIP codes and mailing names. Tap one to compare it with the town.</p>'
                    f'<div class="zcs">{cards}</div><p class="zpick" id="zpick" aria-live="polite" hidden></p>'
-                   f'<p class="muted" style="margin:0">ZIP values are Zillow\'s home value index ({month(meta["valueMonth"])}). {how} '
+                   f'<p class="muted" style="margin:0">ZIP values are each ZIP\'s typical home, the same as on the homepage map: recent sales where there are enough, otherwise Zillow\'s value ({month(meta["valueMonth"])}). The 1-year change is Zillow\'s. {how} '
                    'A ZIP can also reach into a neighboring town.</p></section>\n')
     else:
         out.append("\n")

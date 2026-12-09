@@ -4786,9 +4786,9 @@ try{ $("ftYear").textContent = new Date().getFullYear(); document.querySelectorA
     const t = TOWNPG && TOWNPG[SEL];
     sel.innerHTML = `<div class="hm-selhead"><div><b>${esc(c.area)}</b><span>${esc(c.county)} County · ZIP ${SEL} · tax rate ${(+c.tax).toFixed(2)}%</span></div>${x}</div>
       <span class="hm-badge ${kind[0]}">${kind[1]} · ${Math.round(r.h*100)}% of income</span>
-      <div class="hm-tiles"><div><span>Typical home</span><b>${fmt$(c.price)}</b></div><div><span>Per month</span><b>${fmt$(m)}</b></div></div>
+      <div class="hm-tiles"><div><span>Typical home</span><b>${fmt$(Math.round(c.price/1000)*1000)}</b></div><div><span>Per month</span><b>${fmt$(m)}</b></div></div>
       <p class="hm-p">${line}</p>
-      ${t ? `<a class="hm-btn" href="towns/${t.s}/">See ${esc(t.n)}'s town page</a>` : ""}`;
+      ${t ? `<a class="hm-btn" href="towns/${t.s}/${(t.z||[]).length>1 ? "?zip="+SEL+"&from=map" : ""}">See ${esc(t.n)}'s town page</a>` : ""}`;
   }
   function render(){
     queued = false;

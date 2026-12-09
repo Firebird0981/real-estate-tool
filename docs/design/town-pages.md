@@ -63,3 +63,9 @@ Single-ZIP towns keep today's ZIP block (or none), with no cards.
 - The ZIP section stays where it was. At 390 px it starts about 2,045 px down on Woodbridge (page about 3,400 px); the banner link jumps there. Move it up if that proves too far.
 - Fonts are unchanged (Fraunces, as on today's pages). The mockups use Newsreader; switch both together when the homepage redesign lands.
 - The ZIP card comparison uses the For you card's settings (saved down payment, loan and rate) and the income typed or saved.
+
+## Matching the homepage (Dec 8, 2026)
+
+- Town pages assume 10% down until the visitor sets something else, the same as the homepage and Where to buy.
+- The homepage map works ZIP by ZIP. For towns with several ZIPs, "See <town>'s town page" opens `?zip=<zip>&from=map`: the banner says "You picked ZIP 08611", and that ZIP's card is selected, so the same rounded price shows on both pages. Single-ZIP towns already show the same price as the homepage.
+- An income typed on the homepage or a town page is saved in `njinv_binp` and used everywhere.
