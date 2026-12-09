@@ -177,4 +177,5 @@ th,td{border-bottom-color:#ece6da}
 .sitenav a:hover{text-decoration:underline}
 .sitenav a[aria-current]{color:#1f4a37;font-weight:700}
 @media (max-width:860px){.sitehd-in{padding:16px 20px}.sitenav{gap:18px;font-size:15px}}
-@media (max-width:480px){.sitenav{gap:14px;font-size:14.5px}.sitelogo span{font-size:18px}}
+@media (max-width:480px){.sitenav{gap:12px;font-size:14px}.sitelogo span{font-size:18px}}
+.sitehd{padding:0!important;margin:0!important}
