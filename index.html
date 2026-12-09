@@ -771,6 +771,8 @@ body{font-variant-numeric:lining-nums}
 
 /* one logo everywhere (Dec 8, 2026): the homepage mark */
 header.top .brand{gap:10px}header.top .brand svg{width:28px;height:28px}header.top .brand svg rect{fill:#1f4a37}header.top .brand svg path{stroke:#f6f2ea;fill:none}header.top .brand h1{font:600 20px/1 var(--display);color:#1c2420;letter-spacing:0}.brandrow svg{width:28px;height:28px}.brandrow svg rect:first-child{fill:#f6f2ea}.brandrow svg path{stroke:#1f4a37;fill:none}
+/* the new homepage replaces the old hero: tools open straight on their content (Dec 8, 2026) */
+header.top .hero-copy,header.top #heroCard{display:none!important}
 /* REFRESH-END */
 /* HOME-START: the calmer homepage (spec: docs/design/homepage.md). Shown while body has class "home". */
 body:not(.home) #home{display:none}
@@ -3408,6 +3410,7 @@ function syncZipBuyer(){
   z.value = Math.max(50000, Math.floor(cp/5000)*5000);
 }
 function showView(v){
+  if (!AUD && (v==="find" || v==="deal" || v==="zips")) setAud("buyer");
   document.body.classList.remove("home");
   try{ if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path:"view-"+v, title:"Tab: "+v, event:true}); }catch(e){}
   if (v==="zips"){ try{ syncZipBuyer(); renderZips(); }catch(e){ console.warn(e); } }
@@ -4871,7 +4874,12 @@ try{ $("ftYear").textContent = new Date().getFullYear(); document.querySelectorA
     const d = inp.value.replace(/[^0-9]/g,"").slice(0,7);
     inp.value = d ? Number(d).toLocaleString("en-US") : "";
     if (!queued){ queued = true; requestAnimationFrame(render); }
+    saveInc();
   });
+  // remember the income so Where to buy, Check a home and the town pages start from it
+  let saveT = 0;
+  function saveInc(){ clearTimeout(saveT); saveT = setTimeout(()=>{ const inc = incOf(), b = $("b-inc"); if (inc>=20000 && b && +b.value!==inc){ b.value = inc; b.dispatchEvent(new Event("input")); } }, 400); }
+  try{ const sv = (typeof store!=="undefined") ? store.get("binp", {}) : {}; if (sv && +sv.inc>=20000) inp.value = Number(sv.inc).toLocaleString("en-US"); }catch(e){}
   // the old app header's logo goes back to the homepage
   const brand = document.querySelector("header.top .brand");
   if (brand){ brand.style.cursor = "pointer"; brand.setAttribute("role","link"); brand.setAttribute("tabindex","0"); brand.setAttribute("aria-label","Garden State Yield homepage");

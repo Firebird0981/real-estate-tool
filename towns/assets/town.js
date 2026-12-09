@@ -144,5 +144,6 @@ if(note&&hitZ&&!hitZ[5]){
   var x=el("button","x","×"); x.type="button"; x.setAttribute("aria-label","Dismiss"); x.addEventListener("click",function(){ note.hidden=true; });
   note.appendChild(sp); note.appendChild(x); note.hidden=false;
 }
-if(box){ render(); if(inc) inc.addEventListener("input",function(){ var v=inc.value.replace(/[^0-9]/g,""); income=+v||0; inc.value=income?income.toLocaleString("en-US"):""; render(); }); }
+function saveInc(){ try{ var cur=stored()||{}; if(income>=20000){ cur.inc=income; localStorage.setItem("njinv_binp",JSON.stringify(cur)); } }catch(e){} }
+if(box){ render(); if(inc) inc.addEventListener("input",function(){ var v=inc.value.replace(/[^0-9]/g,""); income=+v||0; inc.value=income?income.toLocaleString("en-US"):""; render(); saveInc(); }); }
 })();
