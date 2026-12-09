@@ -260,7 +260,7 @@ def town_page(s, by_county, app):
 
     # home prices and taxes
     out.append('<section class="card"><h2>Home prices</h2>\n')
-    out.append(f'<div class="row" style="align-items:baseline"><span class="big" style="font-size:36px">{money(price)}</span>'
+    out.append(f'<div class="row" style="align-items:baseline"><span class="big" style="font-size:36px">{money(round(price / 1000) * 1000)}</span>'
                f'<span class="{trend(yoy)}">{signed(yoy)}% in a year</span></div>\n')
     p = s["p"]
     if p:
@@ -371,7 +371,7 @@ def directory(summ, app):
         t, cn = s["t"], s["t"]["c"].replace(" County", "")
         zt = t["z"][0] if len(t["z"]) == 1 else f'{len(t["z"])} ZIP codes'
         rows.append(f'<tr data-c="{cslug(cn)}" data-p="{s["price"]}" data-x="{s["tax"]}"><td><a href="{t["s"]}/">{esc(t["n"])}</a><small>{esc(cn)} · {zt}</small></td>'
-                    f'<td>{esc(cn)}</td><td>{zt}</td><td class="n"><b>{money(s["price"])}</b></td><td class="n">{s["tax"]:.2f}%</td></tr>')
+                    f'<td>{esc(cn)}</td><td>{zt}</td><td class="n"><b>{money(round(s["price"] / 1000) * 1000)}</b></td><td class="n">{s["tax"]:.2f}%</td></tr>')
     out.append('<div class="wrap"><table id="ttable"><thead><tr><th scope="col">Town</th><th scope="col">County</th><th scope="col">ZIP codes</th>'
                f'<th scope="col" class="n">Typical home</th><th scope="col" class="n">Tax rate</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>\n'
                '<button class="btn" type="button" id="bmore" hidden>Show 24 more</button></section>\n')

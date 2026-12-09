@@ -9,9 +9,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%231f4a37'/%3E%3Cpath d='M7 14.5 14 8.5l7 6V21H7z' fill='none' stroke='%23f6f2ea' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
 
 <meta property="og:type" content="website"><meta property="og:site_name" content="Garden State Yield">
-<meta property="og:title" content="Garden State Yield — Check the numbers before you buy in New Jersey"><meta property="og:url" content="https://firebird0981.github.io/real-estate-tool/">
-<meta property="og:description" content="Free tools for NJ home buyers and investors: every ZIP code ranked on what fits your income, with real tax rates, rents, crime data and today's mortgage rates.">
-<meta property="og:image" content="https://firebird0981.github.io/real-estate-tool/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Garden State Yield: check the numbers before you buy in New Jersey"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://firebird0981.github.io/real-estate-tool/og-image.png"><meta name="theme-color" content="#1f4a37"><link rel="apple-touch-icon" href="https://firebird0981.github.io/real-estate-tool/apple-touch-icon.png">
+<meta property="og:title" content="Can you afford to buy in New Jersey? | Garden State Yield"><meta property="og:url" content="https://firebird0981.github.io/real-estate-tool/">
+<meta property="og:description" content="Type your income and see which New Jersey towns fit, using each town's real property tax. Free, no account.">
+<meta property="og:image" content="https://firebird0981.github.io/real-estate-tool/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Garden State Yield: can you afford to buy in New Jersey? Where a typical home fits a $120,000 income, with monthly costs."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://firebird0981.github.io/real-estate-tool/og-image.png"><meta name="theme-color" content="#1f4a37"><link rel="apple-touch-icon" href="https://firebird0981.github.io/real-estate-tool/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Garden State Yield","url":"https://firebird0981.github.io/real-estate-tool/","inLanguage":"en-US"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Garden State Yield","url":"https://firebird0981.github.io/real-estate-tool/","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"Free New Jersey home buying and real estate investing tools built on public data.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"areaServed":{"@type":"State","name":"New Jersey"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -909,6 +909,8 @@ body.home{background:#f6f2ea}
 }
 @media (min-width:861px){#home.sel-on .hm-ov{display:none}}
 @media (max-width:480px){#home .hm-nav{gap:14px;font-size:14.5px}#home .hm-logo span{font-size:18px}}
+#home .hm-assume{font-size:13.5px;line-height:1.45;color:var(--h-ink3);margin:-6px 0 12px}
+#home .hm-assume a{color:inherit}
 /* HOME-END */
 </style>
 <script>
@@ -4826,7 +4828,9 @@ try{ $("ftYear").textContent = new Date().getFullYear(); document.querySelectorA
   window.addEventListener("pointerup", endDrag); window.addEventListener("pointercancel", endDrag);
   function paint(){
     const n = {ok:0, stretch:0, over:0, nd:0};
-    paths.forEach(p=>{ const r = R && R.by[p.dataset.z]; p.setAttribute("fill", r ? FILL[r.st] : "url(#hm-nodata)"); n[r ? r.st : "nd"]++; });
+    paths.forEach(p=>{ const r = R && R.by[p.dataset.z]; p.setAttribute("fill", r ? FILL[r.st] : "url(#hm-nodata)"); if (!r) n.nd++; });
+ // count from the results, not the map shapes, so "Fits" matches the sentence and Where to buy (a few ZIPs have no shape)
+ if (R) Object.values(R.by).forEach(r=>{ n[r.st]++; });
     const lab = (id, t, k)=>{ $(id).textContent = R ? `${t} (${n[k]})` : t; };
     lab("hmLgFit","Fits","ok"); lab("hmLgStr","A stretch","stretch"); lab("hmLgOut","Out of reach","over"); lab("hmLgNd","No data","nd");
     if (HOV){ const z = HOV; HOV = null; hover(z); }
@@ -4840,10 +4844,11 @@ try{ $("ftYear").textContent = new Date().getFullYear(); document.querySelectorA
   function renderOv(){
     if (!R){ ov.innerHTML = `<p class="hm-p">Type your income to color the map. It never leaves your browser.</p>`; return; }
     const n = R.fit;
-    const line = n>2 ? `${n} New Jersey ZIP codes have a typical home under 28% of your income. Green on the map. The most livable:`
+    const line = n>2 ? `${n} New Jersey ZIP codes have a typical home under 28% of your income. Green on the map. The most livable, based on schools, reported crime, jobs nearby, local amenities and price:`
       : n ? `Only ${n} NJ ZIP code${n>1 ? "s fit" : " fits"} under 28% of your income. The closest others are in amber:`
       : `No NJ ZIP code has a typical home under 28% of this income yet. These come closest:`;
     ov.innerHTML = `<p class="hm-ans">Homes up to about <b>${fmt$(R.maxP)}</b> fit your budget.</p>
+ <p class="hm-assume">Assumes 10% down, a ${homeBuyer(R.inc).rate}% 30-year rate, each town's property tax and insurance. <a href="#find" data-hgo="find">Change these</a></p>
       <p class="hm-p">${line}</p>
       <ul class="hm-list">${R.top.map(placeRow).join("")}</ul>
       <a class="hm-btn" href="#find" data-hgo="find">${n>1 ? "See all "+n+" places" : "See where you come closest"}</a>`;
