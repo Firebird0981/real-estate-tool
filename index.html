@@ -983,6 +983,7 @@ if ((!location.hash || location.hash==="#home" || location.hash==="#map") && !/[
         <svg class="hm-map" id="hmMap" role="img" aria-label="Map of New Jersey ZIP codes colored by whether a typical home fits your income. The list beside it has the same results.">
           <defs><pattern id="hm-nodata" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f6f2ea"></rect><rect width="1.4" height="6" fill="#cfc6b6"></rect></pattern></defs>
           <g id="hmZips"></g>
+          <g id="hmNames" pointer-events="none" font-family="'Public Sans',sans-serif" stroke="#fffdf8" stroke-linejoin="round" paint-order="stroke" text-anchor="middle"></g>
           <path id="hmHovPath" d="" fill="none" stroke="#1c2420" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke" pointer-events="none"></path>
           <path id="hmSelPath" d="" fill="none" stroke="#1c2420" stroke-width="2.8" stroke-linejoin="round" vector-effect="non-scaling-stroke" pointer-events="none"></path>
           <text id="hmSelLabel" text-anchor="middle" font-family="'Public Sans',sans-serif" font-weight="700" fill="#1c2420" stroke="#fffdf8" stroke-linejoin="round" paint-order="stroke" pointer-events="none"></text>
@@ -4701,7 +4702,45 @@ try{ $("ftYear").textContent = new Date().getFullYear(); document.querySelectorA
   const pxPerUnit = () => (svg.clientWidth || 1) / VB0[2];
   function setVB(v){ VB = v; svg.setAttribute("viewBox", v.map(n=>+n.toFixed(2)).join(" ")); extras(); }
   // zoomed-in context: a small New Jersey locator with a box for the view, and the picked place's name on the map
+  // county names on the whole state; town names once zoomed in, only where they fit without overlapping
+  let CTY = null, TWN = null;
+  function nameSpots(){
+    if (!CTY){
+      const cty = {};
+      Object.entries(GEO).forEach(([z,g])=>{ const c = BYZ[z]; if (!c || !c.county) return; const a = (g.bb[2]-g.bb[0])*(g.bb[3]-g.bb[1]); const o = cty[c.county] || (cty[c.county] = {x:0, y:0, a:0}); o.x += a*(g.bb[0]+g.bb[2])/2; o.y += a*(g.bb[1]+g.bb[3])/2; o.a += a; });
+      // hand-placed so all 21 fit on the whole-state map; any county missing here falls back to its area's centre
+      const FIX = {"Sussex":[339,130],"Passaic":[462,197],"Bergen":[545,232],"Warren":[213,264],"Morris":[373,237],"Essex":[464,280],"Hudson":[566,318],"Union":[447,356],"Hunterdon":[228,378],"Somerset":[335,392],"Middlesex":[436,436],"Monmouth":[515,512],"Mercer":[312,523],"Burlington":[285,646],"Ocean":[489,686],"Camden":[200,706],"Gloucester":[154,758],"Salem":[77,818],"Atlantic":[332,901],"Cumberland":[164,938],"Cape May":[286,1052]};
+      CTY = Object.entries(cty).map(([n,o])=>FIX[n] ? {n, x:FIX[n][0], y:FIX[n][1]} : {n, x:o.x/o.a, y:o.y/o.a});
+    }
+    if (!TWN && TOWNS && TOWNS.length){
+      TWN = [];
+      TOWNS.forEach(t=>{ let b = null; (t.z||[]).forEach(z=>{ const g = GEO[z]; if (!g) return; b = b ? [Math.min(b[0],g.bb[0]), Math.min(b[1],g.bb[1]), Math.max(b[2],g.bb[2]), Math.max(b[3],g.bb[3])] : g.bb.slice(); }); if (b) TWN.push({n:t.n.replace(/ \(.*\)$/,''), x:(b[0]+b[2])/2, y:(b[1]+b[3])/2, s:Math.max(b[2]-b[0], b[3]-b[1])}); });
+      TWN.sort((p,q)=>q.s-p.s);
+    }
+  }
+  function drawNames(u){
+    const gEl = $("hmNames"); if (!gEl) return; nameSpots();
+    const k = VB0[2] / VB[2], out = [], boxes = [];
+    const selName = SEL && BYZ[SEL] ? BYZ[SEL].area : "";
+    if (SEL && GEO[SEL]){ const g = GEO[SEL], w = selName.length*14*u*0.6, cx = (g.bb[0]+g.bb[2])/2; boxes.push([cx-w/2, g.bb[1]-23*u, cx+w/2, g.bb[1]]); }
+    // keep clear of the zoom buttons (top right) and the locator (bottom left)
+    const W = VB[0]+VB[2], Hb = VB[1]+VB[3];
+    boxes.push([W-62*u, VB[1], W, VB[1]+112*u]);
+    if (zoomed) boxes.push([VB[0], Hb-126*u, VB[0]+78*u, Hb]);
+    const fits = (x, y, w, h)=>{ const p = 3*u, b = [x-w/2-p, y-h-p, x+w/2+p, y+h*0.35+p]; if (b[0] < VB[0] || b[2] > W || b[1] < VB[1] || b[3] > Hb) return false; if (boxes.some(o=>!(b[2]<o[0]||b[0]>o[2]||b[3]<o[1]||b[1]>o[3]))) return false; boxes.push(b); return true; };
+    if (k < 2.2){
+      const fs = 9.5*u;
+      CTY.forEach(c=>{ const t = c.n.toUpperCase(), w = t.length*fs*0.8; if (c.y-fs < VB[1] || c.y > Hb) return; let x = Math.min(Math.max(c.x, VB[0]+w/2+2*u), W-w/2-2*u); if (x-w/2 < VB[0]) return; boxes.push([x-w/2, c.y-fs, x+w/2, c.y+fs*0.35]); out.push(`<text x="${x.toFixed(1)}" y="${c.y.toFixed(1)}" font-size="${fs.toFixed(2)}" font-weight="600" letter-spacing="${(fs*0.1).toFixed(2)}" fill="#3d4a52" stroke-width="${(3*u).toFixed(2)}">${esc(t)}</text>`); });
+    }
+    if (k >= 1.8 && TWN){
+      const fs = 12*u;
+      TWN.forEach(t=>{ if (t.s/u < 34) return; if (selName && selName.indexOf(t.n) === 0) return; if (fits(t.x, t.y, t.n.length*fs*0.6, fs)) out.push(`<text x="${t.x.toFixed(1)}" y="${t.y.toFixed(1)}" font-size="${fs.toFixed(2)}" font-weight="600" fill="#1c2420" stroke-width="${(3.5*u).toFixed(2)}">${esc(t.n)}</text>`); });
+    }
+    gEl.innerHTML = out.join("");
+  }
+  window.addEventListener("resize", ()=>extras());
   function extras(){
+    try{ drawNames(Math.max(VB[2] / (svg.clientWidth || 1), VB[3] / (svg.clientHeight || 1))); }catch(e){}
     try{
       const loc = $("hmLoc"), box = $("hmLocBox"), lab = $("hmSelLabel");
       if (loc && box){ loc.classList.toggle("on", !!zoomed); if (zoomed){ box.setAttribute("x", VB[0]); box.setAttribute("y", VB[1]); box.setAttribute("width", VB[2]); box.setAttribute("height", VB[3]); } }
@@ -4888,7 +4927,7 @@ try{ $("ftYear").textContent = new Date().getFullYear(); document.querySelectorA
     if (e.target.closest("[data-hclose]")){ const z = SEL; pick(null); if (!isPhone()){ const b = ov.querySelector(`[data-pick="${z}"]`); (b || inp).focus({preventScroll:true}); } return; }
     if (e.target.closest("[data-home]")){ e.preventDefault(); pick(null); window.scrollTo({top:0, behavior:"smooth"}); }
   });
-  $("hmMapBtn").onclick = ()=>{ H.classList.add("map-on"); requestAnimationFrame(()=>$("hmMapCard").scrollIntoView({behavior:"smooth", block:"start"})); };
+  $("hmMapBtn").onclick = ()=>{ H.classList.add("map-on"); requestAnimationFrame(extras); requestAnimationFrame(()=>$("hmMapCard").scrollIntoView({behavior:"smooth", block:"start"})); };
   inp.addEventListener("input", ()=>{
     const d = inp.value.replace(/[^0-9]/g,"").slice(0,7);
     inp.value = d ? Number(d).toLocaleString("en-US") : "";
@@ -4909,6 +4948,7 @@ try{ $("ftYear").textContent = new Date().getFullYear(); document.querySelectorA
     TOWNS = list.filter(t=>!FORWARDS[t.s]); if (fin.value.trim()) showFind();
     TOWNPG = {}; list.forEach(t=>{ if (FORWARDS[t.s]) return; (t.z||[]).forEach(z=>{ if (!TOWNPG[z]) TOWNPG[z] = t; }); });
     if (SEL) renderSel();
+    extras();
   }).catch(()=>{});
   drawMap(); setZoomed(false); render();
 })();

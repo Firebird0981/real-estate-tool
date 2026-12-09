@@ -60,3 +60,5 @@ The homepage map replaces the Map tab, for buyers and investors alike. Remove it
 - When the map is zoomed in, a small New Jersey outline sits in its bottom-left corner with a box showing the part you're looking at.
 - The picked place's name is written just above it on the map, at the same size on screen at any zoom.
 - Phones and other touch screens hide the "Point at the map…" line and say "Tap any area…" under the map instead.
+- County names: all 21 on the whole-state map (small, muted capitals, hand-placed in `nameSpots()`), hidden once zoomed in past about 2x.
+- Town names: from about 1.8x zoom, largest towns first, only where a name fits on screen without overlapping another, the zoom buttons or the locator. "(… County)" is left off the names.
