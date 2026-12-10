@@ -12,7 +12,8 @@ Set CHROME_PATH to use an installed Chrome instead of Playwright's.
 Checks: the homepage opens with its map colored (on phones it opens on the map with no income
 and no results card, and typing $120,000 colors it and shows the card); its
 "Find a town or ZIP" box selects Iselin and zooms in, and "Show whole state" zooms out;
-on phones a tap on a small ZIP zooms in and a second tap picks it; its "See all N places" button opens Where to buy with the same count at $120,000; Back
+on phones a tap on a small ZIP zooms in and a second tap picks it, and a two-finger pinch zooms
+the map in and back out; its "See all N places" button opens Where to buy with the same count at $120,000; Back
 returns to the homepage; no JavaScript errors on any tab for buyers and investors; a town
 page loads; an old town address forwards to its new page; the Towns page finds a neighborhood
 and lists 12 towns; a town page opened from a ZIP shows the "You searched" banner and that
@@ -117,6 +118,29 @@ def main():
                     page.screenshot(path=os.path.join(shots, f"home-zoomed-{name}.png"))
                 if page.is_visible("#hmWhole"):
                     page.click("#hmWhole")
+                    page.wait_for_timeout(400)
+
+                # two fingers spread apart zoom the map in (not the page); pinching together goes back to the whole state
+                cdp = ctx.new_cdp_session(page)
+                touch = lambda kind, pts: cdp.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": [{"x": x, "y": y, "id": i} for i, (x, y) in enumerate(pts)]})
+                cx, cy = page.evaluate("() => { const s = document.getElementById('hmMap'); s.scrollIntoView({block: 'center'}); const r = s.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }")
+                page.wait_for_timeout(300)
+                touch("touchStart", [(cx - 20, cy), (cx + 20, cy)])
+                for k in range(1, 11):
+                    touch("touchMove", [(cx - 20 - k * 10, cy), (cx + 20 + k * 10, cy)])
+                touch("touchEnd", [])
+                page.wait_for_timeout(400)
+                vbw = page.evaluate("() => +document.getElementById('hmMap').getAttribute('viewBox').split(' ')[2]")
+                scale = page.evaluate("() => visualViewport.scale")
+                zoomed_in = page.is_visible("#hmWhole") and vbw < 200 and scale == 1
+                touch("touchStart", [(cx - 120, cy), (cx + 120, cy)])
+                for k in range(1, 12):
+                    touch("touchMove", [(cx - 120 + k * 10, cy), (cx + 120 - k * 10, cy)])
+                touch("touchEnd", [])
+                page.wait_for_timeout(400)
+                if not zoomed_in or page.is_visible("#hmWhole"):
+                    problems.append(f"{name}: pinching the map didn't zoom it in and back out (width {vbw}, page scale {scale})")
+                cdp.detach()
 
             # "See all N places" -> Where to buy, same count; Back -> homepage
             page.click("#hmOv a[data-hgo=find]")

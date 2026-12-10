@@ -836,7 +836,7 @@ body.home{background:#f6f2ea}
 #home .hm-legend span{display:inline-flex;align-items:center;gap:7px}
 #home .hm-legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
 #home .hm-legend .nd{background:repeating-linear-gradient(45deg,#f6f2ea 0 3px,#cfc6b6 3px 4px);border:1px solid #cfc6b6;box-sizing:border-box}
-#home .hm-map{width:100%;height:auto;max-height:700px;display:block;touch-action:manipulation}
+#home .hm-map{width:100%;height:auto;max-height:700px;display:block;touch-action:pan-x pan-y}
 #home .hm-map path.z{cursor:pointer;transition:fill .25s;stroke:#fffdf8;stroke-width:.7px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 #home .hm-mapwrap{position:relative}
 #home .hm-loc{position:absolute;left:8px;bottom:8px;width:52px;height:99px;background:#fffdf8;border:1px solid #e4ddd0;border-radius:10px;padding:5px;pointer-events:none;display:none;box-shadow:0 1px 3px rgba(28,36,32,.08)}
@@ -4805,7 +4805,7 @@ try{ $("ftYear").textContent = new Date().getFullYear(); document.querySelectorA
   // the line under the map; on phones it also points to the results card below the map
   function tapNote(){
     const below = isPhone() && R ? " Your results are below the map." : "";
-    $("hmTapNote").textContent = touchy() ? (zoomed ? "Zoomed in. Drag to move around; tap an area to see its numbers." : "Tap any area to see its numbers.") + below
+    $("hmTapNote").textContent = touchy() ? (zoomed ? "Zoomed in. Drag to move around, pinch to zoom; tap an area to see its numbers." : "Pinch to zoom. Tap any area to see its numbers.") + below
       : "Use + and − to zoom, drag to move around. Click any area for its numbers.";
   }
   function zoomTo(cx, cy, k){
@@ -4832,13 +4832,41 @@ try{ $("ftYear").textContent = new Date().getFullYear(); document.querySelectorA
     if (s < MIN_TAP) zoomTo((g.bb[0]+g.bb[2])/2, (g.bb[1]+g.bb[3])/2, zoomFor(s));
     else zoomOut();
   }
-  svg.addEventListener("pointerdown", e=>{ if (!zoomed || (e.pointerType==="mouse" && e.button!==0)) return; drag = {x:e.clientX, y:e.clientY, vb:VB.slice(), w:svg.clientWidth||1}; dragged = false; });
+  svg.addEventListener("pointerdown", e=>{ if (!zoomed || pinch || !e.isPrimary || (e.pointerType==="mouse" && e.button!==0)) return; drag = {x:e.clientX, y:e.clientY, vb:VB.slice(), w:svg.clientWidth||1}; dragged = false; });
   window.addEventListener("pointermove", e=>{
-    if (!drag) return; const dx = e.clientX-drag.x, dy = e.clientY-drag.y;
+    if (!drag || pinch) return; const dx = e.clientX-drag.x, dy = e.clientY-drag.y;
     if (!dragged && Math.hypot(dx,dy) < 6) return;
     if (!dragged){ dragged = true; svg.classList.add("dragging"); hover(null); }
     const u = drag.vb[2]/drag.w; cancelAnimationFrame(anim); setVB(clampVB([drag.vb[0]-dx*u, drag.vb[1]-dy*u, drag.vb[2], drag.vb[3]]));
   });
+  // ---- pinch to zoom (two fingers): the spot between the fingers stays under them
+  let pinch = null;
+  const mid = t=>({x:(t[0].clientX+t[1].clientX)/2, y:(t[0].clientY+t[1].clientY)/2});
+  const gap = t=>Math.hypot(t[0].clientX-t[1].clientX, t[0].clientY-t[1].clientY) || 1;
+  svg.addEventListener("touchstart", e=>{
+    if (e.touches.length!==2) return;
+    e.preventDefault(); cancelAnimationFrame(anim);
+    if (drag){ drag = null; svg.classList.remove("dragging"); }
+    const m = mid(e.touches), pt = svg.createSVGPoint(); pt.x = m.x; pt.y = m.y;
+    pinch = {d:gap(e.touches), w:VB[2], at:pt.matrixTransform(svg.getScreenCTM().inverse())};
+    dragged = true; hover(null);
+  }, {passive:false});
+  svg.addEventListener("touchmove", e=>{
+    if (!pinch || e.touches.length<2) return;
+    e.preventDefault();
+    const w = Math.min(VB0[2], Math.max(VB0[2]/14, pinch.w*pinch.d/gap(e.touches))), h = w*VB0[3]/VB0[2];
+    if (w >= VB0[2]*0.98){ if (zoomed) setZoomed(false); setVB(VB0.slice()); return; }
+    if (!zoomed) setZoomed(true);
+    // put the new size in place, then slide it so the pinched spot sits between the fingers
+    svg.setAttribute("viewBox", [VB[0], VB[1], w, h].join(" "));
+    const ctm = svg.getScreenCTM(), m = mid(e.touches), p = svg.createSVGPoint(); p.x = pinch.at.x; p.y = pinch.at.y;
+    const sp = p.matrixTransform(ctm);
+    setVB(clampVB([VB[0]-(m.x-sp.x)/ctm.a, VB[1]-(m.y-sp.y)/ctm.d, w, h]));
+  }, {passive:false});
+  const endPinch = e=>{ if (!pinch || e.touches.length>=2) return; pinch = null; setTimeout(()=>{ dragged = false; }, 350); };
+  svg.addEventListener("touchend", endPinch); svg.addEventListener("touchcancel", endPinch);
+  // Safari on iPhone: keep a pinch on the map from zooming the whole page
+  svg.addEventListener("gesturestart", e=>e.preventDefault());
   const endDrag = ()=>{ if (!drag) return; drag = null; svg.classList.remove("dragging"); if (dragged) setTimeout(()=>{ dragged = false; }, 0); };
   window.addEventListener("pointerup", endDrag); window.addEventListener("pointercancel", endDrag);
   function paint(){
