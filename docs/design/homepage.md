@@ -23,7 +23,7 @@ These files use the canvas's component format (`<x-dc>`, `{{ holes }}`, a `Compo
 4. Below: "Found a home already? Check its monthly cost" and "Buying a rental? Investor tools".
 5. **Footer, one line:** "Every NJ ZIP code · real town tax rates · free, no account. Estimates, not financial advice." with Sources, Privacy and Terms links. The long fine print moves to a Sources page.
 
-**Phone:** no map at first. Show the headline, the income box, the answer card with three places, then a "See it on the map" button. On phones, tapping small ZIP areas is hard, so test it before showing the map there.
+**Phone (changed Dec 10, 2026, mockup "Phone: map first" on the design canvas):** the map comes first. The income box starts empty (placeholder "e.g. 120,000") and the map is plain beige with a "Type your income above" note on it; there is no legend and no answer card yet. Once an income is typed the map colors in, the legend appears, the line under the map adds "Your results are below the map.", and the answer card with three places shows below the map (a tapped area's card sits between the map and the answer card). A saved income from an earlier visit fills in right away. Desktop is unchanged and still starts at $120,000.
 
 ## Numbers
 

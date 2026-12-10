@@ -883,7 +883,9 @@ body.home{background:#f6f2ea}
 #home .hm-btn:hover{background:#163627;color:#fffdf8}
 #home .hm-btn.ghost{background:transparent;color:var(--h-acc);border:1.5px solid var(--h-acc)}
 #home .hm-btn.ghost:hover{background:#ece6da;color:var(--h-acc)}
-#home .hm-mapbtn{display:none}
+#home .hm-prompt{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:min(250px,80%);display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;background:var(--h-card);border:1px solid #d9d1c1;border-radius:14px;padding:13px 16px;box-shadow:0 6px 20px rgba(28,36,32,.14);font-family:inherit;color:var(--h-ink2);cursor:pointer}
+#home .hm-prompt b{font-size:16px;color:var(--h-acc)}#home .hm-prompt span{font-size:14px;line-height:1.4}
+#home.no-inc .hm-legend{display:none}
 #home .hm-selhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 #home .hm-selhead div{display:flex;flex-direction:column;gap:4px}
 #home .hm-selhead b{font-family:var(--h-serif);font-weight:500;font-size:30px;line-height:1.1}
@@ -906,10 +908,9 @@ body.home{background:#f6f2ea}
   #home h1{font-size:34px;line-height:1.08}
   #home .hm-lede{font-size:16.5px}
   #home .hm-box{height:56px;padding:0 16px}#home .hm-box input{font-size:22px}
-  #home .hm-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"ov" "mapbtn" "map" "sel" "more";grid-template-rows:none;row-gap:16px}
-  #home .hm-mapbtn{display:flex;grid-area:mapbtn;align-self:stretch;width:100%}
-  #home .hm-mapcard{display:none;padding:12px 10px 10px}
-  #home.map-on .hm-mapcard{display:flex}#home.map-on .hm-mapbtn{display:none}
+  #home .hm-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"map" "sel" "ov" "more";grid-template-rows:none;row-gap:16px}
+  #home .hm-mapcard{padding:12px 10px 10px}
+  #home.no-inc .hm-ov{display:none}
   #home .hm-card{padding:20px;border-radius:18px}
   #home .hm-ans{font-size:24px;line-height:1.2}
   #home .hm-ov .hm-btn{align-self:stretch}
@@ -993,7 +994,7 @@ if ((!location.hash || location.hash==="#home" || location.hash==="#map") && !/[
       </div>
       <div class="hm-field">
         <label for="hm-inc">Your household income per year</label>
-        <div class="hm-box"><span aria-hidden="true">$</span><input id="hm-inc" type="text" inputmode="numeric" autocomplete="off" value="120,000" placeholder="120,000" maxlength="9"></div>
+        <div class="hm-box"><span aria-hidden="true">$</span><input id="hm-inc" type="text" inputmode="numeric" autocomplete="off" value="" placeholder="e.g. 120,000" maxlength="9"></div>
       </div>
     </div>
     <div class="hm-grid">
@@ -1020,11 +1021,11 @@ if ((!location.hash || location.hash==="#home" || location.hash==="#map") && !/[
           <text id="hmSelLabel" text-anchor="middle" font-family="'Public Sans',sans-serif" font-weight="700" fill="#1c2420" stroke="#fffdf8" stroke-linejoin="round" paint-order="stroke" pointer-events="none"></text>
         </svg>
         <svg class="hm-loc" id="hmLoc" viewBox="10 16 593 1127" aria-hidden="true"><path d="M14 818L16 827L31 839L23 855L26 874L19 876L22 894L31 894L38 902L46 904L58 926L71 930L73 938L84 948L89 943L95 947L100 962L109 971L116 964L122 966L126 978L139 984L143 992L148 992L154 1007L152 1011L163 1021L172 1007L196 1005L203 1010L201 1015L220 1015L245 1025L246 1056L224 1105L219 1132L221 1137L234 1139L259 1133L285 1109L287 1098L318 1054L315 1050L319 1038L346 994L368 975L369 966L380 959L383 962L418 940L450 900L434 904L424 902L420 893L424 893L422 888L430 882L419 872L417 859L439 853L446 857L446 871L465 870L514 786L529 753L548 617L552 599L560 599L552 590L572 502L571 442L563 426L557 425L565 441L560 455L547 452L512 432L506 438L499 433L491 442L470 430L465 420L476 404L475 391L487 386L495 348L505 348L521 323L522 323L521 332L511 347L529 346L532 339L539 337L536 334L540 332L539 325L543 326L550 318L555 295L588 232L599 185L464 109L318 20L297 25L293 33L283 36L284 41L271 52L261 69L257 79L260 84L252 101L238 120L217 134L214 143L220 141L221 145L206 153L202 166L166 187L164 198L168 199L193 244L188 254L177 254L181 265L172 281L164 288L151 286L142 298L147 307L139 326L148 334L140 345L145 356L140 361L145 382L154 384L162 379L169 380L187 395L186 434L190 452L201 458L212 455L223 461L230 486L253 503L268 531L291 545L309 577L284 588L275 585L260 605L234 612L206 635L195 639L184 654L167 661L163 667L165 688L162 695L144 699L120 712L89 716L65 735L66 739L48 753L43 773L33 783L30 797Z" fill="#d9d1c2"></path><rect id="hmLocBox" fill="rgba(31,74,55,.18)" stroke="#1f4a37" stroke-width="1.5" vector-effect="non-scaling-stroke"></rect></svg>
+        <button type="button" class="hm-prompt" id="hmPrompt" hidden><b>Type your income above</b><span>and every New Jersey ZIP code turns green, amber or gray for what fits.</span></button>
         </div>
         <span class="hm-tapnote" id="hmTapNote"></span>
       </div>
       <section class="hm-card hm-ov" id="hmOv" aria-live="polite"></section>
-      <button type="button" class="hm-btn ghost hm-mapbtn" id="hmMapBtn">See it on the map</button>
       <section class="hm-card hm-sel" id="hmSel" aria-live="polite" hidden></section>
       <p class="hm-more">Found a home already? <a href="#deal" data-hgo="deal">Check its monthly cost</a><br>Buying a rental? <a href="#find" data-hgo="investor">Investor tools</a></p>
     </div>
@@ -4799,7 +4800,12 @@ try{ $("ftYear").textContent = new Date().getFullYear(); document.querySelectorA
   function setZoomed(on){
     zoomed = on; $("hmWhole").hidden = !on; $("hmZout").disabled = !on;
     svg.classList.toggle("zoomed", on); extras();
-    $("hmTapNote").textContent = touchy() ? (on ? "Zoomed in. Drag to move around; tap an area to see its numbers." : "Tap any area to see its numbers.")
+    tapNote();
+  }
+  // the line under the map; on phones it also points to the results card below the map
+  function tapNote(){
+    const below = isPhone() && R ? " Your results are below the map." : "";
+    $("hmTapNote").textContent = touchy() ? (zoomed ? "Zoomed in. Drag to move around; tap an area to see its numbers." : "Tap any area to see its numbers.") + below
       : "Use + and − to zoom, drag to move around. Click any area for its numbers.";
   }
   function zoomTo(cx, cy, k){
@@ -4837,7 +4843,7 @@ try{ $("ftYear").textContent = new Date().getFullYear(); document.querySelectorA
   window.addEventListener("pointerup", endDrag); window.addEventListener("pointercancel", endDrag);
   function paint(){
     const n = {ok:0, stretch:0, over:0, nd:0};
-    paths.forEach(p=>{ const r = R && R.by[p.dataset.z]; p.setAttribute("fill", r ? FILL[r.st] : "url(#hm-nodata)"); if (!r) n.nd++; });
+    paths.forEach(p=>{ const r = R && R.by[p.dataset.z]; p.setAttribute("fill", !R ? "#dcd6c8" : r ? FILL[r.st] : "url(#hm-nodata)"); if (!r) n.nd++; });
  // count from the results, not the map shapes, so "Fits" matches the sentence and Where to buy (a few ZIPs have no shape)
  if (R) Object.values(R.by).forEach(r=>{ n[r.st]++; });
     const lab = (id, t, k)=>{ $(id).textContent = R ? `${t} (${n[k]})` : t; };
@@ -4888,12 +4894,13 @@ try{ $("ftYear").textContent = new Date().getFullYear(); document.querySelectorA
     queued = false;
     const inc = incOf();
     R = inc>=20000 ? result(inc) : null;
-    paint(); renderOv(); renderSel();
+    H.classList.toggle("no-inc", !R); $("hmPrompt").hidden = !!R;
+    paint(); renderOv(); renderSel(); tapNote();
   }
   function pick(z, fromList){
     SEL = z; renderSel();
-    // phones show the area's card under the map: open the map and bring the card into view
-    if (z && isPhone()){ H.classList.add("map-on"); requestAnimationFrame(()=>sel.scrollIntoView({behavior:"smooth", block:"nearest"})); }
+    // phones show the area's card under the map: bring it into view
+    if (z && isPhone()) requestAnimationFrame(()=>sel.scrollIntoView({behavior:"smooth", block:"nearest"}));
     if (z && fromList && touchy()) zoomToZip(z);
   }
   $("hmWhole").onclick = ()=>{ zoomOut(); };
@@ -4963,7 +4970,7 @@ try{ $("ftYear").textContent = new Date().getFullYear(); document.querySelectorA
     if (e.target.closest("[data-hclose]")){ const z = SEL; pick(null); if (!isPhone()){ const b = ov.querySelector(`[data-pick="${z}"]`); (b || inp).focus({preventScroll:true}); } return; }
     if (e.target.closest("[data-home]")){ e.preventDefault(); pick(null); window.scrollTo({top:0, behavior:"smooth"}); }
   });
-  $("hmMapBtn").onclick = ()=>{ H.classList.add("map-on"); requestAnimationFrame(extras); requestAnimationFrame(()=>$("hmMapCard").scrollIntoView({behavior:"smooth", block:"start"})); };
+  $("hmPrompt").onclick = ()=>inp.focus();
   inp.addEventListener("input", ()=>{
     const d = inp.value.replace(/[^0-9]/g,"").slice(0,7);
     inp.value = d ? Number(d).toLocaleString("en-US") : "";
@@ -4974,6 +4981,8 @@ try{ $("ftYear").textContent = new Date().getFullYear(); document.querySelectorA
   let saveT = 0;
   function saveInc(){ clearTimeout(saveT); saveT = setTimeout(()=>{ const inc = incOf(), b = $("b-inc"); if (inc>=20000 && b && +b.value!==inc){ b.value = inc; b.dispatchEvent(new Event("input")); } }, 400); }
   try{ const sv = (typeof store!=="undefined") ? store.get("binp", {}) : {}; if (sv && +sv.inc>=20000) inp.value = Number(sv.inc).toLocaleString("en-US"); }catch(e){}
+  // phones open on the map with no income (the results card comes after one is typed); desktop starts at $120,000
+  if (!incOf() && !isPhone()) inp.value = "120,000";
   // the old app header's logo goes back to the homepage
   const brand = document.querySelector("header.top .brand");
   if (brand){ brand.style.cursor = "pointer"; brand.setAttribute("role","link"); brand.setAttribute("tabindex","0"); brand.setAttribute("aria-label","Garden State Yield homepage");
