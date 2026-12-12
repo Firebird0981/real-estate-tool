@@ -859,6 +859,7 @@ body.home{background:#f6f2ea}
 #home .hm-zoom button{width:44px;height:44px;border-radius:10px;border:1px solid #cfc6b6;background:var(--h-card);color:var(--h-ink);font:600 21px/1 'Public Sans',sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(28,36,32,.08);padding:0}
 #home .hm-zoom button:hover:not(:disabled){border-color:var(--h-acc)}
 #home .hm-zoom button:disabled{opacity:.45;cursor:default}
+@media (hover:none) and (pointer:coarse){#home .hm-zoom{display:none}}
 #home .hm-map.zoomed{touch-action:none;cursor:grab}#home .hm-map.zoomed path.z{cursor:inherit}
 #home .hm-map.dragging{cursor:grabbing}#home .hm-map.dragging path.z:hover{filter:none}
 #home .hm-map path.z:hover{filter:brightness(.92)}
