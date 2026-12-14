@@ -320,7 +320,7 @@ function rowHTML(a, i) {
     )
       .map((x) => `<li>${x}</li>`)
       .join("")}</ul></div>
-    ${a.c.isZip ? `<div class="note" style="margin-top:8px">See real listings in ${a.c.zip}${isFinite(breakEvenPrice(a)) ? " priced at or below the break-even" : ""}: ${listingLinks(a.c, a)}</div>` : ""}
+    ${a.c.isZip ? `<div class="note" style="margin-top:8px">See real listings in ${a.c.zip}${isFinite(breakEvenPrice(a)) ? " priced at or below the break-even" : ""}: ${rowListingLinks(a.c, a)}</div>` : ""}
     <div class="btns" style="margin-top:10px"><button class="btn sm" data-send="${a.c.c}|${a.t.k}">Analyze in detail →</button></div>
     </div></div>`;
 }

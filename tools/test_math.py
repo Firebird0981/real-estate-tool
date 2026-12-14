@@ -85,6 +85,11 @@ try:
           return out;
         }""")
         check("underwriting rules", not bad, "-> " + "; ".join(bad))
+        # --- the expanded row in Find must show its listing links after "See real listings in <ZIP>:" (a duplicate
+        #     function name once made them come out empty)
+        row = js("""() => { const f = getF(), c = ZIPP[0], a = underwrite(c, TYPES[0], f); return rowHTML(a, 0); }""")
+        check("Find row details include listing links", "zillow.com/homes/" in row and "realtor.com" in row and "redfin.com" in row)
+
         if errors:
             fails.append("JavaScript errors: " + "; ".join(errors))
         b.close()
