@@ -1,5 +1,7 @@
 # Garden State Yield
 
+[![Site checks](https://github.com/Firebird0981/real-estate-tool/actions/workflows/checks.yml/badge.svg)](https://github.com/Firebird0981/real-estate-tool/actions/workflows/checks.yml)
+
 Free New Jersey home-buying and rental-investing tools. Type an income and see which towns fit, using each town's real property tax. Check a single home or rental deal. Browse 437 town pages.
 
 **Live site:** https://firebird0981.github.io/real-estate-tool/

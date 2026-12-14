@@ -1,0 +1,44 @@
+# Runs the site's own checks on every push and pull request, so a broken change is caught before it reaches `main`
+# (GitHub Pages publishes `main` as the live site). The same commands are in tools/README.md for running by hand.
+name: Site checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright and Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Links, sitemap, structured data, titles, county data
+        run: python3 tools/check_site.py
+
+      - name: Browser checks (desktop and phone)
+        run: python3 tools/browser_check.py
+
+      - name: Money math tests
+        run: python3 tools/test_math.py
+
+      - name: Town pages are up to date with the app
+        run: |
+          python3 tools/build_towns.py | tee town-build.txt
+          grep -q "Would change 0 of" town-build.txt || { echo "::error::Town pages are out of date. Run: python3 tools/build_towns.py --apply"; exit 1; }
