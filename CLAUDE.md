@@ -42,7 +42,7 @@ A static site with no build step and no server.
 ## Tools and testing
 
 - **Keep every helper script in `tools/` and commit it with the change it made**: generators, patch scripts, data refresh steps, checks. Never leave a script only in a temporary folder. One-time fixes go in `tools/oneoff/` with the date. See `tools/README.md`.
-- Before every push, run `python3 tools/check_site.py` (links, sitemap, JSON-LD, title lengths, county check) and `python3 tools/browser_check.py` (desktop and phone, every tab, the homepage map and search, homepage count vs Where to buy, Back to the homepage, the Towns page and town pages). Both must pass.
+- Before every push, run `python3 tools/check_site.py` (links, sitemap, JSON-LD, title lengths, county check) and `python3 tools/browser_check.py` (desktop and phone, every tab, the homepage map and search, homepage count vs Where to buy, Back to the homepage, the Towns page and town pages). Both must pass. After a change to the money math in `js/app.js`, also run `python3 tools/test_math.py`.
 - To click around by hand, serve the repo under the same path as GitHub Pages so relative links match: put the repo folder inside another folder as `real-estate-tool`, run `python3 -m http.server 8099` in that outer folder, and open http://localhost:8099/real-estate-tool/. Check phone width (390 px) as well as desktop.
 
 ## Data refresh notes
