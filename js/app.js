@@ -1360,6 +1360,7 @@ function toast(m) {
   t.classList.add("on");
   setTimeout(() => t.classList.remove("on"), 1800);
 }
+// Monthly mortgage payment (principal + interest) on a fixed-rate loan. ratePct is the yearly rate in percent (6.5 = 6.5%).
 function pmt(loan, ratePct, years) {
   const r = ratePct / 100 / 12,
     n = years * 12;
@@ -1367,6 +1368,7 @@ function pmt(loan, ratePct, years) {
   if (r === 0) return loan / n;
   return (loan * r) / (1 - Math.pow(1 + r, -n));
 }
+// What is still owed after `months` of payments, found by stepping through each month's interest and principal.
 function balanceAfter(loan, ratePct, years, months) {
   const r = ratePct / 100 / 12,
     p = pmt(loan, ratePct, years);
@@ -1376,6 +1378,7 @@ function balanceAfter(loan, ratePct, years, months) {
   }
   return Math.max(0, bal);
 }
+// Principal repaid over the first `months` months (the loan balance paid down).
 function principalPaid(loan, ratePct, years, months) {
   return loan - balanceAfter(loan, ratePct, years, months);
 }
@@ -1407,6 +1410,7 @@ function njRTF(p) {
   }
   return fee;
 }
+// NJ extra graduated percent fee on the seller for sales over $1M (tiers in force since 7/10/2025).
 function njGradFee(p) {
   return p > 3.5e6
     ? p * 0.035
@@ -1420,6 +1424,8 @@ function njGradFee(p) {
             ? p * 0.01
             : 0;
 }
+// Internal rate of return per period for a list of cash flows (flows[0] is usually negative). Bisection between -99% and 150%;
+// returns NaN when the flows never change sign, so there is no rate to find.
 function irr(flows) {
   let lo = -0.99,
     hi = 1.5;
@@ -1480,6 +1486,29 @@ const FLOORS = {
   str: { price: 130000, maint: 2400, ins: 2000, util: 0 },
 };
 const LONGRUN_APPR = 3.5; // long-run NJ price growth used to calm one-year swings
+// Underwriting assumptions used by uwCalc. They are estimates, not advice. Rates and shares are fractions (0.25 = 25%)
+// unless the name says otherwise.
+const UW = {
+  COMMERCIAL_MIN_DOWN: 0.25, // buildings with 5+ units are financed commercially: at least 25% down
+  COMMERCIAL_RATE_ADD: 0.75, // ...at a rate this many points above the home-loan rate
+  COMMERCIAL_MAX_TERM: 25, // ...and a loan term of at most this many years
+  FHA_DOWN: 0.035, // house hack: FHA loan with 3.5% down
+  FHA_RATE_DISCOUNT: 0.5, // ...priced about half a point below the conventional rate
+  FHA_UPFRONT_MIP: 0.0175, // ...with 1.75% upfront mortgage insurance, added to the loan
+  FHA_ANNUAL_MIP: 0.0055, // ...and 0.55% a year mortgage insurance, paid monthly
+  HOUSEHACK_SFH_RENT_SHARE: 0.4, // house hack in a single-family home: only about 40% of its rent (a room or basement)
+  FLOOD_TOWN_INS_FACTOR: 0.25, // town-level rows: insurance rises 25% for each flood-risk step
+  STR_SELF_MGMT_COST: 0.05, // self-managed short-term rental still costs about 5% of income (cleaning, supplies)
+  MIN_VACANCY: 0.01, // vacancy never goes below 1%
+  SAFETY_NEUTRAL: 55, // safety score at or above this adds no extra vacancy
+  SAFETY_MAX_VACANCY: 0.05, // extra vacancy and unpaid rent in the least safe areas
+  RENTAL_FEE_PER_UNIT_YR: 225, // $ a year per rented unit: NJ town registration, CO and lead-safe inspections
+  CLOSING_COST: 0.03, // closing costs, share of price
+  DAY_ONE_RESERVES: 0.015, // day-one repairs and reserves, share of price
+  APPR_RECENT_WEIGHT: 0.55, // appreciation estimate: weight on the ZIP's latest one-year change...
+  APPR_LONGRUN_WEIGHT: 0.45, // ...and on the long-run NJ average
+  APPR_MAX: 6, // yearly appreciation (%) is capped at 6 before the property type's own adjustment
+};
 const lin = (v, lo, hi) => clamp((v - lo) / (hi - lo), 0, 1) * 100;
 // Buildings with several units sell on their rent, not just on what a house nearby is worth. Price = half "home value × a size factor",
 // half "a year of market rent × a rent multiple" (7 to 11.5, rising with area safety; 11 is a cap rate near 5.5%). Not checked against real sales.
@@ -1493,6 +1522,10 @@ function modelPrice(c, t) {
   }
   return Math.max(byValue, fl.price * t.units);
 }
+// One year of numbers for one place (c), property type (t) and set of buyer inputs (f).
+// o holds optional stress-test overrides: price, rentMult, rateAdd (points), vacAdd, taxMult, insMult, maintMult.
+// Returns monthly figures (gross rent, effective rent, taxes, insurance, maintenance, management, fees, operating
+// costs, NOI, debt payment, cash flow), the loan, cash needed up front, and the assumed yearly appreciation.
 function uwCalc(c, t, f, o) {
   o = o || {};
   const fl = FLOORS[t.k],
@@ -1509,33 +1542,40 @@ function uwCalc(c, t, f, o) {
     mipUp = 0,
     mipAnn = 0;
   if (t.k === "mf5") {
-    down = Math.max(down, 0.25);
-    rate += 0.75;
-    term = Math.min(term, 25);
+    down = Math.max(down, UW.COMMERCIAL_MIN_DOWN);
+    rate += UW.COMMERCIAL_RATE_ADD;
+    term = Math.min(term, UW.COMMERCIAL_MAX_TERM);
   } // 5+ units are financed with commercial loans
   if (f.strategy === "househack" && (t.k === "mf24" || t.k === "sfh")) {
     hh = true;
-    down = 0.035;
-    rate = Math.max(0, f.rate - 0.5) + (o.rateAdd || 0);
-    mipUp = 0.0175;
-    mipAnn = 0.0055; // FHA: 3.5% down, mortgage insurance
-    gross = t.k === "mf24" ? (gross * (t.units - 1)) / t.units : 0.4 * gross;
+    down = UW.FHA_DOWN;
+    rate = Math.max(0, f.rate - UW.FHA_RATE_DISCOUNT) + (o.rateAdd || 0);
+    mipUp = UW.FHA_UPFRONT_MIP;
+    mipAnn = UW.FHA_ANNUAL_MIP;
+    // you live in one unit of a 2-4 family, so only the other units pay rent
+    gross = t.k === "mf24" ? (gross * (t.units - 1)) / t.units : UW.HOUSEHACK_SFH_RENT_SHARE * gross;
   }
-  const flood = c.isZip ? 1 : 1 + 0.25 * (c.flood || 0),
+  const flood = c.isZip ? 1 : 1 + UW.FLOOD_TOWN_INS_FACTOR * (c.flood || 0),
     floodAddM = c.isZip ? (c.floodAdd || 0) / 12 : 0;
   const vac = Math.max(
-    0.01,
-    (o.vacAdd || 0) + t.vac + (t.k === "str" ? 0 : clamp((55 - safe) / 55, 0, 1) * 0.05 + (c.vacAdj || 0)),
+    UW.MIN_VACANCY,
+    (o.vacAdd || 0) +
+      t.vac +
+      (t.k === "str"
+        ? 0
+        : clamp((UW.SAFETY_NEUTRAL - safe) / UW.SAFETY_NEUTRAL, 0, 1) * UW.SAFETY_MAX_VACANCY +
+          (c.vacAdj || 0)),
   ); // extra vacancy and unpaid rent in higher-crime areas
   const eff = gross * (1 - vac);
   const selfMg = (f.mgmt === "self" || hh) && t.self;
-  const mgmt = eff * (selfMg ? (t.k === "str" ? 0.05 : 0) : t.mg);
+  const mgmt = eff * (selfMg ? (t.k === "str" ? UW.STR_SELF_MGMT_COST : 0) : t.mg);
   const taxes = ((price * c.tax) / 100 / 12) * tM;
   const ins = (Math.max(((price * t.ins) / 100) * flood, fl.ins * t.units * flood) / 12) * iM + floodAddM;
   const maint = (Math.max((price * t.maint) / 100, fl.maint * t.units) / 12) * mM;
   const util = fl.util * t.units;
   const other = t.opex ? gross * t.opex : 0;
-  const fees = (t.k === "str" ? 0 : (hh ? (t.units > 1 ? t.units - 1 : 1) : t.units) * 225) / 12; // NJ town rental registration, CO & lead-safe inspections
+  const fees =
+    (t.k === "str" ? 0 : (hh ? (t.units > 1 ? t.units - 1 : 1) : t.units) * UW.RENTAL_FEE_PER_UNIT_YR) / 12; // NJ town rental registration, CO & lead-safe inspections
   const opex = taxes + ins + maint + mgmt + t.hoa + other + fees + util;
   const noi = eff - opex;
   let loan = price * (1 - down);
@@ -1543,8 +1583,10 @@ function uwCalc(c, t, f, o) {
   loan += upfront;
   const debt = pmt(loan, rate, term) + (loan * mipAnn) / 12;
   const cf = noi - debt;
-  const cashIn = price * (down + 0.03 + 0.015); // down payment + ~3% closing + ~1.5% day-one repairs and reserves
-  const appr = (clamp(0.55 * c.appr + 0.45 * LONGRUN_APPR, 0, 6) + t.ap) / 100;
+  const cashIn = price * (down + UW.CLOSING_COST + UW.DAY_ONE_RESERVES); // down payment + closing + day-one repairs and reserves
+  const appr =
+    (clamp(UW.APPR_RECENT_WEIGHT * c.appr + UW.APPR_LONGRUN_WEIGHT * LONGRUN_APPR, 0, UW.APPR_MAX) + t.ap) /
+    100;
   const ppd = principalPaid(loan, rate, term, 12);
   return {
     price,
@@ -6489,7 +6531,7 @@ function readBuyer() {
 // a deal-shaped object for one ZIP at its typical home value, so the same payment math as "Buy to live here" is used
 function buyerD(c, b) {
   const L = LOANS[b.loan] || LOANS.conv,
-    flood = c.isZip ? 1 : 1 + 0.25 * (c.flood || 0),
+    flood = c.isZip ? 1 : 1 + UW.FLOOD_TOWN_INS_FACTOR * (c.flood || 0),
     P = b.price > 0 ? b.price : c.price;
   return {
     price: P,
