@@ -25,7 +25,7 @@ A static site with no server and no build step, served by GitHub Pages.
 | --- | --- |
 | `index.html` | Page markup and the embedded JSON data blocks (prices, rents, taxes, crime, schools, flood, commute, HUD rents). |
 | `styles.css` | The stylesheet. |
-| `js/app.js` | Calculators, the underwriting model, data lookups and the NJ tax-record search. |
+| `js/01-data.js` ... `js/15-cloud-sync.js` | The app, in load order: data and lookups, state, helpers and loan math (`03`), the underwriting model (`04`), each view, wiring, glossary, leads and reports, the NJ tax-record search (`14`), cloud sync. Plain scripts that share globals, not modules. |
 | `js/home.js` | The homepage map and answer card. |
 | `js/a11y.js` | Screen-reader and focus handling. |
 | `towns/` | The 437 generated town pages, the Towns page and its search index. |

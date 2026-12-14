@@ -20,7 +20,7 @@ python3 tools/check_site.py
 python3 tools/browser_check.py
 ```
 
-Both must say they passed. After a change to the math in `js/app.js`, also run `python3 tools/test_math.py`.
+Both must say they passed. After a change to the math (`js/03-helpers.js` or `js/04-underwriting.js`), also run `python3 tools/test_math.py`.
 
 | Script | What it does |
 | --- | --- |

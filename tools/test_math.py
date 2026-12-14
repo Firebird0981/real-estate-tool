@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for the money math in js/app.js (loan payments, NJ transfer fees, IRR, the underwriting model).
+"""Unit tests for the money math in js/03-helpers.js and js/04-underwriting.js (loan payments, NJ transfer fees, IRR, the underwriting model).
 
     python3 tools/test_math.py
 
