@@ -14,24 +14,6 @@
   --bar3: #3b5ba5;
   --onacc: #fff;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #121416;
-    --card: #1b1e21;
-    --ink: #ecebe7;
-    --muted: #9aa1a9;
-    --line: #2c3035;
-    --accent: #5cc2a6;
-    --accent2: #1d2b28;
-    --warn: #e39552;
-    --bad: #ef6b6f;
-    --good: #5cc28a;
-    --bar: #5cc2a6;
-    --bar2: #e0ac55;
-    --bar3: #7e9be0;
-    --onacc: #0d1513;
-  }
-}
 * {
   box-sizing: border-box;
 }
@@ -313,14 +295,6 @@ input[type="range"] {
   background: #f6dcdc;
   color: var(--bad);
 }
-@media (prefers-color-scheme: dark) {
-  .pill.w {
-    background: #3a2a1c;
-  }
-  .pill.b {
-    background: #3b1f20;
-  }
-}
 .tablewrap {
   overflow-x: auto;
   border: 1px solid var(--line);
@@ -495,18 +469,6 @@ td.edit input {
 .v-bad {
   background: #f6dcdc;
   color: var(--bad);
-}
-@media (prefers-color-scheme: dark) {
-  .v-good {
-    background: #1b2e23;
-  }
-  .v-ok {
-    background: #33291a;
-    color: var(--warn);
-  }
-  .v-bad {
-    background: #3b1f20;
-  }
 }
 .note {
   font-size: 12.5px;
@@ -907,29 +869,6 @@ ul.sig li {
   --bar3: #3d5f7a;
   --num: "Barlow Semi Condensed", "Public Sans", system-ui, sans-serif;
   --ui: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f1714;
-    --card: #16201c;
-    --ink: #e8eee9;
-    --muted: #9fb0a8;
-    --line: #26332e;
-    --line2: #34443d;
-    --accent: #6cc9a3;
-    --accent2: #1a2b24;
-    --onacc: #0b1511;
-    --straw: #f0d35a;
-    --straw2: #2c2a19;
-    --harbor: #86a9c6;
-    --slate: #5d6f7a;
-    --good: #6cc98f;
-    --bad: #f07a6e;
-    --warn: #e6a858;
-    --bar: #6cc9a3;
-    --bar2: #e0ac55;
-    --bar3: #86a9c6;
-  }
 }
 body {
   font: 15.5px/1.55 var(--ui);
@@ -1910,15 +1849,6 @@ body.deal-empty .dealpill {
   --v4: #9aabb6;
   --v5: #3d5f7a;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --v1: #6cc9a3;
-    --v2: #3f8c74;
-    --v3: #e0ac55;
-    --v4: #5d6f7a;
-    --v5: #86a9c6;
-  }
-}
 body.deal-empty #ownVerdict {
   display: none !important;
 }
@@ -2440,11 +2370,6 @@ header.top #updatedLine {
 nav {
   background: rgba(246, 244, 239, 0.9);
   backdrop-filter: saturate(1.4) blur(10px);
-}
-@media (prefers-color-scheme: dark) {
-  nav {
-    background: rgba(18, 20, 22, 0.88);
-  }
 }
 .card {
   border-radius: 16px;
@@ -3567,23 +3492,6 @@ textarea,
   --ring: 0 0 0 3px rgba(31, 74, 55, 0.18);
   --shadow: 0 1px 2px rgba(28, 36, 32, 0.04), 0 12px 32px -22px rgba(28, 36, 32, 0.28);
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #141916;
-    --card: #1b211d;
-    --ink: #ece8df;
-    --muted: #a3ada6;
-    --line: #2d3530;
-    --accent: #8fc4a4;
-    --accent2: #22302a;
-    --onacc: #10170f;
-    --bar: #8fc4a4;
-    --clay: #e08a63;
-    --cream: #1b211d;
-    --sage: #22302a;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-  }
-}
 body {
   background: var(--bg);
   color: var(--ink);
@@ -3750,24 +3658,11 @@ body[data-aud="investor"] .entry.e-inv {
 .hc-foot a {
   color: var(--clay);
 }
-@media (prefers-color-scheme: dark) {
-  header.top::before {
-    background: #18201b;
-  }
-  .btn.cta:hover {
-    background: #a6d4b8;
-  }
-}
 
 /* --- sticky tabs --- */
 nav {
   background: rgba(246, 242, 234, 0.92);
   border-bottom: 1px solid var(--line);
-}
-@media (prefers-color-scheme: dark) {
-  nav {
-    background: rgba(20, 25, 22, 0.9);
-  }
 }
 .tabs button {
   font-weight: 600;
@@ -3843,14 +3738,6 @@ textarea {
   transition:
     border-color 0.12s,
     box-shadow 0.12s;
-}
-@media (prefers-color-scheme: dark) {
-  input,
-  select,
-  textarea {
-    background: #121714;
-    border-color: var(--line);
-  }
 }
 input:hover,
 select:hover {
@@ -3968,11 +3855,6 @@ td {
 tbody tr:hover {
   background: #f7f3ea;
 }
-@media (prefers-color-scheme: dark) {
-  tbody tr:hover {
-    background: #1f2622;
-  }
-}
 #zTable .btn.sm {
   background: transparent;
   color: var(--accent);
@@ -4037,11 +3919,6 @@ header.top .lede {
   --num: "Newsreader", Georgia, serif;
   --slate: #cdc3b1;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --slate: #4a524c;
-  }
-}
 body {
   font-variant-numeric: lining-nums;
 }
@@ -4075,16 +3952,6 @@ body {
   }
   #v-zips .grid > label:first-child {
     grid-column: 1/-1;
-  }
-}
-@media (prefers-color-scheme: dark) {
-  .pill.w {
-    background: #3a2a1c;
-    color: #e9a06b;
-  }
-  .pill.b {
-    background: #3b1f20;
-    color: #ef8a8d;
   }
 }
 @media (max-width: 520px) {
