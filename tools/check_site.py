@@ -16,7 +16,7 @@ import glob, html, json, os, re, sys
 from urllib.parse import urljoin
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE = "https://firebird0981.github.io/real-estate-tool/"
+BASE = "https://gardenstateyield.com/"
 problems = []
 
 

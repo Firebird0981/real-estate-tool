@@ -1,6 +1,6 @@
 # Garden State Yield (GSY)
 
-Free New Jersey home-buying and rental-investing tools. Owner: Christian LaRose (not a licensed NJ agent, broker or lender). Live site: https://firebird0981.github.io/real-estate-tool/ (GitHub Pages, served from `main`).
+Free New Jersey home-buying and rental-investing tools. Owner: Christian LaRose (not a licensed NJ agent, broker or lender). Live site: https://gardenstateyield.com/ (GitHub Pages, served from `main`).
 
 ## How the site is built
 

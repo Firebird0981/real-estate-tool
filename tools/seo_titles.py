@@ -14,7 +14,7 @@ The homepage keeps its hand-written share text (og: tags). Running it twice chan
 import html, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE = "https://firebird0981.github.io/real-estate-tool/"
+BASE = "https://gardenstateyield.com/"
 INTRO = re.compile(r"is an? ([\w\s-]+?) in (\w[\w\s]*?) County, New Jersey\. A typical home here is about \$([\d,]+), "
                    r"(up|down) ([\d.]+)% over the past year\. Property taxes run about ([\d.]+)% of a home's value, roughly \$([\d,]+) a year")
 
